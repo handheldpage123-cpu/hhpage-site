@@ -1,6 +1,6 @@
 ---
 title: "Hoffman Orthodontics: organic traffic up 9× in twelve months"
-metaTitle: "Hoffman Orthodontics case study | HHPage"
+metaTitle: "Hoffman Orthodontics case study"
 description: "How a Kansas City orthodontic practice went from 80 to 731 monthly organic visits in a year, with page-one rankings up nearly sixfold."
 summary: "Orthodontic practice case study: organic search traffic grew 9× in twelve months and page-one keywords grew from 8 to 47."
 primaryKeyword: "orthodontic SEO case study"

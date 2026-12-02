@@ -17,10 +17,10 @@ icon: "access"
 datePublished: 2026-10-28
 dateModified: 2026-12-02
 intro:
-  eyebrow: "Website Accessibility at HHpage"
+  eyebrow: "Website Accessibility at Hand Held Page"
   heading: "Accessible by design. Welcoming from page one."
   body:
-    - "A patient's experience with your practice begins well before their first appointment. HHpage makes that experience more inclusive through accessible website design, thoughtful development, and technology that allows visitors to adjust how they interact with your site. We consider the different ways people read, navigate, and use websites, making it easier for patients with disabilities to explore your services and reach your office."
+    - "A patient's experience with your practice begins well before their first appointment. Hand Held Page makes that experience more inclusive through accessible website design, thoughtful development, and technology that allows visitors to adjust how they interact with your site. We consider the different ways people read, navigate, and use websites, making it easier for patients with disabilities to explore your services and reach your office."
     - "Access to care begins with being able to access information about it."
 solutions:
   eyebrow: "Our Solutions"
@@ -43,11 +43,11 @@ process:
     - title: "Post-update accessibility checks"
       body: "We recheck accessibility after major website changes. New content and features should make your website more useful while preserving its accessibility."
 advantage:
-  eyebrow: "The HHpage Advantage"
+  eyebrow: "The Hand Held Page Advantage"
   heading: "Accessibility at every level of website development"
   body:
-    - "Imagine a patient completing an appointment form using only their keyboard, then being unable to reach the submit button. Adjusting the display won't solve that problem, but a developer can. At HHpage, accessibility is backed by the same technical expertise that goes into building and maintaining your website. We can address barriers within the website itself while giving visitors additional ways to personalize their experience through EqualBrowse."
-    - "Accessibility deserves the attention of the people who build your website. With HHpage, it gets exactly that."
+    - "Imagine a patient completing an appointment form using only their keyboard, then being unable to reach the submit button. Adjusting the display won't solve that problem, but a developer can. At Hand Held Page, accessibility is backed by the same technical expertise that goes into building and maintaining your website. We can address barriers within the website itself while giving visitors additional ways to personalize their experience through EqualBrowse."
+    - "Accessibility deserves the attention of the people who build your website. With Hand Held Page, it gets exactly that."
 faqs:
   - q: "What accessibility standards do you follow?"
     a: "We design and develop websites toward the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA. These standards guide practical design and development decisions, including color contrast, keyboard navigation, image descriptions, page structure, and form labels."

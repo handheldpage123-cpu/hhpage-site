@@ -1,6 +1,6 @@
 ---
 title: "Apex Pulmonary Consultants: from zero to page one in eight months"
-metaTitle: "Apex Pulmonary case study | HHPage"
+metaTitle: "Apex Pulmonary case study"
 description: "A brand-new pulmonology practice launched with no web presence. Eight months later, organic search is its largest source of patients, with page-one rankings."
 summary: "Medical practice case study: a brand-new pulmonology practice ranks on page one and gets 65% of its traffic from organic search eight months after launch."
 primaryKeyword: "medical practice website case study"

@@ -21,7 +21,8 @@ interface Props {
 
 const { title, description, schema = [], datePublished, dateModified, ogImage, noindex = false, markdownPath } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const fullTitle = title === site.name ? `${site.name} | ${site.shortName}` : `${title} | ${site.shortName}`;
+// Brand suffix is the full name; pages whose title already carries it are left alone.
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const og = new URL(ogImage ?? '/og-default.png', site.url).href;
 const jsonLd = graph(
   organization(),

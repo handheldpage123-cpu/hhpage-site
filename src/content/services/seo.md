@@ -16,10 +16,10 @@ icon: "search"
 datePublished: 2026-10-28
 dateModified: 2026-12-02
 intro:
-  eyebrow: "SEO and Content Marketing at HHpage"
+  eyebrow: "SEO and Content Marketing at Hand Held Page"
   heading: "Publish what you know. Get found for what you do."
   body:
-    - "Your expertise deserves to be discovered by the people looking for it. HHpage combines technical SEO, strategic content writing, and local search optimization to help your business earn visibility across Google, map results, and AI-assisted search. We build your search presence around the services you want to grow and the questions your potential customers want answered."
+    - "Your expertise deserves to be discovered by the people looking for it. Hand Held Page combines technical SEO, strategic content writing, and local search optimization to help your business earn visibility across Google, map results, and AI-assisted search. We build your search presence around the services you want to grow and the questions your potential customers want answered."
     - "The more useful your website is to the right people, the more valuable it becomes to your business."
 solutions:
   eyebrow: "Our Solutions"
@@ -44,10 +44,10 @@ process:
     - title: "Search performance reviews"
       body: "We report monthly on search visibility, website traffic, and customer inquiries, with technical audits twice a year. We refine what needs attention and give what's working time to build momentum."
 advantage:
-  eyebrow: "The HHpage Advantage"
+  eyebrow: "The Hand Held Page Advantage"
   heading: "Technical precision, meaningful content, and measurable progress"
   body:
-    - "Good SEO takes as much judgment as technical expertise. At HHpage, we pay attention to how people search, what makes content worth referencing, and which improvements can bring the most value to your business. We preserve pages that perform well, adapt our strategy as search behavior evolves, and recommend additional content, such as blog posts, when there's a business case for it."
+    - "Good SEO takes as much judgment as technical expertise. At Hand Held Page, we pay attention to how people search, what makes content worth referencing, and which improvements can bring the most value to your business. We preserve pages that perform well, adapt our strategy as search behavior evolves, and recommend additional content, such as blog posts, when there's a business case for it."
     - "And we measure progress where it matters. For Hoffman Orthodontics, estimated monthly organic visits grew from 80 to 731 in one year. In October 2026, organic search accounted for half of the practice's new-patient form submissions."
     - "More visibility is good. Visibility that brings in business is better."
 faqs:

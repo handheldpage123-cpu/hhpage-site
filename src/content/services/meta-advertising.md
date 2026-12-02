@@ -16,10 +16,10 @@ icon: "megaphone"
 datePublished: 2026-12-02
 dateModified: 2026-12-02
 intro:
-  eyebrow: "Meta Advertising at HHpage"
+  eyebrow: "Meta Advertising at Hand Held Page"
   heading: "Buy the placement. Earn the pause."
   body:
-    - "Your next customer might not be looking for you yet. That's where HHpage's Facebook and Instagram advertising services come in. We combine original creative, precise audience targeting, and strategic campaign management to introduce your business to potential customers, generate interest in your services, and turn that interest into inquiries."
+    - "Your next customer might not be looking for you yet. That's where Hand Held Page's Facebook and Instagram advertising services come in. We combine original creative, precise audience targeting, and strategic campaign management to introduce your business to potential customers, generate interest in your services, and turn that interest into inquiries."
     - "Give people a reason to discover your business before they even think to search for it."
 solutions:
   eyebrow: "Our Solutions"
@@ -33,7 +33,7 @@ solutions:
       body: "When someone shows interest in your business, make the next step an easy one. We connect your ads to built-in lead forms or relevant website pages and deliver inquiries directly to your team, helping you follow up while the interest is still fresh."
 process:
   eyebrow: "Our Process"
-  heading: "How HHpage runs your Meta Ads campaign"
+  heading: "How Hand Held Page runs your Meta Ads campaign"
   steps:
     - title: "Campaign goal and offer"
       body: "We identify what you want to promote, what makes it appealing, and what action we want your audience to take."
@@ -46,10 +46,10 @@ process:
     - title: "Ad updates and reporting"
       body: "We review performance weekly, refresh creative as engagement declines, and refine campaigns based on results. Each month, you get a clear picture of what your advertising produced."
 advantage:
-  eyebrow: "The HHpage Advantage"
+  eyebrow: "The Hand Held Page Advantage"
   heading: "The right mix of creativity, strategy, and local insight"
   body:
-    - "Opening a second location? Let's put a familiar face on camera, introduce the new space, and give the neighborhood a reason to visit. At HHpage, our creative and advertising expertise work together to build campaigns around real business opportunities. We consider what makes your offer compelling, who is most likely to respond, and whether Facebook, Instagram, or another advertising channel is the right place for your investment."
+    - "Opening a second location? Let's put a familiar face on camera, introduce the new space, and give the neighborhood a reason to visit. At Hand Held Page, our creative and advertising expertise work together to build campaigns around real business opportunities. We consider what makes your offer compelling, who is most likely to respond, and whether Facebook, Instagram, or another advertising channel is the right place for your investment."
     - "You get a team that understands what makes a good ad and, just as importantly, what makes it a good business decision."
 faqs:
   - q: "Should I invest in Meta Ads, Google Ads, or both?"

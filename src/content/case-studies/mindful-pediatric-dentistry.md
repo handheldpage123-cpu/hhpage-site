@@ -1,6 +1,6 @@
 ---
 title: "Mindful Pediatric Dentistry & Orthodontics: five times the keywords in six months"
-metaTitle: "Mindful Pediatric Dentistry case study | HHPage"
+metaTitle: "Mindful Pediatric Dentistry case study"
 description: "A McKinney pediatric dental and orthodontic practice relaunched its website in May 2026. Six months later it ranks for five times as many searches."
 summary: "Dental practice case study: a new website took a McKinney pediatric dentist from 33 to 171 ranking keywords in six months, with organic visitors the most engaged channel."
 primaryKeyword: "pediatric dentist website case study"

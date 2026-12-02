@@ -16,10 +16,10 @@ icon: "video"
 datePublished: 2026-12-02
 dateModified: 2026-12-02
 intro:
-  eyebrow: "Media Production at HHpage"
+  eyebrow: "Media Production at Hand Held Page"
   heading: "One shoot. Plenty to show for it."
   body:
-    - "There's a side of your business that words alone can't capture: the people behind the work, the experience you deliver, and the enthusiasm of a genuinely satisfied customer. HHpage brings these stories to life through professional photography and video production, produced by our parent company, The Customer Story. Every production is planned with your marketing in mind, creating original content for your website, advertising campaigns, and social media."
+    - "There's a side of your business that words alone can't capture: the people behind the work, the experience you deliver, and the enthusiasm of a genuinely satisfied customer. Hand Held Page brings these stories to life through professional photography and video production, produced by our parent company, The Customer Story. Every production is planned with your marketing in mind, creating original content for your website, advertising campaigns, and social media."
     - "One production, more opportunities to make an impression."
 solutions:
   eyebrow: "Our Solutions"
@@ -44,10 +44,10 @@ process:
     - title: "Final delivery and placement"
       body: "We prepare your approved photos and videos for their intended marketing channels. Our team helps put the finished content to work across your website, ads, and social profiles."
 advantage:
-  eyebrow: "The HHpage Advantage"
+  eyebrow: "The Hand Held Page Advantage"
   heading: "The combined expertise of filmmakers and marketers"
   body:
-    - "A filmmaker knows how to bring out the best in someone on camera. A marketer knows which parts of that story will matter most to a prospective customer. At HHpage, you get both. Our parent company, The Customer Story, specializes in authentic, unscripted testimonials and has produced hundreds of customer stories for businesses across the United States. Its production crew works alongside our marketing team, so there's a clear purpose behind what we capture, how we tell the story, and where the finished content appears."
+    - "A filmmaker knows how to bring out the best in someone on camera. A marketer knows which parts of that story will matter most to a prospective customer. At Hand Held Page, you get both. Our parent company, The Customer Story, specializes in authentic, unscripted testimonials and has produced hundreds of customer stories for businesses across the United States. Its production crew works alongside our marketing team, so there's a clear purpose behind what we capture, how we tell the story, and where the finished content appears."
     - "You get professional production with a marketing strategy already behind it."
 video:
   heading: "See the storytelling in action"
