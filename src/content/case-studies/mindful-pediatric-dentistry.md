@@ -23,6 +23,9 @@ results:
   - { metric: "Keywords on page one of Google", before: "0", after: "12", period: "Apr 2026 → Oct 2026" }
   - { metric: "Engagement rate, organic visitors", before: "—", after: "72% (site average 32%)", period: "Oct 2026" }
   - { metric: "Calls from the Google Business Profile", before: "—", after: "51, up 1,175% year over year", period: "Oct 2026" }
+home:
+  headline: "26 new-patient forms online. 51 calls from Google. All in October."
+  blurb: "From emergency dental care to braces, we gave each service its own page for McKinney families. Parents could ask about care through the website or call the office straight from Mindful’s updated Google listing."
 takeaways:
   - key: "keyword-footprint"
     eyebrow: "Keyword footprint"

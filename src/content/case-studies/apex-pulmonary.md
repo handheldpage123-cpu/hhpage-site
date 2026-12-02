@@ -23,6 +23,9 @@ results:
   - { metric: "Keywords ranking in Google", before: "0", after: "47", period: "Launch → Nov 2026" }
   - { metric: "Share of website traffic from organic search", before: "—", after: "65%", period: "Oct 2026" }
   - { metric: "New-patient form submissions", before: "—", after: "21 (14 from organic)", period: "Oct 2026" }
+home:
+  headline: "Google’s first page in 2 cities within 8 months of launch."
+  blurb: "Patients could find Apex before they knew its name. We built the homepage around “pulmonologist in Flower Mound” and gave services like lung testing and sleep care their own pages."
 takeaways:
   - key: "organic-traffic"
     eyebrow: "Organic traffic"

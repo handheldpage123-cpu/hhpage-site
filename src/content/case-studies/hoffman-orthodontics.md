@@ -22,6 +22,9 @@ results:
   - { metric: "Keywords on page one of Google", before: "8", after: "47", period: "Sep 2025 → Sep 2026" }
   - { metric: "Keywords in Google's top 50", before: "37", after: "150", period: "Sep 2025 → Sep 2026" }
   - { metric: "Calls from the Google Business Profile", before: "—", after: "+65% year over year", period: "Oct 2026" }
+home:
+  headline: "80 visits a month from unpaid search. A year later, 731."
+  blurb: "We rebuilt Hoffman’s website around the two things families search for together: the treatment they want and the city they live in. Search became the practice’s biggest source of website traffic."
 takeaways:
   - key: "organic-traffic"
     eyebrow: "Organic traffic"

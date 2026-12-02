@@ -10,15 +10,15 @@ export const site = {
   shortName: 'HHPage',
   legalName: 'hhpage Inc.',
   url: 'https://hhpage.com',
-  tagline: 'Simple, transparent websites and marketing for practices.',
+  tagline: 'We know the work. And we know what works.',
   description:
-    'Hand Held Page (HHPage) is a Texas-based web design and digital marketing agency for dental, orthodontic and medical practices. Websites, SEO, Google Ads, listings and reviews, kept simple, priced fairly, and never upsold.',
+    'HHpage is a digital marketing and advertising agency for dental, orthodontic, and medical practices. Websites, hosting, SEO, Google and Meta advertising, listings, reputation management, and media production from one team.',
   phone: '+1 (832) 409-0868',
   phoneHref: '+18324090868',
   email: 'support@hhpage.com',
   supportEmail: 'support@hhpage.com',
   serviceArea: 'United States',
-  basedIn: 'Texas',
+  basedIn: 'Houston, TX',
   supportHours: 'Monday to Friday, 8am to 5pm Central',
   founded: 2011, // verify
   // Primary conversion (Q1): booked strategy call.
@@ -31,11 +31,24 @@ export const site = {
     instagram: '',
     googleBusiness: '',
   },
-  // Two more proof points are planned once current numbers are pulled (DECISIONS.md follow-up).
-  // Suggested: "x% of clients in the Google map pack" and "x new patient requests tracked last year".
+  // Shown as the three-column stat bar under the hero on the main pages.
   proof: [
-    { value: '100+', label: 'practices served', verify: false },
-    { value: '15', label: 'years in healthcare marketing', verify: false },
+    { value: '100+', label: 'Practices served', verify: false },
+    { value: '15 Years', label: 'Digital marketing experience', verify: false },
+    { value: 'Nationwide Reach', label: 'Based in Houston, TX', verify: false },
+  ],
+  // Closing call to action used on every page unless the page sets its own.
+  cta: {
+    title: 'Big plans for your business? Put us to work.',
+    body: "Tell us what you're working toward, what's getting in the way, or what you think your marketing could be doing better. We'll talk through where we can help and what makes sense for your business.",
+    label: "Let's Talk",
+    href: '/contact/',
+  },
+  // The three sections of the /services/ index, in order. Each service names its group in frontmatter.
+  serviceGroups: [
+    { id: 'foundation', eyebrow: 'Digital Foundation', heading: 'Give every visitor a good place to land.', lede: "Build a better online experience with a website that's designed to perform, easy to use, and kept in good shape." },
+    { id: 'visibility', eyebrow: 'Visibility & Discovery', heading: 'Be where your next customer is looking.', lede: 'Reach people searching for what you offer, browsing their feeds, or comparing businesses in their area.' },
+    { id: 'reputation', eyebrow: 'Reputation & Connection', heading: 'Give people more reasons to choose you.', lede: 'Make the people, experience, and reputation behind your business easier to discover and get to know.' },
   ],
   team: {
     owner: 'Jacob Forbis',

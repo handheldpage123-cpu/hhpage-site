@@ -21,17 +21,36 @@ const page = {
   order: z.number().default(100),
 };
 
+/** Shared shape of a titled section on a service page: small label above the heading, then the heading. */
+const section = z.object({ eyebrow: z.string(), heading: z.string() });
+const titled = z.object({ title: z.string(), body: z.string() });
+
+/**
+ * Service pages are fully structured (no Markdown body) so every page follows the
+ * same outline: hero, intro, solutions, process, advantage, FAQ, closing call to action.
+ */
 const services = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/services' }),
   schema: z.object({
     ...page,
-    shortName: z.string(),
+    shortName: z.string(), // footer, breadcrumbs, home page card
+    homeName: z.string().optional(), // home page card name when it differs from shortName
+    indexName: z.string(), // name on the /services/ index
+    linkLabel: z.string(), // "About SEO" link text on the /services/ index
+    group: z.enum(['foundation', 'visibility', 'reputation']), // section of the /services/ index (see site.serviceGroups)
+    availability: z.string().optional(), // e.g. "Available upon request"
+    lede: z.string(), // line under the H1
+    indexBlurb: z.string(), // paragraph on the /services/ index
+    homeOrder: z.number().optional(), // position on the home page; featured services only
     icon: z.string().default('spark'),
-    outcomes: z.array(z.string()).min(2),
-    includes: z.array(z.string()).min(3),
-    startingAt: z.string().optional(), // e.g. "$X/mo" once pricing is approved
-    featured: z.boolean().default(true), // false = page exists but is not promoted on home/footer
+    featured: z.boolean().default(true), // false = page exists but is not on the home page
+    intro: section.extend({ body: z.array(z.string()).min(1) }),
+    solutions: section.extend({ items: z.array(titled).min(1) }),
+    process: section.extend({ steps: z.array(titled).min(1) }),
+    advantage: section.extend({ body: z.array(z.string()).min(1) }),
+    video: z.object({ heading: z.string(), caption: z.string(), url: z.string().default('') }).optional(), // url = embed URL; empty shows a placeholder
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    cta: z.object({ title: z.string(), body: z.string() }),
     schemaType: z.literal('Service').default('Service'),
   }),
 });
@@ -58,6 +77,8 @@ const caseStudies = defineCollection({
     results: z.array(z.object({ metric: z.string(), before: z.string(), after: z.string(), period: z.string().optional() })).min(1),
     quote: z.object({ text: z.string(), name: z.string(), role: z.string() }).optional(),
     placeholder: z.boolean().default(false),
+    /** Home-page Client Results copy; falls back to the featured takeaway's headline and blurb. */
+    home: z.object({ headline: z.string(), blurb: z.string() }).optional(),
     /** Fields below drive the full case-study layout and the home-page results section. */
     location: z.string().optional(), // "Leawood & Prairie Village, KS"
     launched: z.string().optional(), // "February 27, 2026" — when we launched the site, if we built it

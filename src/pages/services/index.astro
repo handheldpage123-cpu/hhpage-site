@@ -1,31 +1,54 @@
 ---
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
+import ProofBar from '@/components/ProofBar.astro';
 import Cta from '@/components/Cta.astro';
+import Icon from '@/components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
 const services = (await getCollection('services', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
-const title = 'Services';
-const description = 'Websites, SEO, Google Ads and Local Services Ads, listings, reviews, social media and accessibility for dental, orthodontic and medical practices. Simple plans, clear pricing.';
+const title = 'Digital Marketing Services';
+const description = 'Website development and hosting, SEO, Google and Meta advertising, listings, reputation management, social media, and media production from HHpage.';
 ---
 <Base title={title} description={description} schema={[breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Services', url: site.url + '/services/' }])]} markdownPath="/services/index.md">
-  <PageHero crumbs={[{ name: 'Services', href: '/services/' }]} eyebrow="Services" title="Everything a practice needs online. Nothing it doesn't." lede="Most practices start with the Essentials plan: website hosting and management, listing management, reviews displayed on your site, and the EqualBrowse accessibility widget, for one monthly fee. Google Ads and advanced review management are priced on their own." />
-  <section class="section section--tight">
-    <div class="container grid grid--2">
-      {services.map((s) => (
-        <article class="card">
-          <h2 class="h3"><a href={`/services/${s.id}/`}>{s.data.shortName}</a>{!s.data.featured && <span class="pill">On request</span>}</h2>
-          <p class="meta">{s.data.description}</p>
-          <ul class="outcomes">{s.data.outcomes.slice(0, 2).map((o) => <li>{o}</li>)}</ul>
-          <a class="more" href={`/services/${s.id}/`}>About {s.data.shortName.toLowerCase()} →</a>
-        </article>
-      ))}
-    </div>
-  </section>
-  <Cta />
+  <PageHero crumbs={[{ name: 'Services', href: '/services/' }]} title={title} tagline="Make your business hard to miss. And easy to choose." lede="Your next customer could discover you in a dozen different places. HHpage brings the strategy, creative thinking, and technical expertise to make those moments count, wherever they happen.">
+    <div class="cluster"><a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a></div>
+  </PageHero>
+
+  <ProofBar />
+
+  {site.serviceGroups.map((g, n) => (
+    <section class={`section ${n % 2 ? 'section--band' : ''}`} id={g.id}>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--dot">{g.eyebrow}</p>
+          <h2>{g.heading}</h2>
+          <p class="lede">{g.lede}</p>
+        </div>
+        <div class="grid grid--3">
+          {services.filter((s) => s.data.group === g.id).map((s) => (
+            <article class="card svc">
+              <span class="svc__icon"><Icon name={s.data.icon} size={24} /></span>
+              <h3><a href={`/services/${s.id}/`}>{s.data.indexName}</a></h3>
+              {s.data.availability && <p class="svc__note"><em>{s.data.availability}</em></p>}
+              <p class="meta">{s.data.indexBlurb}</p>
+              <a class="more" href={`/services/${s.id}/`} aria-label={`${s.data.linkLabel}`}>{s.data.linkLabel} <Icon name="arrow" size={16} /></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <Cta title="Let's make the right pieces work together." body="Sometimes the next step is something new. Sometimes it's getting more from what you already have. We'll help you find the right mix of services for your business and make sure every piece earns its place." />
 </Base>
 <style>
-  .h3 { font-size: var(--text-xl); display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
-  .outcomes { padding-left: 1.1em; display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+  .svc { display: grid; gap: var(--space-3); align-content: start; }
+  .svc h3 { font-size: var(--text-xl); }
+  .svc h3 a { color: inherit; text-decoration: none; }
+  .svc h3 a:hover { text-decoration: underline; }
+  .svc__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); background: var(--blue-soft); color: var(--blue); }
+  .svc__note { font-size: var(--text-sm); color: var(--muted); margin-top: calc(-1 * var(--space-2)); }
+  .svc .more { margin-top: auto; }
 </style>

@@ -14,7 +14,7 @@ painPoints:
   - "The website was built for the practice, not for the patient trying to find a provider"
   - "Compliance worries have stalled every marketing idea"
   - "Emergency or urgent services are invisible when people search at night"
-recommendedServices: ["web-design-development", "seo", "listing-management", "paid-search", "accessibility"]
+recommendedServices: ["web-design-development", "seo", "listing-management", "paid-search", "accessible-web-design"]
 faqs:
   - q: "Can we run ads and analytics without a HIPAA problem?"
     a: "Yes, with care. We keep patient data out of ad platforms, use consent-aware analytics configuration, and route forms into your CRM rather than third-party tools. We will explain what we do and do not collect."

@@ -7,29 +7,47 @@ import { getCollection } from 'astro:content';
 import { breadcrumbs, person } from '@/lib/schema';
 import { site } from '@/data/site';
 const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
-const title = 'About';
-const description = 'Hand Held Page is a small Texas-based web and marketing team that has served 100+ dental, orthodontic and medical practices for fifteen years. Meet the people you would work with.';
+const title = 'About HHpage';
+const description = 'HHpage is a small digital marketing team that has served 100+ practices over 15 years. Meet the people behind your strategy, website, and campaigns.';
 const url = site.url + '/about/';
 const schema = [breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'About', url }]), ...team.map((t) => person({ name: t.data.name, role: t.data.role, url: `${url}#${t.id}`, sameAs: t.data.linkedin ? [t.data.linkedin] : [] }))];
+const philosophy = [
+  { title: 'Our Mission', body: "To make good marketing work for the practices that need it. That means getting the fundamentals right, putting the right strategies to work, and making sure there's a business reason behind every recommendation. Sometimes the smartest move is doing more. Sometimes it's doing what already works, better." },
+  { title: 'Our Vision', body: 'We believe practices deserve the expertise of a good marketing agency without all the baggage that can come with one. Fair prices, straightforward conversations, and the freedom to invest in what their business actually needs. Good marketing should be within reach, not wrapped in unnecessary complexity.' },
+  { title: 'Our Values', body: "We'd rather earn your business than talk you into it. We don't recommend services just to fill a proposal, and we don't make simple things sound complicated to justify a bigger bill. We explain our thinking, respect your budget, and stand behind the work we agree to do." },
+];
 ---
 <Base title={title} description={description} schema={schema} markdownPath="/about.md">
-  <PageHero crumbs={[{ name: 'About', href: '/about/' }]} eyebrow="About" title="A small team that has done this for a long time." lede="Hand Held Page started with a simple idea: practices deserve marketing they can understand, from people they can reach. Fifteen years and a hundred-plus practices later, that is still the idea." />
+  <PageHero crumbs={[{ name: 'About', href: '/about/' }]} title={title} lede="Hand Held Page started with a simple idea: practices deserve marketing they can understand, from people they can reach. Fifteen years and a hundred-plus practices later, that is still the idea." />
   <ProofBar />
   <section class="section">
-    <div class="container prose">
-      <h2>What we believe</h2>
-      <p>Most practice marketing is simpler than the industry makes it look. A fast site, an active Google profile, consistent listings, steady reviews, and ads only where the margins justify them. Done well and consistently, that is what grows a practice. We do those things, we do them for a fair price, and we do not dress them up or upsell them.</p>
-      <p>We are based in Texas and serve practices across the United States. Support is available Monday to Friday, 8am to 5pm Central.</p>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--dot">Our Philosophy</p>
+        <h2>We know the work. And we know what works.</h2>
+        <p class="lede">There's a difference between knowing what can be done and knowing what's worth doing for your business.</p>
+      </div>
+      <div class="grid grid--3">
+        {philosophy.map((p) => (
+          <article class="card stack">
+            <h3>{p.title}</h3>
+            <p class="meta">{p.body}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
   <section class="section section--band">
     <div class="container">
-      <div class="section-head"><h2>Who you'll work with</h2></div>
+      <div class="section-head">
+        <p class="eyebrow eyebrow--dot">Our Team</p>
+        <h2>Small team. Big plans for your business.</h2>
+        <p class="lede">The people behind your strategy, websites, and campaigns are the same people you'll get to know.</p>
+      </div>
       <div class="grid grid--3">
         {team.map((t) => (
-          <article class="card" id={t.id}>
-            <h3>{t.data.name}</h3>
-            <p class="eyebrow">{t.data.role}</p>
+          <article class="card stack" id={t.id}>
+            <h3>{t.data.name}, {t.data.role}</h3>
             <p class="meta">{t.data.bio}</p>
             {t.data.linkedin && <a href={t.data.linkedin} rel="me noopener">LinkedIn</a>}
           </article>
@@ -37,5 +55,5 @@ const schema = [breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Abo
       </div>
     </div>
   </section>
-  <Cta />
+  <Cta title="Now that we've met, let's talk about your goals." body="You've got the plans. We've got a few good questions, plenty of ideas, and a team that loves putting them to work." />
 </Base>

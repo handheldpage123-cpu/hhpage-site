@@ -3,10 +3,10 @@ import { site } from '@/data/site';
 import Icon from '@/components/Icon.astro';
 interface Props { title?: string; body?: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string } | null; }
 const {
-  title = 'Ready to see what simple, well-run marketing can do?',
-  body = 'A short call. We bring a quick look at where your practice stands today and where we think we can help. You leave with a clear read on what to do first and what it would cost.',
-  primary = site.primaryCta,
-  secondary = { label: 'Or send a message', href: '/contact/' },
+  title = site.cta.title,
+  body = site.cta.body,
+  primary = { label: site.cta.label, href: site.cta.href },
+  secondary = null,
 } = Astro.props;
 ---
 <section class="cta section">

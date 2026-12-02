@@ -2,35 +2,53 @@
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import LeadForm from '@/components/LeadForm.astro';
+import Icon from '@/components/Icon.astro';
 import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
-const title = 'Contact';
-const description = 'Talk to Hand Held Page about your practice website, SEO, Google Ads, listings or reviews. Book a call, send a message, or call us Monday to Friday.';
+const title = 'Contact HHpage';
+const description = 'Contact HHpage with a question about our services, send us a message, or reach client support for website updates and technical assistance.';
 ---
 <Base title={title} description={description} schema={[breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Contact', url: site.url + '/contact/' }]), { '@type': 'ContactPage', '@id': site.url + '/contact/#contactpage', url: site.url + '/contact/' }]} markdownPath="/contact.md">
-  <PageHero crumbs={[{ name: 'Contact', href: '/contact/' }]} eyebrow="Contact" title="Let's talk about your practice." lede="The fastest route is a call. If you would rather write, the form goes straight to us and we reply within one business day." />
+  <PageHero crumbs={[{ name: 'Contact', href: '/contact/' }]} title={title}>
+    <h2 class="hero-h2">What can we help you with?</h2>
+    <p class="lede">From a quick question about our services to an idea you'd like our take on, we'd love to hear from you. Get in touch with the team behind the websites, strategies, and campaigns.</p>
+  </PageHero>
   <section class="section section--tight">
     <div class="container grid contact">
-      <div class="stack">
-        <div class="card stack">
-          <h2 class="h3">Book a strategy call</h2>
-          <p class="meta">A short call. We bring a quick look at where you stand today and where we can help, and you leave with a clear read on what to fix first and what it costs.</p>
-          <a class="btn btn--primary" href="/book/">Pick a time</a>
-        </div>
-        <div class="card stack">
-          <h2 class="h3">Call or email</h2>
-          <p><a href={`tel:${site.phoneHref}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          <p class="meta">Monday to Friday, 8am to 5pm Central. Existing clients: the <a href="/support/">support page</a> gets you to the right person fastest.</p>
-        </div>
-      </div>
       <div class="card">
-        <LeadForm kind="contact" heading="Send a message" />
+        <LeadForm kind="contact" heading="Send us a message." />
       </div>
+      <div class="stack">
+        <h2 class="h3">Get in touch directly.</h2>
+        <div class="card stack">
+          <h3>Office Phone</h3>
+          <p><a href={`tel:${site.phoneHref}`}>{site.phone}</a></p>
+        </div>
+        <div class="card stack">
+          <h3>Location</h3>
+          <p>Houston, TX<br />Serving businesses nationwide.</p>
+        </div>
+        <div class="card stack">
+          <h3>Client Support</h3>
+          <p class="meta">For website updates, technical assistance, and questions about your existing services.</p>
+          <p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
+          <p><a class="more" href="/support/">Submit a support request <Icon name="arrow" size={16} /></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--band">
+    <div class="container narrow stack">
+      <h2>Have bigger plans in mind?</h2>
+      <p>If you're ready to explore what HHpage could do for your business, let's set aside some time to talk strategy.</p>
+      <p><a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a></p>
     </div>
   </section>
 </Base>
 <style>
+  .hero-h2 { font-size: var(--text-2xl); }
   .contact { grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .contact { grid-template-columns: 1fr 1.4fr; align-items: start; } }
-  .h3 { font-size: var(--text-xl); }
+  @media (min-width: 900px) { .contact { grid-template-columns: 1.4fr 1fr; align-items: start; } }
+  .h3 { font-size: var(--text-2xl); }
+  .contact h3 { font-size: var(--text-lg); }
 </style>
