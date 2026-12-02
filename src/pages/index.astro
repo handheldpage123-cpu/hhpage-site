@@ -25,9 +25,9 @@ const title = 'Digital Marketing and Advertising Agency';
 const description = site.description;
 ---
 <Base title={title} description={description} schema={[faqPage(faqs)]} markdownPath="/index.md">
-  <!-- ===== Hero: booking-first, short strategy call form beside the headline ===== -->
+  <!-- ===== Hero: booking-first, short strategy call form beside the headline. No photo: navy with a soft brand glow. ===== -->
   <section class="hero">
-    <img class="hero__photo" src="/images/placeholder-hero-office.webp" srcset="/images/placeholder-hero-office-768.webp 768w, /images/placeholder-hero-office.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high" decoding="async" />
+    <div class="hero__bg" aria-hidden="true"></div>
     <div class="container hero__inner">
       <div class="hero__copy stack">
         <h1>Digital Marketing and Advertising Agency</h1>
@@ -39,7 +39,6 @@ const description = site.description;
         <LeadForm kind="contact" variant="short" location="home_hero" heading="Request a strategy call" submitLabel={site.primaryCta.label} />
       </div>
     </div>
-    <p class="hero__tag">Placeholder photo: client office</p>
   </section>
 
   <ProofBar />
@@ -113,10 +112,15 @@ const description = site.description;
 </Base>
 
 <style>
-  /* Booking-first hero: text sits on a fixed navy tint over the photo, so it reads the same in light and dark themes. */
+  /* Booking-first hero: fixed navy in both themes, with a soft orange/blue glow and a faint dot grid instead of a photo. */
   .hero { position: relative; isolation: isolate; background: var(--navy); color: var(--on-navy); padding-block: var(--space-12); overflow: hidden; }
-  .hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navy); opacity: 0.76; }
+  .hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(50% 70% at 100% 100%, color-mix(in srgb, var(--accent-on-navy) 30%, transparent), transparent 70%),
+      radial-gradient(45% 65% at 0% 0%, color-mix(in srgb, #2C56A3 55%, transparent), transparent 70%); }
+  .hero__bg::after { content: ""; position: absolute; inset: 0; opacity: .3;
+    background-image: radial-gradient(rgba(255,255,255,.28) 1px, transparent 1px); background-size: 24px 24px;
+    mask-image: radial-gradient(60% 80% at 30% 40%, #000, transparent); -webkit-mask-image: radial-gradient(60% 80% at 30% 40%, #000, transparent); }
   .hero__inner { display: grid; gap: var(--space-8); align-items: center; }
   @media (min-width: 900px) { .hero { padding-block: var(--space-16); } .hero__inner { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-12); } }
   .hero h1 { color: var(--on-navy); max-width: 14ch; }
@@ -129,7 +133,6 @@ const description = site.description;
   .hero__form :global(h2) { font-size: var(--text-xl); }
   .hero__form :global(.btn) { width: 100%; justify-content: center; }
   .hero__form :global(.cluster) { display: grid; }
-  .hero__tag { position: absolute; left: var(--gutter); bottom: var(--space-2); margin: 0; font-size: var(--text-xs); color: var(--on-navy-muted); }
 
   .tile-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--blue-soft); color: var(--blue); }
   .tile-icon--accent { background: var(--accent); color: var(--accent-ink); width: 40px; height: 40px; }
