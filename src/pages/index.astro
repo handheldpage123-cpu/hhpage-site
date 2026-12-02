@@ -1,104 +1,110 @@
 ---
 import Base from '@/layouts/Base.astro';
 import ProofBar from '@/components/ProofBar.astro';
+import FeaturedResults from '@/components/FeaturedResults.astro';
+import LeadForm from '@/components/LeadForm.astro';
 import Cta from '@/components/Cta.astro';
 import Faqs from '@/components/Faqs.astro';
+import Icon from '@/components/Icon.astro';
 import { site } from '@/data/site';
 import { getCollection } from 'astro:content';
 import { faqPage } from '@/lib/schema';
 
-const services = (await getCollection('services', ({ data }) => !data.draft && data.featured)).sort((a, b) => a.data.order - b.data.order);
+const services = (await getCollection('services', ({ data }) => !data.draft && data.featured)).sort((a, b) => (a.data.homeOrder ?? 999) - (b.data.homeOrder ?? 999));
 const industries = (await getCollection('industries', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order).map((f) => ({ q: f.data.question, a: f.data.answer }));
 
-const title = site.name;
+const industryIcon: Record<string, string> = { dental: 'tooth', orthodontic: 'braces', medical: 'medical' };
+const advantages = [
+  { icon: 'spark', title: 'Brilliantly Simple Strategy', body: "You don't need to be a marketing expert. That's our job. We build data-informed strategies around your business goals and make sure you understand the thinking behind every move." },
+  { icon: 'target', title: 'Every Dollar Justified', body: 'Less throwing ideas at the wall. More knowing where to aim. We use data, smart targeting, and continuous optimization to put your marketing resources where they matter most.' },
+  { icon: 'star', title: 'Specialists With Range', body: 'Creative minds, technical know-how, and years of hands-on experience. Our specialists know their craft and how to make it work alongside everything else.' },
+];
+
+const title = 'Digital Marketing and Advertising Agency';
 const description = site.description;
 ---
 <Base title={title} description={description} schema={[faqPage(faqs)]} markdownPath="/index.md">
+  <!-- ===== Hero: booking-first, short strategy call form beside the headline ===== -->
   <section class="hero">
+    <img class="hero__photo" src="/images/placeholder-hero-office.webp" srcset="/images/placeholder-hero-office-768.webp 768w, /images/placeholder-hero-office.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high" decoding="async" />
     <div class="container hero__inner">
       <div class="hero__copy stack">
-        <p class="eyebrow">Web design and digital marketing for practices</p>
-        <h1>Practice marketing, kept simple and priced fairly.</h1>
-        <p class="lede">We build websites and run SEO, Google Ads, listings and reviews for dental, orthodontic and medical practices. We keep it simple because simple is what works, and we will never push you to spend more than you need to.</p>
-        <div class="cluster">
-          <a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a>
-          <a class="btn btn--secondary" href="/how-we-work/">How we work</a>
-        </div>
+        <h1>Digital Marketing and Advertising Agency</h1>
+        <p class="hero__tagline">We know the work. And we know what works.</p>
+        <p class="hero__lede">At Hand Held Page, we combine experienced marketing minds, data-informed decisions, and thoughtful execution to help your business reach the right audience and turn attention into action.</p>
+        <p class="hero__jump"><a class="btn btn--primary btn--lg" href="#strategy-call">{site.primaryCta.label} <Icon name="arrow" size={18} /></a></p>
       </div>
-      <aside class="hero__aside" aria-label="What you get">
-        <p class="eyebrow">The deal</p>
-        <ul>
-          <li>Clear pricing, agreed before work starts.</li>
-          <li>Month-to-month on monthly services.</li>
-          <li>You talk to the people doing the work.</li>
-          <li>You own your website and your data.</li>
-          <li>Real support, Monday to Friday.</li>
-        </ul>
-      </aside>
+      <div class="hero__form card" id="strategy-call">
+        <LeadForm kind="contact" variant="short" location="home_hero" heading="Request a strategy call" submitLabel={site.primaryCta.label} />
+      </div>
     </div>
+    <p class="hero__tag">Placeholder photo: client office</p>
   </section>
 
   <ProofBar />
 
+  <!-- ===== The Hand Held Page Advantage ===== -->
   <section class="section">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Services</p>
-        <h2>A few things move a practice's numbers. We do those well.</h2>
-        <p class="lede">Most practices start with our Essentials plan (website hosting and management, listings, reviews on your site, accessibility) and add Google Ads or advanced review management when the numbers justify it.</p>
+      <div class="section-head reveal">
+        <p class="eyebrow eyebrow--dot">The Hand Held Page Advantage</p>
+        <h2>One agency for the strategy, the website, and the campaign.</h2>
+        <p class="lede">It takes the right people making all the right pieces work together.</p>
       </div>
-      <div class="grid grid--3">
-        {services.map((s) => (
-          <a class="card card--link" href={`/services/${s.id}/`}>
-            <h3>{s.data.shortName}</h3>
-            <p class="meta">{s.data.summary}</p>
-            <span class="more">Learn more →</span>
-          </a>
+      <div class="grid grid--3 reveal-group">
+        {advantages.map((a, i) => (
+          <article class="card adv reveal" style={`--delay:${i * 60}ms`}>
+            <span class="tile-icon"><Icon name={a.icon} size={24} /></span>
+            <h3>{a.title}</h3>
+            <p class="meta">{a.body}</p>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
+  <!-- ===== Our Services ===== -->
   <section class="section section--band">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Industries</p>
-        <h2>Built for the way patients find a practice</h2>
-        <p class="lede">We have run the same playbooks for fifteen years in healthcare. Pick your specialty for what works there.</p>
+      <div class="section-head reveal">
+        <p class="eyebrow eyebrow--dot">Our Services</p>
+        <h2>Digital strategy you can see, click, and measure.</h2>
+        <p class="lede">From getting found to getting results, we make every digital touchpoint count.</p>
       </div>
-      <div class="grid grid--3">
-        {industries.map((i) => (
-          <a class="card card--link" href={`/industries/${i.id}/`}>
-            <h3>{i.data.shortName}</h3>
-            <p class="meta">{i.data.summary}</p>
-            <span class="more">See the playbook →</span>
+      <div class="svc reveal-group">
+        {services.map((s, i) => (
+          <a class="svc__tile reveal" href={`/services/${s.id}/`} style={`--delay:${(i % 3) * 60}ms`}>
+            <span class="tile-icon"><Icon name={s.data.icon} size={24} /></span>
+            <h3>{s.data.homeName ?? s.data.shortName}</h3>
+            <p class="meta">{s.data.summary}</p>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="grid grid--2 why">
-        <div class="stack">
-          <p class="eyebrow">Why practices switch to us</p>
-          <h2>Marketing is simpler than most agencies make it look.</h2>
-          <p>A fast site with a page per treatment, an active Google profile, consistent listings, a steady flow of reviews, and ads only where the margins justify them. We do those well and skip the rest. We are transparent about what is working and what is not, and we let you make the spending decisions with that in front of you.</p>
-          <p><a href="/how-we-work/">Read how we work →</a></p>
-        </div>
-        <div class="card stack">
-          <h3>What a first call covers</h3>
-          <ol>
-            <li>Where your new patients come from now, as far as the data shows.</li>
-            <li>What your site, listings and reviews look like next to the practice down the street.</li>
-            <li>The two or three changes most likely to move the number.</li>
-            <li>What each would cost, in writing.</li>
-          </ol>
-          <a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a>
-        </div>
+  <FeaturedResults />
+
+  <!-- ===== Businesses We Serve ===== -->
+  <section class="section section--band">
+    <div class="container serve">
+      <div class="stack reveal">
+        <p class="eyebrow eyebrow--dot">Businesses We Serve</p>
+        <h2>Marketing is our business. Yours is our focus.</h2>
+        <p>Patients to care for. A team counting on you. Plenty to manage before marketing even makes the list. We help dental, orthodontic, and medical practices take marketing off their plates, from building the right strategy to putting it into action. You focus on running your practice. We'll handle the marketing.</p>
       </div>
+      <ul class="serve__links reveal" style="--delay: 100ms">
+        {industries.map((i) => (
+          <li>
+            <a href={`/industries/${i.id}/`}>
+              <span class="tile-icon tile-icon--accent"><Icon name={industryIcon[i.id] ?? 'spark'} size={22} /></span>
+              <span class="serve__name">{i.data.shortName} Practices</span>
+              <Icon name="arrow" size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -107,11 +113,43 @@ const description = site.description;
 </Base>
 
 <style>
-  .hero { padding-block: var(--space-16) var(--space-12); }
-  .hero__inner { display: grid; gap: var(--space-8); align-items: start; }
-  @media (min-width: 900px) { .hero__inner { grid-template-columns: 3fr 2fr; } }
-  .hero h1 { max-width: 18ch; }
-  .hero__aside { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-lg); padding: var(--space-6); display: grid; gap: var(--space-3); }
-  .hero__aside ul { padding-left: 1.1em; display: grid; gap: var(--space-2); font-weight: 600; }
-  .why ol { padding-left: 1.25em; display: grid; gap: var(--space-2); }
+  /* Booking-first hero: text sits on a fixed navy tint over the photo, so it reads the same in light and dark themes. */
+  .hero { position: relative; isolation: isolate; background: var(--navy); color: var(--on-navy); padding-block: var(--space-12); overflow: hidden; }
+  .hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navy); opacity: 0.76; }
+  .hero__inner { display: grid; gap: var(--space-8); align-items: center; }
+  @media (min-width: 900px) { .hero { padding-block: var(--space-16); } .hero__inner { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-12); } }
+  .hero h1 { color: var(--on-navy); max-width: 14ch; }
+  .hero__tagline { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); color: var(--on-navy); }
+  .hero__lede { font-size: var(--text-lg); color: var(--on-navy-muted); max-width: 46ch; }
+  .hero__jump { margin: 0; }
+  .hero__copy a:focus-visible { outline-color: var(--on-navy); }
+  @media (min-width: 900px) { .hero__jump { display: none; } }
+  .hero__form { color: var(--ink); scroll-margin-top: 88px; box-shadow: var(--shadow); }
+  .hero__form :global(h2) { font-size: var(--text-xl); }
+  .hero__form :global(.btn) { width: 100%; justify-content: center; }
+  .hero__form :global(.cluster) { display: grid; }
+  .hero__tag { position: absolute; left: var(--gutter); bottom: var(--space-2); margin: 0; font-size: var(--text-xs); color: var(--on-navy-muted); }
+
+  .tile-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--blue-soft); color: var(--blue); }
+  .tile-icon--accent { background: var(--accent); color: var(--accent-ink); width: 40px; height: 40px; }
+  .adv { display: grid; gap: var(--space-3); align-content: start; }
+
+  /* Services: nine equal tiles, three across on desktop */
+  .svc { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  @media (min-width: 900px) { .svc { grid-template-columns: repeat(3, 1fr); } }
+  .svc__tile { position: relative; display: grid; align-content: start; gap: var(--space-3); padding: var(--space-6); border-radius: var(--radius-lg); color: inherit; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .svc__tile:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--blue) 50%, var(--line)); }
+  .svc__tile:nth-child(3n) .tile-icon { background: var(--accent-soft); color: var(--accent); }
+  .svc__tile h3 { font-size: var(--text-lg); }
+  .svc__tile .meta { color: var(--muted); font-size: var(--text-sm); }
+
+  /* Businesses we serve */
+  .serve { display: grid; gap: var(--space-8); align-items: center; }
+  @media (min-width: 900px) { .serve { grid-template-columns: 1.2fr 1fr; gap: var(--space-16); } }
+  .serve__links { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+  .serve__links a { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line); color: inherit; text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .serve__links a:hover { transform: translateX(4px); box-shadow: var(--shadow-sm); border-color: color-mix(in srgb, var(--blue) 50%, var(--line)); }
+  .serve__name { flex: 1; }
 </style>

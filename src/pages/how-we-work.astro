@@ -1,59 +1,68 @@
 ---
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
+import ProofBar from '@/components/ProofBar.astro';
 import Cta from '@/components/Cta.astro';
 import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
-const title = 'How we work';
-const description = 'How Hand Held Page runs a practice marketing engagement: clear pricing, month-to-month services, you talk to the people doing the work, and you own everything. Simple on purpose.';
+const title = 'How We Work';
+const description = 'How Hand Held Page works: we study your practice and competition, put a written plan and price in front of you, do the work, and report on what it produced.';
 const steps = [
-  { n: '01', t: 'A short call', d: 'We look at your site, listings, reviews and ads next to the practice down the street, and walk you through a short view of where you stand today and where we think we can help.' },
-  { n: '02', t: 'A written plan with a number', d: 'What we will do, in what order, and what it costs. If it is a website, that is the price. If it is a monthly service, that is the monthly fee. Anything custom beyond that, we quote before we start.' },
-  { n: '03', t: 'We do the work', d: 'The people you met on the call do the work. There is no account manager layer. You will get a question from us when we need something and silence when we do not.' },
-  { n: '04', t: 'You see the numbers', d: 'Monthly performance reporting in plain language: calls, bookings, rankings, spend. If something is not working, we say so.' },
+  { n: '01', t: 'Understanding', k: 'Your practice. Your competition. The bigger picture.', d: "We start by seeing your business the way potential customers do. Where do you show up in local search? Is your website turning visits into inquiries? How are your competitors getting noticed? We'll dig into your existing marketing, from search visibility to advertising performance, to understand what's pulling its weight and where there's room to improve." },
+  { n: '02', t: 'Planning', k: "What we'd do. Why we'd do it. What it'll cost.", d: "A good recommendation comes with a reason. We'll put together a written plan that prioritizes the work, explains what each recommendation is meant to accomplish, and lays out the cost. Website projects get a fixed quote, while ongoing services have a set monthly fee. You'll know what you're investing in before we get started, with any additional work discussed and quoted separately." },
+  { n: '03', t: 'Working', k: "The plan's set. The team's on it. The work gets moving.", d: "Now we get into the details. Depending on the plan, that might mean improving your website's performance and search visibility, refining ad targeting, or getting a new site ready for launch. Our team handles the technical work and keeps things moving, bringing you in when your input or approval matters. You stay involved in the decisions without having to manage every task." },
+  { n: '04', t: 'Learning', k: "What worked. What changed. What's next.", d: "We look beyond traffic and clicks to understand what your marketing is actually bringing in. Our monthly reports connect performance metrics, from search rankings to tracked inquiries and advertising costs, with the work behind them. We'll show you what's gaining ground, where the numbers call for a closer look, and how those findings can guide the next round of improvements." },
 ];
 ---
 <Base title={title} description={description} schema={[breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'How we work', url: site.url + '/how-we-work/' }])]} markdownPath="/how-we-work.md">
-  <PageHero crumbs={[{ name: 'How we work', href: '/how-we-work/' }]} eyebrow="How we work" title="Simple on purpose." lede="Agencies have a habit of over-complicating marketing so they can charge more than the work is worth. We run things the other way." />
-  <section class="section section--tight">
+  <PageHero crumbs={[{ name: 'How we work', href: '/how-we-work/' }]} title={title} lede="We do our homework, put the plan in writing, and get on with the work.">
+    <div class="cluster"><a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a></div>
+  </PageHero>
+  <ProofBar />
+  <section class="section">
+    <div class="container split">
+      <h2>So, what happens after hello?</h2>
+      <p class="lede">You know your practice from the inside. We bring a fresh perspective on how it shows up to the outside world. Put those two perspectives together, and we've got a good place to start.</p>
+    </div>
+  </section>
+  <section class="section section--band">
     <div class="container">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--dot">The Process</p>
+        <h2>Here's how we go from talking to doing.</h2>
+      </div>
       <ol class="steps">
         {steps.map((s) => (
           <li class="step">
-            <span class="step__n">{s.n}</span>
-            <div class="stack"><h2 class="h3">{s.t}</h2><p>{s.d}</p></div>
+            <span class="step__n" aria-hidden="true">{s.n}</span>
+            <div class="stack">
+              <h3>{s.t}</h3>
+              <p class="step__k"><strong>{s.k}</strong></p>
+              <p>{s.d}</p>
+            </div>
           </li>
         ))}
       </ol>
     </div>
   </section>
-  <section class="section section--band">
-    <div class="container grid grid--2">
-      <div class="prose">
-        <h2>What we promise</h2>
-        <ul>
-          <li><strong>Clear pricing.</strong> Projects are quoted by scope and the number in the plan is the number on the invoice. Custom work beyond scope is billed hourly, agreed in advance.</li>
-          <li><strong>No long-term contracts required.</strong> Monthly services run month to month. A 12-month term is an option that can reduce or waive the website fee, never a requirement.</li>
-          <li><strong>You own everything.</strong> Your website, your domain, your ad accounts, your data. We will hand it all over if you ever go.</li>
-          <li><strong>A real person answers.</strong> Support Monday to Friday, 8am to 5pm Central.</li>
-        </ul>
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="eyebrow eyebrow--dot">Client Ownership</p>
+        <h2>Your website. Your accounts. Your call.</h2>
       </div>
-      <div class="prose">
-        <h2>What we skip</h2>
-        <ul>
-          <li>Brand workshops and strategy decks that do not change what a patient sees.</li>
-          <li>Line items you will never use. Our Essentials plan bundles only the things every practice uses.</li>
-          <li>Upsells. We lay out performance and the competitive picture and let you decide.</li>
-          <li>Reports designed to be impressive rather than readable.</li>
-        </ul>
-      </div>
+      <p class="lede">We may be the ones building your website and managing your marketing, but the work belongs to your business. Your website, domain, advertising accounts, and data stay yours. If you ever decide to take things in another direction, we'll hand everything over. The keys are yours to keep.</p>
     </div>
   </section>
-  <Cta />
+  <Cta title="We've got a process. You've got plans. Let's put them together." body="Got something in mind for your business? We'd love to hear it. Bring us what you're working toward, and we'll bring a fresh perspective on how to get there." />
 </Base>
 <style>
-  .steps { list-style: none; padding: 0; display: grid; gap: var(--space-8); }
-  .step { display: grid; grid-template-columns: auto 1fr; gap: var(--space-6); align-items: start; max-width: 70ch; }
+  .split { display: grid; gap: var(--space-6); }
+  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1.2fr; gap: var(--space-16); align-items: start; } }
+  .steps { list-style: none; padding: 0; display: grid; gap: var(--space-4); }
+  @media (min-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .step { display: grid; grid-template-columns: auto 1fr; gap: var(--space-5); align-items: start; padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); }
   .step__n { font-family: var(--font-mono); color: var(--accent-text); font-size: var(--text-lg); padding-top: 0.2em; }
-  .h3 { font-size: var(--text-xl); }
+  .step h3 { font-size: var(--text-xl); }
+  .step__k { font-family: var(--font-display); }
 </style>

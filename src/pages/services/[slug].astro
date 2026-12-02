@@ -1,9 +1,11 @@
 ---
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
+import ProofBar from '@/components/ProofBar.astro';
 import Cta from '@/components/Cta.astro';
 import Faqs from '@/components/Faqs.astro';
-import { getCollection, render } from 'astro:content';
+import Placeholder from '@/components/Placeholder.astro';
+import { getCollection } from 'astro:content';
 import { breadcrumbs, service as serviceSchema, faqPage } from '@/lib/schema';
 import { site } from '@/data/site';
 
@@ -12,54 +14,110 @@ export async function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.id }, props: { entry: s } }));
 }
 const { entry } = Astro.props;
-const { Content } = await render(entry);
-const industries = (await getCollection('industries', ({ data }) => !data.draft)).filter((i) => i.data.recommendedServices.includes(entry.id));
+const d = entry.data;
 const url = `${site.url}/services/${entry.id}/`;
 const schema = [
-  breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Services', url: site.url + '/services/' }, { name: entry.data.shortName, url }]),
-  serviceSchema({ url, name: entry.data.title, description: entry.data.description, audience: 'Dental, orthodontic and medical practices' }),
-  faqPage(entry.data.faqs),
+  breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Services', url: site.url + '/services/' }, { name: d.shortName, url }]),
+  serviceSchema({ url, name: d.title, description: d.description, audience: 'Dental, orthodontic and medical practices' }),
+  faqPage(d.faqs),
 ];
+const pad = (n: number) => String(n + 1).padStart(2, '0');
 ---
-<Base title={entry.data.metaTitle ?? entry.data.title} description={entry.data.description} schema={schema} datePublished={entry.data.datePublished} dateModified={entry.data.dateModified} markdownPath={`/services/${entry.id}.md`}>
-  <PageHero crumbs={[{ name: 'Services', href: '/services/' }, { name: entry.data.shortName, href: `/services/${entry.id}/` }]} eyebrow={entry.data.shortName} title={entry.data.title} lede={entry.data.description} updated={entry.data.dateModified}>
+<Base title={d.metaTitle ?? d.title} description={d.description} schema={schema} datePublished={d.datePublished} dateModified={d.dateModified} markdownPath={`/services/${entry.id}.md`}>
+  <PageHero crumbs={[{ name: 'Services', href: '/services/' }, { name: d.shortName, href: `/services/${entry.id}/` }]} title={d.title} lede={d.lede} updated={d.dateModified}>
     <div class="cluster">
       <a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a>
-      <a class="btn btn--secondary" href="/contact/">Ask a question</a>
     </div>
   </PageHero>
 
-  <section class="section--tight section--band">
-    <div class="container grid grid--3">
-      {entry.data.outcomes.map((o) => <p class="outcome">{o}</p>)}
+  <ProofBar />
+
+  <section class="section">
+    <div class="container intro">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--dot">{d.intro.eyebrow}</p>
+        <h2>{d.intro.heading}</h2>
+      </div>
+      <div class="intro__body stack">
+        {d.intro.body.map((p, i) => <p class={i > 0 && i === d.intro.body.length - 1 ? 'closer' : undefined}>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--dot">{d.solutions.eyebrow}</p>
+        <h2>{d.solutions.heading}</h2>
+      </div>
+      <div class="grid grid--3">
+        {d.solutions.items.map((s) => (
+          <article class="card stack">
+            <h3>{s.title}</h3>
+            <p class="meta">{s.body}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container grid detail">
-      <div class="prose"><Content /></div>
-      <aside class="card stack" aria-labelledby="includes">
-        <h2 id="includes" class="h4">What's included</h2>
-        <ul class="includes">{entry.data.includes.map((i) => <li>{i}</li>)}</ul>
-        {entry.data.startingAt && <p class="meta">From {entry.data.startingAt}</p>}
-        {industries.length > 0 && (
-          <div>
-            <p class="eyebrow">Works for</p>
-            <div class="cluster">{industries.map((i) => <a class="pill" href={`/industries/${i.id}/`}>{i.data.shortName}</a>)}</div>
-          </div>
-        )}
-      </aside>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--dot">{d.process.eyebrow}</p>
+        <h2>{d.process.heading}</h2>
+      </div>
+      <ol class="steps">
+        {d.process.steps.map((s, i) => (
+          <li class="step">
+            <span class="step__n" aria-hidden="true">{pad(i)}</span>
+            <div class="stack"><h3>{s.title}</h3><p>{s.body}</p></div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <Faqs items={entry.data.faqs} title={`${entry.data.shortName}: questions people ask`} />
-  <Cta />
+  <section class="section section--band">
+    <div class="container intro">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--dot">{d.advantage.eyebrow}</p>
+        <h2>{d.advantage.heading}</h2>
+      </div>
+      <div class="intro__body stack">
+        {d.advantage.body.map((p, i) => <p class={i > 0 && i === d.advantage.body.length - 1 ? 'closer' : undefined}>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  {d.video && (
+    <section class="section">
+      <div class="container video">
+        <div class="section-head"><h2>{d.video.heading}</h2></div>
+        {d.video.url ? (
+          <div class="video__frame"><iframe src={d.video.url} title={d.video.heading} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+        ) : (
+          <Placeholder label="Testimonial video from The Customer Story" ratio="16 / 9" />
+        )}
+        <p class="video__caption">{d.video.caption}</p>
+      </div>
+    </section>
+  )}
+
+  <Faqs items={d.faqs} />
+  <Cta title={d.cta.title} body={d.cta.body} />
 </Base>
 <style>
-  .outcome { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); padding-left: var(--space-4); border-left: 3px solid var(--accent); }
-  .detail { grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .detail { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } }
-  .h4 { font-size: var(--text-lg); }
-  .includes { padding-left: 1.1em; display: grid; gap: var(--space-2); }
-  .pill { text-decoration: none; }
+  .intro { display: grid; gap: var(--space-6); }
+  @media (min-width: 900px) { .intro { grid-template-columns: 1fr 1.2fr; gap: var(--space-16); align-items: start; } .intro .section-head { margin-bottom: 0; } }
+  .intro__body { font-size: var(--text-lg); }
+  .closer { font-family: var(--font-display); font-weight: 600; }
+  .steps { list-style: none; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .step { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: start; padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+  .step__n { font-family: var(--font-mono); color: var(--accent-text); font-size: var(--text-lg); padding-top: 0.1em; }
+  .step h3 { font-size: var(--text-lg); }
+  .video { max-width: 900px; }
+  .video__frame { aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); }
+  .video__frame iframe { width: 100%; height: 100%; border: 0; }
+  .video__caption { margin-top: var(--space-3); font-weight: 600; }
 </style>

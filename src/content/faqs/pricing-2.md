@@ -1,6 +1,6 @@
 ---
 question: "Do you require long-term contracts?"
-answer: "No. Monthly services like SEO, ads and listings run month to month. If you prefer, a 12-month term can reduce or waive the website development fee, and after the first year it goes back to month to month."
+answer: "Our ongoing marketing services are available on a month-to-month basis. We also offer optional commitments that can reduce or waive certain website development or advertising setup fees. We'll explain the available options and their terms before you decide what's right for your business."
 topic: pricing
 order: 20
 ---

@@ -1,6 +1,6 @@
 ---
 question: "Do you only work with healthcare practices?"
-answer: "Most of our clients are dental, orthodontic and medical practices, and that is where our playbooks are sharpest. We do take on other local businesses when the fit is right."
+answer: "Healthcare is our specialty, not our limit. We work primarily with dental, orthodontic, and medical practices, where we've built years of industry experience. We also partner with businesses outside healthcare when we're confident we can bring the right expertise to the table."
 topic: general
 order: 40
 ---

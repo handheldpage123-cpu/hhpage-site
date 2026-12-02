@@ -1,0 +1,48 @@
+---
+/**
+ * Home-page Client Results: one card per published case study, showing the
+ * graphic of its featured takeaway with the home-page headline and blurb
+ * (`home` in the case study's frontmatter; falls back to the takeaway's own copy).
+ */
+import Viz from '@/components/Viz.astro';
+import Icon from '@/components/Icon.astro';
+import { getCollection } from 'astro:content';
+const studies = (await getCollection('caseStudies', ({ data }) => !data.draft && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
+const items = studies.flatMap((c) => {
+  const t = c.data.takeaways.find((x) => x.featured);
+  return t ? [{ id: c.id, client: c.data.client, viz: t.viz, headline: c.data.home?.headline ?? t.headline, blurb: c.data.home?.blurb ?? t.blurb }] : [];
+});
+---
+{items.length > 0 && (
+  <section class="section results-sec">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow eyebrow--dot">Client Results</p>
+        <h2>Be the brand your competitors bring up in meetings.</h2>
+      </div>
+      <div class="results reveal-group">
+        {items.map((r, i) => (
+          <article class="card result reveal" style={`--delay:${i * 80}ms`}>
+            <Viz src={r.viz} />
+            <h3>{r.client}</h3>
+            <p class="result__stat"><strong>{r.headline}</strong></p>
+            <p class="meta">{r.blurb}</p>
+            <a class="more" href={`/work/${r.id}/`} aria-label={`Read the ${r.client} case study`}>Read the case study <Icon name="arrow" size={16} /></a>
+          </article>
+        ))}
+      </div>
+      <p class="results__more reveal"><a class="btn btn--secondary" href="/work/">See all our work <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+)}
+<style>
+  .results { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .result { padding: 0; display: grid; gap: var(--space-2); align-content: start; overflow: hidden; }
+  .result :global(.viz) { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; margin-bottom: var(--space-3); }
+  .result > :not(:global(.viz)) { margin-inline: var(--space-6); }
+  .result > :last-child { margin-bottom: var(--space-6); }
+  .result h3 { font-size: var(--text-sm); font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .result__stat { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.25; }
+  .result .meta { color: var(--muted); }
+  .results__more { margin-top: var(--space-8); }
+</style>

@@ -3,11 +3,13 @@ import Breadcrumbs from './Breadcrumbs.astro';
 interface Props {
   eyebrow?: string;
   title: string;
+  /** Bold line between the H1 and the lede. */
+  tagline?: string;
   lede?: string;
   crumbs?: { name: string; href: string }[];
   updated?: Date;
 }
-const { eyebrow, title, lede, crumbs, updated } = Astro.props;
+const { eyebrow, title, tagline, lede, crumbs, updated } = Astro.props;
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' });
 ---
 <section class="page-hero">
@@ -15,6 +17,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'UTC', month:
     {crumbs && <Breadcrumbs items={crumbs} />}
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
+    {tagline && <p class="page-hero__tagline">{tagline}</p>}
     {lede && <p class="lede">{lede}</p>}
     <slot />
     {updated && <p class="updated">Last updated {fmt(updated)}</p>}
@@ -23,4 +26,5 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'UTC', month:
 <style>
   .page-hero { padding-block: var(--space-12) var(--space-8); }
   .page-hero h1 { max-width: 22ch; }
+  .page-hero__tagline { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); }
 </style>

@@ -8,6 +8,10 @@
 /book-with-steven/     /book/                               301
 /services/local-services-ads/  /services/paid-search/       301
 
+# URLs that moved during the December 2026 copy revision.
+/services/accessibility/   /services/accessible-web-design/   301
+/contact/thank-you/        /thank-you/                         301
+
 # Client-only pages from the old site. CONFIRM before launch (DECISIONS.md): these may still be in use by clients.
 # /billing/ and /ach/ exist again as hidden pages (noindex).
 /ach-payment/          /ach/                                301
