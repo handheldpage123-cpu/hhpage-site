@@ -69,6 +69,8 @@ const logos: { client: string; url: string; src: string; bg?: string }[] = [
   ...studies.filter((c) => c.data.logo && c.data.website).slice(0, 3).map((c) => ({ src: c.data.logo!, client: c.data.client, url: c.data.website! })),
   ...moreLogos,
 ];
+// Dark mode shows a white-on-transparent version of each logo (Steven, 2026-12-10). Files: public/images/clients/white/.
+const whiteLogo = (src: string) => `/images/clients/white/${src.split('/').pop()!.replace('-logo', '')}`;
 const shotFor = (industry: string) => shots.find((s) => s.industry === industry);
 
 const advantages = [
@@ -112,7 +114,7 @@ const description = site.description;
             <ul class="logos__track" aria-label={copy ? undefined : 'Clients'} aria-hidden={copy ? 'true' : undefined}>
               {logos.map((l) => (
                 <li class="lg" style={l.bg ? `background:${l.bg}` : undefined}>
-                  <a href={l.url} target="_blank" rel="noopener" tabindex={copy ? -1 : undefined} aria-label={`Visit the ${l.client} website (opens in a new tab)`}><img src={l.src} alt={`${l.client} logo`} loading="lazy" /></a>
+                  <a href={l.url} target="_blank" rel="noopener" tabindex={copy ? -1 : undefined} aria-label={`Visit the ${l.client} website (opens in a new tab)`}><img class="lg__color" src={l.src} alt={`${l.client} logo`} loading="lazy" /><img class="lg__white" src={whiteLogo(l.src)} alt={`${l.client} logo`} loading="lazy" /></a>
                 </li>
               ))}
             </ul>

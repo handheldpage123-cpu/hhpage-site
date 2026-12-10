@@ -165,6 +165,10 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .lg{flex:none;width:204px;display:grid;place-items:center;height:84px;padding:.9rem 1.1rem;background:#fff;border:1px solid var(--line)}
 .lg img{max-height:52px;width:auto;max-width:100%;object-fit:contain}
 .lg a{display:grid;place-items:center;width:100%;height:100%}
+/* dark mode: white logos on a transparent background, no tile */
+.lg__white{display:none}
+:root[data-theme="dark"] .lg{background:transparent;border-color:transparent;padding-inline:.5rem}:root[data-theme="dark"] .lg__color{display:none}:root[data-theme="dark"] .lg__white{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg{background:transparent;border-color:transparent;padding-inline:.5rem}:root:not([data-theme="light"]) .lg__color{display:none}:root:not([data-theme="light"]) .lg__white{display:block}}
 .lg--ph{padding:.4rem;background:transparent}.lg--ph .ph{width:100%;height:100%}
 @media (max-width:599px){.lg{width:160px;height:72px}}
 .svc-sec{background:var(--surface);border-block:1px solid var(--line)}
