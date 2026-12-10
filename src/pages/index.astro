@@ -29,7 +29,19 @@ const results = studies.flatMap((c) => {
 // Real client sites shown in the hero and beside each industry link.
 const host = (url?: string) => (url ? new URL(url).hostname.replace(/^www\./, '') : '');
 const shots = studies.filter((c) => c.data.screenshot).map((c) => ({ src: c.data.screenshot!, host: host(c.data.website), client: c.data.client, industry: c.data.industry }));
-const logos = studies.filter((c) => c.data.logo).map((c) => ({ src: c.data.logo!, client: c.data.client }));
+// Clients shown on the home page that have no case study yet (Steven, 2026-12-10).
+const jennings = { client: 'Jennings Orthodontics', url: 'https://drjenningsortho.com/', shot: '/images/work/jennings-home.jpg', logo: '/images/work/jennings-logo.png' };
+const guardian = { client: 'Guardian Capital', url: 'https://guardiancapitalllc.com/', logo: '/images/work/guardian-logo.png' };
+// Hero: Apex, Mindful, then Jennings at the bottom of the stack.
+const heroShots = [
+  ...['apex-pulmonary', 'mindful-pediatric-dentistry'].flatMap((id) => { const c = studies.find((x) => x.id === id); return c?.data.screenshot && c.data.website ? [{ src: c.data.screenshot, host: host(c.data.website), client: c.data.client, url: c.data.website }] : []; }),
+  { src: jennings.shot, host: host(jennings.url), client: jennings.client, url: jennings.url },
+];
+const logos = [
+  ...studies.filter((c) => c.data.logo && c.data.website).slice(0, 3).map((c) => ({ src: c.data.logo!, client: c.data.client, url: c.data.website! })),
+  { src: jennings.logo, client: jennings.client, url: jennings.url },
+  { src: guardian.logo, client: guardian.client, url: guardian.url },
+];
 const shotFor = (industry: string) => shots.find((s) => s.industry === industry);
 
 const advantages = [
@@ -58,10 +70,12 @@ const description = site.description;
         </div>
       </div>
       <div class="shots">
-        {shots.slice(0, 3).map((s) => (
+        {heroShots.map((s) => (
           <figure class="shot">
             <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>{s.host}</span></div>
-            <img src={s.src} alt={`Home page of the ${s.client} website, built by Hand Held Page`} width="1568" height="680" />
+            <a href={s.url} target="_blank" rel="noopener" aria-label={`Visit the ${s.client} website (opens in a new tab)`}>
+              <img src={s.src} alt={`Home page of the ${s.client} website, built by Hand Held Page`} width="1568" height="680" />
+            </a>
           </figure>
         ))}
       </div>
@@ -74,10 +88,7 @@ const description = site.description;
         {site.proof.map((p) => <div class="stat"><dt>{p.value}</dt><dd>{p.label}</dd></div>)}
       </dl>
       <ul class="logos" aria-label="Clients">
-        {logos.slice(0, 3).map((l) => <li class="lg"><img src={l.src} alt={`${l.client} logo`} loading="lazy" /></li>)}
-        <!-- Two open slots until more client logos are approved (Steven, 2026-12-10). -->
-        <li class="lg lg--ph"><span class="ph">Client logo placeholder</span></li>
-        <li class="lg lg--ph"><span class="ph">Client logo placeholder</span></li>
+        {logos.map((l) => <li class="lg"><a href={l.url} target="_blank" rel="noopener" aria-label={`Visit the ${l.client} website (opens in a new tab)`}><img src={l.src} alt={`${l.client} logo`} loading="lazy" /></a></li>)}
       </ul>
     </div>
   </section>
