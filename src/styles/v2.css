@@ -149,13 +149,20 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .stat dt{font-family:var(--f-display);font-weight:800;font-size:clamp(1.5rem,1rem + 2vw,2.5rem);letter-spacing:-.03em;line-height:1.05}
 .stat dd{margin:.35rem 0 0;color:var(--muted);font-weight:600}
 @media (max-width:719px){.stats{grid-template-columns:1fr}.stat + .stat{border-left:0;border-top:1px solid var(--line)}.stat{padding:1.1rem 1.25rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem}.stat dd{margin:0;text-align:right}}
-.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:2rem;align-items:stretch}
-.lg{display:grid;place-items:center;height:84px;padding:.9rem 1.1rem;background:#fff;border:1px solid var(--line)}
+.logos{margin-top:2rem}
+.logos__view{display:flex;overflow:hidden}
+.logos__track{display:flex;flex:none;gap:1rem;padding-right:1rem;animation:logos-scroll 80s linear infinite}
+.logos__view:hover .logos__track,.logos__view:focus-within .logos__track,.logos.is-paused .logos__track{animation-play-state:paused}
+@keyframes logos-scroll{to{transform:translateX(-100%)}}
+.logos__toggle{margin-top:.75rem;min-height:32px;padding:.25rem .7rem;background:transparent;border:1px solid var(--line-strong);color:var(--muted);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.logos__toggle:hover{color:var(--ink);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.logos__view{overflow:visible}.logos__track{flex:1 1 auto;flex-wrap:wrap;padding-right:0}.logos__track[aria-hidden]{display:none}.logos__toggle{display:none}}
+.lg{flex:none;width:204px;display:grid;place-items:center;height:84px;padding:.9rem 1.1rem;background:#fff;border:1px solid var(--line)}
 .lg img{max-height:52px;width:auto;max-width:100%;object-fit:contain}
 .lg a{display:grid;place-items:center;width:100%;height:100%}
 .shot a{display:block}
 .lg--ph{padding:.4rem;background:transparent}.lg--ph .ph{width:100%;height:100%}
-@media (max-width:899px){.logos{grid-template-columns:repeat(3,1fr)}.lg--ph{display:none}}
+@media (max-width:599px){.lg{width:160px;height:72px}}
 .svc-sec{background:var(--surface);border-block:1px solid var(--line)}
 .sec-head{display:grid;gap:.9rem;margin-bottom:2.75rem}
 .svc-grid{display:grid;gap:0 2.5rem}

@@ -37,10 +37,26 @@ const heroShots = [
   ...['hoffman-orthodontics', 'mindful-pediatric-dentistry'].flatMap((id) => { const c = studies.find((x) => x.id === id); return c?.data.screenshot && c.data.website ? [{ src: c.data.screenshot, host: host(c.data.website), client: c.data.client, url: c.data.website }] : []; }),
   { src: jennings.shot, host: host(jennings.url), client: jennings.client, url: jennings.url },
 ];
-const logos = [
+// Client logos in the rotating strip: case-study clients first, then the rest (Steven, 2026-12-10).
+// `bg` sets the tile colour for logos drawn for a dark background.
+const moreLogos: { client: string; url: string; src: string; bg?: string }[] = [
+  { client: 'Jennings Orthodontics (Houston, TX)', url: jennings.url, src: jennings.logo },
+  { client: 'Guardian Capital', url: guardian.url, src: guardian.logo },
+  { client: 'Hughes & Cozad Orthodontics', url: 'https://hughescozadortho.com/', src: '/images/clients/hughes-cozad-logo.png' },
+  { client: 'Creed Orthodontics', url: 'https://creedorthodontics.com/', src: '/images/clients/creed-logo.png' },
+  { client: 'Orthodontic Specialists', url: 'https://drcolville.com/', src: '/images/clients/colville-logo.png' },
+  { client: 'Jennings Orthodontics (Henderson, KY)', url: 'https://www.jenningsorthodontics.com/', src: '/images/clients/jennings-ky-logo.png' },
+  { client: 'RJ Orthodontics & Associates', url: 'https://rjorthodontics.com/', src: '/images/clients/rj-orthodontics-logo.png' },
+  { client: 'SmileFIT Orthodontics', url: 'https://smilefitorthodontics.com/', src: '/images/clients/smilefit-logo.png' },
+  { client: 'West U Smiles', url: 'https://westusmiles.com/', src: '/images/clients/west-u-smiles-logo.png' },
+  { client: 'Texas Orthodontic Specialists', url: 'https://texasorthodonticspecialists.com/', src: '/images/clients/texas-orthodontic-specialists-logo.png', bg: '#211E1B' },
+  { client: 'Pura Dentistry', url: 'https://puradentistry.com/', src: '/images/clients/pura-logo.png' },
+  { client: 'Stevenson Smiles Family Dentistry', url: 'https://stevensonsmilespv.com/', src: '/images/clients/stevenson-smiles-logo.png' },
+  { client: 'Angleton Family Dental and Orthodontics', url: 'https://angletonfamilydental.com/', src: '/images/clients/angleton-logo.png' },
+];
+const logos: { client: string; url: string; src: string; bg?: string }[] = [
   ...studies.filter((c) => c.data.logo && c.data.website).slice(0, 3).map((c) => ({ src: c.data.logo!, client: c.data.client, url: c.data.website! })),
-  { src: jennings.logo, client: jennings.client, url: jennings.url },
-  { src: guardian.logo, client: guardian.client, url: guardian.url },
+  ...moreLogos,
 ];
 const shotFor = (industry: string) => shots.find((s) => s.industry === industry);
 
@@ -87,9 +103,20 @@ const description = site.description;
       <dl class="stats">
         {site.proof.map((p) => <div class="stat"><dt>{p.value}</dt><dd>{p.label}</dd></div>)}
       </dl>
-      <ul class="logos" aria-label="Clients">
-        {logos.map((l) => <li class="lg"><a href={l.url} target="_blank" rel="noopener" aria-label={`Visit the ${l.client} website (opens in a new tab)`}><img src={l.src} alt={`${l.client} logo`} loading="lazy" /></a></li>)}
-      </ul>
+      <div class="logos" data-logos>
+        <div class="logos__view">
+          {[false, true].map((copy) => (
+            <ul class="logos__track" aria-label={copy ? undefined : 'Clients'} aria-hidden={copy ? 'true' : undefined}>
+              {logos.map((l) => (
+                <li class="lg" style={l.bg ? `background:${l.bg}` : undefined}>
+                  <a href={l.url} target="_blank" rel="noopener" tabindex={copy ? -1 : undefined} aria-label={`Visit the ${l.client} website (opens in a new tab)`}><img src={l.src} alt={`${l.client} logo`} loading="lazy" /></a>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+        <button type="button" class="logos__toggle" aria-pressed="false">Pause logos</button>
+      </div>
     </div>
   </section>
 
@@ -195,4 +222,16 @@ const description = site.description;
       </div>
     </div>
   </section>
+<script is:inline>
+  // Pause and resume the rotating client logos.
+  document.querySelectorAll('[data-logos]').forEach(function (box) {
+    var btn = box.querySelector('.logos__toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var paused = box.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.textContent = paused ? 'Play logos' : 'Pause logos';
+    });
+  });
+</script>
 </BaseV2>
