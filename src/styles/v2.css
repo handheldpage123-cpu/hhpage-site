@@ -207,7 +207,7 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .resc__client{font-weight:700;color:var(--brand-text);line-height:1.25}
 .resc h3{font-size:clamp(1.5rem,1.2rem + 1vw,1.8rem);line-height:1.12}
 .resc__fig{display:grid;gap:.5rem;align-content:start}
-.resc .viz{padding:.5rem}
+.resc .viz{padding:.25rem}
 .resc__src{font-size:.875rem;color:var(--muted)}
 .resc p.b{color:var(--muted)}
 .resc a.more{color:var(--link)}
@@ -215,14 +215,15 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .resc :focus-visible{outline-color:var(--focus)}
 /* home-page result charts: 380-unit viewBox, so type is set larger than the case-study charts */
 .hh-viz{--v-rest:var(--line-strong)}
-.hh-viz .h-eyebrow{font-size:15px;font-weight:600;fill:var(--v-muted)}
-.hh-viz .h-axis{font-size:15px;fill:var(--v-muted)}
-.hh-viz .h-key{font-size:14px}
+.hh-viz .h-eyebrow{font-size:16px;font-weight:600;fill:var(--v-muted)}
+.hh-viz .h-axis{font-size:16px;fill:var(--v-muted)}
+.hh-viz .h-key{font-size:15px}
 .hh-viz .h-val{font-family:var(--f-display);font-size:24px;font-weight:700}
 .hh-viz .h-val--lg{font-size:32px}.hh-viz .h-val--xl{font-size:46px}
-.hh-viz .h-note{font-size:15px;font-weight:700;fill:var(--v-accent)}
+.hh-viz .h-note{font-size:16px;font-weight:700;fill:var(--v-accent)}
 .hh-viz .h-note--lg{font-family:var(--f-display);font-size:34px}
-@media (min-width:700px) and (max-width:1023px){.resc{grid-template-columns:minmax(0,1fr) minmax(0,400px);column-gap:2rem;grid-template-rows:auto auto auto 1fr}.resc > *{grid-column:1}.resc__fig{grid-column:2;grid-row:1 / -1}}
+@media (max-width:479px){.resc{padding:1.15rem}}
+@media (min-width:700px) and (max-width:1023px){.resc{grid-template-columns:minmax(0,1fr) minmax(0,350px);column-gap:2rem;grid-template-rows:auto auto auto 1fr}.resc > *{grid-column:1}.resc__fig{grid-column:2;grid-row:1 / -1}}
 @media (min-width:1024px){.resc-grid{grid-template-columns:repeat(3,1fr)}.resc{grid-row:span 5;grid-template-rows:subgrid;row-gap:1rem}}
 /* helpers used by the Astro home page in place of the comps' inline styles */
 .sec-head .kicker{margin:0}
