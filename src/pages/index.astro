@@ -32,9 +32,9 @@ const shots = studies.filter((c) => c.data.screenshot).map((c) => ({ src: c.data
 // Clients shown on the home page that have no case study yet (Steven, 2026-12-10).
 const jennings = { client: 'Jennings Orthodontics', url: 'https://drjenningsortho.com/', shot: '/images/work/jennings-home.jpg', logo: '/images/work/jennings-logo.png' };
 const guardian = { client: 'Guardian Capital', url: 'https://guardiancapitalllc.com/', logo: '/images/work/guardian-logo.png' };
-// Hero: Apex, Mindful, then Jennings at the bottom of the stack.
+// Hero: Hoffman, Mindful, then Jennings at the bottom of the stack.
 const heroShots = [
-  ...['apex-pulmonary', 'mindful-pediatric-dentistry'].flatMap((id) => { const c = studies.find((x) => x.id === id); return c?.data.screenshot && c.data.website ? [{ src: c.data.screenshot, host: host(c.data.website), client: c.data.client, url: c.data.website }] : []; }),
+  ...['hoffman-orthodontics', 'mindful-pediatric-dentistry'].flatMap((id) => { const c = studies.find((x) => x.id === id); return c?.data.screenshot && c.data.website ? [{ src: c.data.screenshot, host: host(c.data.website), client: c.data.client, url: c.data.website }] : []; }),
   { src: jennings.shot, host: host(jennings.url), client: jennings.client, url: jennings.url },
 ];
 const logos = [
