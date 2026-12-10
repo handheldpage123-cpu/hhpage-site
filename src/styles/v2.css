@@ -157,11 +157,9 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .logos{margin-top:2rem}
 .logos__view{display:flex;overflow:hidden}
 .logos__track{display:flex;flex:none;gap:1rem;padding-right:1rem;animation:logos-scroll 80s linear infinite}
-.logos__view:hover .logos__track,.logos__view:focus-within .logos__track,.logos.is-paused .logos__track{animation-play-state:paused}
+.logos__view:hover .logos__track,.logos__view:focus-within .logos__track{animation-play-state:paused}
 @keyframes logos-scroll{to{transform:translateX(-100%)}}
-.logos__toggle{margin-top:.75rem;min-height:32px;padding:.25rem .7rem;background:transparent;border:1px solid var(--line-strong);color:var(--muted);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
-.logos__toggle:hover{color:var(--ink);border-color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.logos__view{overflow:visible}.logos__track{flex:1 1 auto;flex-wrap:wrap;padding-right:0}.logos__track[aria-hidden]{display:none}.logos__toggle{display:none}}
+@media (prefers-reduced-motion:reduce){.logos__view{overflow:visible}.logos__track{flex:1 1 auto;flex-wrap:wrap;padding-right:0}.logos__track[aria-hidden]{display:none}}
 .lg{flex:none;width:204px;display:grid;place-items:center;height:84px;padding:.9rem 1.1rem;background:#fff;border:1px solid var(--line)}
 .lg img{max-height:52px;width:auto;max-width:100%;object-fit:contain}
 .lg a{display:grid;place-items:center;width:100%;height:100%}
