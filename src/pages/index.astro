@@ -6,6 +6,7 @@
  */
 import BaseV2 from '@/layouts/BaseV2.astro';
 import Viz from '@/components/Viz.astro';
+import LeadForm from '@/components/LeadForm.astro';
 import { icon } from '@/components/v2/icons';
 import { site } from '@/data/site';
 import { getCollection } from 'astro:content';
@@ -42,17 +43,12 @@ const resultCards = [
   },
   // A card links to its case study only when that page exists; otherwise it shows "Case study coming soon".
 ].map((r) => ({ ...r, hasStudy: studies.some((c) => c.id === r.id) }));
-// Real client sites shown in the hero and beside each industry link.
+// Real client sites shown beside each industry link.
 const host = (url?: string) => (url ? new URL(url).hostname.replace(/^www\./, '') : '');
 const shots = studies.filter((c) => c.data.screenshot).map((c) => ({ src: c.data.screenshot!, host: host(c.data.website), client: c.data.client, industry: c.data.industry }));
 // Clients shown on the home page that have no case study yet (Steven, 2026-12-10).
 const jennings = { client: 'Jennings Orthodontics', url: 'https://drjenningsortho.com/', shot: '/images/work/jennings-home.jpg', logo: '/images/work/jennings-logo.png' };
 const guardian = { client: 'Guardian Capital', url: 'https://guardiancapitalllc.com/', logo: '/images/work/guardian-logo.png' };
-// Hero: Hoffman, Mindful, then Jennings at the bottom of the stack.
-const heroShots = [
-  ...['hoffman-orthodontics', 'mindful-pediatric-dentistry'].flatMap((id) => { const c = studies.find((x) => x.id === id); return c?.data.screenshot && c.data.website ? [{ src: c.data.screenshot, host: host(c.data.website), client: c.data.client, url: c.data.website }] : []; }),
-  { src: jennings.shot, host: host(jennings.url), client: jennings.client, url: jennings.url },
-];
 // Client logos in the rotating strip: case-study clients first, then the rest (Steven, 2026-12-10).
 // `bg` sets the tile colour for logos drawn for a dark background.
 const moreLogos: { client: string; url: string; src: string; bg?: string }[] = [
@@ -96,19 +92,11 @@ const description = site.description;
         <p class="hero__tag"><span>{tagA}</span>{tagB && <span>{tagB}</span>}</p>
         <p class="hero__lede">At Hand Held Page, we combine experienced marketing minds, data-informed decisions, and thoughtful execution to help your business reach the right audience and turn attention into action.</p>
         <div class="hero__act">
-          <a class="btn btn--primary btn--lg" href={site.primaryCta.href}>{site.primaryCta.label}</a>
           <a class="hero__phone" href={tel}><Fragment set:html={icon.phone} /><span>{phone}</span></a>
         </div>
       </div>
-      <div class="shots">
-        {heroShots.map((s) => (
-          <figure class="shot">
-            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>{s.host}</span></div>
-            <a href={s.url} target="_blank" rel="noopener" aria-label={`Visit the ${s.client} website (opens in a new tab)`}>
-              <img src={s.src} alt={`Home page of the ${s.client} website, built by Hand Held Page`} width="1568" height="680" />
-            </a>
-          </figure>
-        ))}
+      <div class="hero__form">
+        <LeadForm kind="contact" variant="short" heading="Request a strategy call" submitLabel="Book a strategy call" location="home-hero" />
       </div>
     </div>
   </section>

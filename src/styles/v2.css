@@ -132,16 +132,21 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .hero__act{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem}
 .hero__phone{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;color:#fff;font-weight:700;text-decoration:none}
 .hero__phone:hover span{text-decoration:underline}
-.shots{display:grid;gap:0}
-.shot{background:var(--navy-surface);border:1px solid var(--navy-line);width:76%;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.shot + .shot{margin-top:-9%}
-.shot:nth-child(2){margin-left:12%}.shot:nth-child(3){margin-left:24%}
-.shot__bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-bottom:1px solid var(--navy-line)}
-.shot__bar i{width:8px;height:8px;border-radius:50%;background:var(--navy-line)}
-.shot__bar span{margin-left:8px;font-size:.875rem;color:var(--on-navy-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shot img{width:100%;height:auto;aspect-ratio:1568/680;object-fit:cover}
-@media (min-width:960px){.hero__in{grid-template-columns:1.02fr .98fr;gap:3.5rem}}
-@media (max-width:719px){.hero{padding-bottom:5.5rem}.hero__lede{font-size:1.0625rem}.hero__act .btn{width:100%}.hero__phone{display:none}}
+/* hero form: Comp 3's "Request a strategy call" form, as a card on the navy hero */
+.hero__form .form{background:var(--navy-surface);border:1px solid var(--navy-line);box-shadow:0 18px 40px rgba(0,0,0,.45);padding:clamp(1.4rem,3vw,2.25rem);display:grid;gap:.9rem}
+.hero__form h2{font-size:1.5rem;color:#fff;margin-bottom:.35rem}
+.hero__form .field label{display:block;font-weight:600;font-size:.9375rem;margin-bottom:.3rem}
+.hero__form .field input{width:100%;min-height:48px;padding:.55rem .8rem;font:inherit;font-size:1rem;color:#fff;background:var(--navy);border:1.5px solid #8A97B4;border-radius:0}
+.hero__form .field input::placeholder{color:#B9C3D8}
+.hero__form .field input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero__form .cluster{display:grid;gap:.7rem;margin-top:.35rem}
+.hero__form .btn{width:100%;min-height:56px;font-size:1.0625rem}
+.hero__form .form__status{font-size:.9375rem;color:var(--on-navy-muted)}
+.hero__form .form__status:empty{display:none}
+.hero__form .form__status[data-state="error"]{color:#FFB4A8}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (min-width:960px){.hero__in{grid-template-columns:1.25fr .75fr;gap:4rem}}
+@media (max-width:719px){.hero{padding-bottom:5.5rem}.hero__lede{font-size:1.0625rem}.hero__phone{display:none}}
 .proof{margin-top:-4.25rem;position:relative}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 30px rgba(19,27,47,.10)}
 .stat{padding:1.6rem clamp(1rem,3vw,2.25rem)}
@@ -160,7 +165,6 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .lg{flex:none;width:204px;display:grid;place-items:center;height:84px;padding:.9rem 1.1rem;background:#fff;border:1px solid var(--line)}
 .lg img{max-height:52px;width:auto;max-width:100%;object-fit:contain}
 .lg a{display:grid;place-items:center;width:100%;height:100%}
-.shot a{display:block}
 .lg--ph{padding:.4rem;background:transparent}.lg--ph .ph{width:100%;height:100%}
 @media (max-width:599px){.lg{width:160px;height:72px}}
 .svc-sec{background:var(--surface);border-block:1px solid var(--line)}
