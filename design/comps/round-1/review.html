@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand Held Page: home page comps, round 1</title>
+<meta name="claude:search" content="Design review page for the Hand Held Page agency website home page, round 1. It shows three numbered comps, each with an above-the-fold image and a full-page layout viewable at desktop and phone widths in light and dark mode, with flags and a notes box under each. A design comp review board.">
+<style>
+/* Review board: one column, comps stacked, each = image, reason, checks, flags, live layout, notes. */
+:root{--paper:#F4F6FB;--surface:#fff;--ink:#131B2F;--muted:#535E74;--line:#DCE2EE;--accent:#F26F21;--accent-ink:#131B2F;--link:#2C56A3;--warn:#A8480E;--ok:#17794E;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#0D1220;--surface:#151C2D;--ink:#E9EEF8;--muted:#A3AEC4;--line:#28324A;--accent:#FF7F3F;--accent-ink:#1A0E05;--link:#93B2EE;--warn:#FF9A66;--ok:#4CC28B;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 clamp(14px,3vw,32px) 64px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:1.7rem;line-height:1.15;margin:28px 0 6px;text-wrap:balance}
+h2{font-size:1.45rem;line-height:1.2;margin:0;text-wrap:balance}
+h3{font-size:1rem;margin:22px 0 8px}
+p{margin:0 0 10px;max-width:78ch}
+a{color:var(--link)}
+.sub{color:var(--muted)}
+button{font:inherit;font-weight:600;min-height:40px;padding:6px 14px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+
+<h1>Hand Held Page home page comps, round 1</h1>
+<p class="sub">Marketing agency · Bold High-Contrast primary, Warm Local secondary · 10 Dec 2026. All three use the content doc's home page copy as written and in its order, with the same palette. They differ in layout, type and what they lead with.</p>
+
+<style>
+.all{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:18px 0 8px}
+.all ul{margin:6px 0 0;padding-left:20px}.all li{margin:4px 0;max-width:86ch}
+</style>
+<section class="all">
+<h2 style="font-size:1.1rem">Flags that apply to all three (nothing was trimmed)</h2>
+<ul>
+<li><b>Hero paragraph:</b> 35 words where the standard is one supporting line. It runs about six lines on a phone.</li>
+<li><b>Businesses We Serve paragraph:</b> runs 9 to 10 lines at phone width; the phone standard is about six.</li>
+<li><b>Nine services:</b> stack as nine list rows on a phone. They are rows, not cards, but it is a long run.</li>
+<li><b>Kickers:</b> the doc has four small labels above headings; the standard is two at most. All four are kept, set quietly.</li>
+<li><b>H1:</b> comps 1 and 3 set the doc's H1 as a small line and the tagline as the big headline. Comp 2 sets the H1 big.</li>
+<li><b>Two button labels:</b> "Book a strategy call" and "Let's Talk", as the doc has them.</li>
+<li><b>FAQ 4:</b> the doc's answer ends without a period ("…to the table"). For Regina.</li>
+<li><b>Charts:</b> these are the existing case-study graphics. Their small labels drop below 14px on a phone, so they get redrawn for the selected design.</li>
+<li><b>Placeholders:</b> team photos (silhouettes) and two client logos. The Hoffman, Apex and Mindful logos and site screenshots are real, from the repo.</li>
+<li><b>Logo:</b> the mark is redrawn as a vector from your 300px file. The "hhpage" wordmark is set in a close font (Jost) as a stand-in until a vector original turns up. Nothing was generated.</li>
+<li><b>Client logo strip:</b> not in the doc. Added to comps 1 and 2 as part of the hero exploration.</li>
+<li><b>Fonts:</b> my workspace cannot load Google Fonts, so I checked line breaks with stand-in fonts. You are seeing the real fonts here. Tell me if a headline breaks badly.</li>
+</ul>
+</section>
+
+<style>
+.comp{margin:34px 0 0;padding-top:26px;border-top:3px solid var(--ink)}
+.comp__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:6px}
+.num{font-weight:800;font-size:1.45rem;color:var(--warn)}
+.tag{font-size:.875rem;font-weight:700;border:1.5px solid currentColor;border-radius:4px;padding:1px 8px}
+.atf{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:none;margin:14px 0 10px;min-height:0;cursor:zoom-in}
+.atf img{display:block;width:100%;height:auto}
+.check{color:var(--ok);font-weight:600}
+.flags{margin:0;padding-left:20px}.flags li{margin:4px 0;max-width:86ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.bar .sp{flex:1}
+.frames{display:grid;gap:18px;align-items:start}.frames>div{min-width:0}
+@media (min-width:1000px){.frames{grid-template-columns:1fr 300px}}
+.fr{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;position:relative}
+.fr iframe{display:block;border:0;transform-origin:0 0}
+.fr--p{width:300px;max-width:100%;margin:0 auto}
+.cap{font-size:.875rem;color:var(--muted);margin:6px 0 0}
+.fr:fullscreen{border-radius:0;border:0}
+.fr:fullscreen iframe{transform:none!important;width:100%!important;height:100%!important}
+textarea{width:100%;min-height:84px;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--muted);border-radius:8px;padding:10px 12px;resize:vertical}
+label.l{display:block;font-weight:700;margin:22px 0 6px}
+.saved{font-size:.875rem;color:var(--muted);margin-left:10px}
+dialog{border:0;padding:0;max-width:96vw;max-height:96vh;background:transparent}
+dialog::backdrop{background:rgba(7,11,22,.85)}
+dialog img{display:block;max-width:96vw;max-height:88vh;width:auto;height:auto}
+dialog form{text-align:right;margin-bottom:8px}
+</style>
+
+<!-- COMPS -->
+<div id="comps"></div>
+
+<dialog id="zoom"><form method="dialog"><button>Close</button></form><img id="zoomimg" alt=""></dialog>
+
+<script>
+(function(){
+var COMPS=[
+ {n:1,file:'comp-1.html',name:'The work',kind:'Photo-led',src:'Hero image: three real client-site screenshots (Hoffman, Apex, Mindful) in flat browser frames.',
+  fonts:'Bricolage Grotesque with Figtree (the current site fonts)',
+  why:'Leads with proof you built it: real client sites sit beside the tagline, and the stats card and client logos land on the first screen.',
+  flags:['The stats card overlaps the bottom of the hero. That is the one overlap the standards allow (real, sourced facts).','Businesses We Serve reuses crops of the three client screenshots as thumbnails. Say if you would rather keep that section type-only.','The closing band is solid orange with navy text, the only orange band on the page.']},
+ {n:2,file:'comp-2.html',name:'The people',kind:'Photo-led (team placeholder)',src:'Hero image: the team. Three silhouettes stand in until real photos arrive.',
+  fonts:'Fraunces (soft serif) with Public Sans',
+  why:'The Warm Local lean: the team is in the hero by name, a serif headline softens the dark ground, and one hand-drawn oval is the only decoration.',
+  flags:['The names and titles in the hero come from the About page, not the home page doc.','The oval circles "what works." It is the single hand-drawn mark borrowed from neoncanvas.com.','Buttons are pill-shaped here; nothing else is.','The team silhouettes repeat beside the closing call to action. That slot needs a second photo or it goes.']},
+ {n:3,file:'comp-3.html',name:'The line',kind:'No-photo',src:'No hero image. The tagline, set very large in a wide heavy face on solid orange, carries it.',
+  fonts:'Archivo, extra-wide and heavy for headlines, regular for text',
+  why:'Booking first: the short strategy call form is on the first screen, and the page needs no photography at all.',
+  flags:['The form in this comp does not submit. In the build it posts to the existing GoHighLevel workflow.','On phones the form follows the hero text, so a "Book a strategy call" button jumps down to it.','"Nationwide Reach" wraps to two lines in the stat band because it is words, not a number.','Square corners everywhere, to set it apart from comps 1 and 2.']}
+];
+var A11Y='My checks at 1440 and 390, light and dark: 0 failures (contrast, type size, heading order, form labels, alt text, tap targets, no sideways scroll at all eight widths). Lowest contrast 5.4:1 in light mode, 7.5:1 in dark. The axe-core scan has not been run yet.';
+var root=document.getElementById('comps'),theme='light',db=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+COMPS.forEach(function(c){
+ var s=document.createElement('section');s.className='comp';s.id='comp-'+c.n;
+ s.innerHTML='<div class="comp__head"><span class="num">Comp '+c.n+'</span><h2>'+esc(c.name)+'</h2><span class="tag">'+esc(c.kind)+'</span></div>'
+ +'<p>'+esc(c.why)+'</p><p class="sub">'+esc(c.src)+' Fonts: '+esc(c.fonts)+'.</p>'
+ +'<button class="atf" type="button" aria-label="Enlarge the above-the-fold image for comp '+c.n+'"><img src="assets/comp-'+c.n+'-atf.jpg" alt="Above-the-fold image comp '+c.n+', '+esc(c.name)+'" width="1536" height="1024"></button>'
+ +'<p class="cap">Above the fold, made with ChatGPT image generation from the layout below. Paragraph text is drawn as bars on purpose. Click to enlarge.</p>'
+ +'<p class="check">'+esc(A11Y)+'</p>'
+ +'<h3>Flags for this comp</h3><ul class="flags">'+c.flags.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>'
+ +'<h3>Full page, live layout</h3>'
+ +'<div class="bar"><button type="button" data-fs="d">Open desktop full screen</button><button type="button" data-fs="p">Open phone full screen</button></div>'
+ +'<div class="frames"><div><div class="fr fr--d" data-w="1440" data-h="900"></div><p class="cap">Desktop, 1440 wide. Scroll inside the frame.</p></div>'
+ +'<div><div class="fr fr--p" data-w="390" data-h="780"></div><p class="cap">Phone, 390 wide. The call and booking bar stays at the top.</p></div></div>'
+ +'<label class="l" for="note-'+c.n+'">Your notes on comp '+c.n+'</label><textarea id="note-'+c.n+'" placeholder="What to keep, what to drop, which elements to carry into the combined round"></textarea>'
+ +'<div class="bar"><button type="button" class="primary" data-save="'+c.n+'">Save notes</button><span class="saved" id="saved-'+c.n+'" role="status"></span></div>';
+ root.appendChild(s);
+ s.querySelector('.atf').addEventListener('click',function(){var d=document.getElementById('zoom');document.getElementById('zoomimg').src='assets/comp-'+c.n+'-atf.jpg';document.getElementById('zoomimg').alt='Above-the-fold image comp '+c.n;if(d.showModal)d.showModal();});
+ s.querySelectorAll('[data-fs]').forEach(function(b){b.addEventListener('click',function(){var el=s.querySelector(b.dataset.fs==='d'?'.fr--d':'.fr--p');try{var p=el.requestFullscreen&&el.requestFullscreen();if(p&&p.catch)p.catch(function(){});}catch(e){}});});
+ s.querySelector('[data-save]').addEventListener('click',function(){save(c.n)});
+});
+function frames(){document.querySelectorAll('.fr').forEach(function(fr){
+ var c=fr.closest('.comp'),n=c.id.split('-')[1],w=+fr.dataset.w,h=+fr.dataset.h;
+ fr.innerHTML='';var f=document.createElement('iframe');f.title='Comp '+n+' full page at '+w+' wide, '+theme+' mode';f.width=w;f.height=h;f.style.width=w+'px';f.style.height=h+'px';f.loading='lazy';f.src='comp-'+n+'.html#'+theme;fr.appendChild(f);});size();}
+function size(){document.querySelectorAll('.fr').forEach(function(fr){var f=fr.firstChild;if(!f)return;var w=+fr.dataset.w,h=+fr.dataset.h,k=Math.min(1,fr.clientWidth/w);f.style.transform='scale('+k+')';fr.style.height=Math.round(h*k)+'px';});}
+// theme switch, shared by all frames
+var tb=document.createElement('div');tb.className='bar';tb.style.cssText='position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0;margin:14px 0 0;border-bottom:1px solid var(--line)';
+tb.innerHTML='<span style="font-weight:700">Layouts shown in</span><button type="button" data-t="light" aria-pressed="true">Light mode</button><button type="button" data-t="dark" aria-pressed="false">Dark mode</button><span class="sp"></span><a href="#comp-1">Comp 1</a><a href="#comp-2">Comp 2</a><a href="#comp-3">Comp 3</a>';
+root.parentNode.insertBefore(tb,root);
+tb.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){theme=b.dataset.t;tb.querySelectorAll('[data-t]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});frames();});});
+frames();window.addEventListener('resize',size);
+// notes: saved to this page's database when it is available
+function save(n){var s=document.getElementById('saved-'+n),v=document.getElementById('note-'+n).value.trim();
+ if(!db){s.textContent='Not connected here. Paste your notes in the chat instead.';return;}
+ s.textContent='Saving…';db.doc('notes/comp-'+n).set({note:v,updatedAt:new Date().toISOString()}).then(function(){s.textContent='Saved. Claude reads this at the start of the next round.';}).catch(function(){s.textContent='Save failed. Paste your notes in the chat instead.';});}
+(async function(){try{db=window.claude&&window.claude.use?await window.claude.use('db'):null;if(!db)return;
+ db.collection('notes').onSnapshot(function(snap){snap.docs.forEach(function(d){if(!d.exists)return;var n=d.id.replace('comp-',''),t=document.getElementById('note-'+n);if(t&&document.activeElement!==t){t.value=(d.data().note)||'';document.getElementById('saved-'+n).textContent='Saved';}});},function(){});}catch(e){db=null;}})();
+})();
+</script>
+</div></body></html>
