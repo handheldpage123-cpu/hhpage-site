@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="hh-viz hh-viz--home" viewBox="0 0 380 240" role="img" aria-labelledby="hv-mindful-t hv-mindful-d"><title id="hv-mindful-t">Mindful Pediatric Dentistry and Orthodontics Google search impressions, November 2025 and November 2026</title><desc id="hv-mindful-d">Two bars. The practice appeared in Google search results 353 times in November 2025 and 16,721 times in November 2026, about 47 times more.</desc>
+<text class="h-eyebrow" x="16" y="20">Google search impressions</text>
+<line class="gridline" x1="16" x2="364" y1="196" y2="196"/>
+<rect x="58" y="193" width="84" height="3" fill="var(--v-rest)"/>
+<rect x="238" y="66" width="84" height="130" fill="var(--v-blue)"/>
+<text class="h-val" x="100" y="181" text-anchor="middle">353</text>
+<text class="h-val h-val--lg" x="280" y="54" text-anchor="middle">16,721</text>
+<text class="h-note h-note--lg" x="190" y="124" text-anchor="middle">47x</text>
+<text class="h-axis" x="190" y="146" text-anchor="middle">in one year</text>
+<text class="h-axis" x="100" y="219" text-anchor="middle">Nov 2025</text>
+<text class="h-axis" x="280" y="219" text-anchor="middle">Nov 2026</text>
+</svg>
