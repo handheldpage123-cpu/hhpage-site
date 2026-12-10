@@ -139,7 +139,7 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .shot__bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-bottom:1px solid var(--navy-line)}
 .shot__bar i{width:8px;height:8px;border-radius:50%;background:var(--navy-line)}
 .shot__bar span{margin-left:8px;font-size:.875rem;color:var(--on-navy-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shot img{width:100%;aspect-ratio:1568/680;object-fit:cover}
+.shot img{width:100%;height:auto;aspect-ratio:1568/680;object-fit:cover}
 @media (min-width:960px){.hero__in{grid-template-columns:1.02fr .98fr;gap:3.5rem}}
 @media (max-width:719px){.hero{padding-bottom:5.5rem}.hero__lede{font-size:1.0625rem}.hero__act .btn{width:100%}.hero__phone{display:none}}
 .proof{margin-top:-4.25rem;position:relative}
