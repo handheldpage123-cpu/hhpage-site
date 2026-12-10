@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="hh-viz hh-viz--home" viewBox="0 0 380 240" role="img" aria-labelledby="hv-apex-t hv-apex-d"><title id="hv-apex-t">Apex Pulmonary Consultants website sessions by channel, November 2026</title><desc id="hv-apex-d">Donut chart. Organic search drove 354 of 583 sessions in November 2026, 61 percent of all traffic. All other channels combined made up the remaining 39 percent.</desc>
+<text class="h-eyebrow" x="16" y="20">Share of website visits, Nov 2026</text>
+<circle cx="96" cy="130" r="62" fill="none" stroke="var(--v-rest)" stroke-width="26"/>
+<circle cx="96" cy="130" r="62" fill="none" stroke="var(--v-blue)" stroke-width="26" stroke-dasharray="237.63 389.56" transform="rotate(-90 96 130)"/>
+<text class="h-val" x="96" y="138" text-anchor="middle">61%</text>
+<text class="h-val h-val--xl" x="190" y="98">354</text>
+<text class="h-axis" x="190" y="122">organic visits a month</text>
+<rect x="190" y="150" width="12" height="12" fill="var(--v-blue)"/><text class="h-key" x="210" y="161">Organic search 61%</text>
+<rect x="190" y="174" width="12" height="12" fill="var(--v-rest)"/><text class="h-key" x="210" y="185">All other channels 39%</text>
+</svg>

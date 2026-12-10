@@ -5,6 +5,7 @@
  * Copy comes from the same sources as before (site.ts and the content collections); only the design changed.
  */
 import BaseV2 from '@/layouts/BaseV2.astro';
+import Viz from '@/components/Viz.astro';
 import { icon } from '@/components/v2/icons';
 import { site } from '@/data/site';
 import { getCollection } from 'astro:content';
@@ -15,17 +16,32 @@ const industries = (await getCollection('industries', ({ data }) => !data.draft)
 const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order).map((f) => ({ q: f.data.question, a: f.data.answer }));
 const studies = (await getCollection('caseStudies', ({ data }) => !data.draft && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
 
-// Case-study charts are inlined so they pick up the page's fonts, colors and dark mode. Ids are made unique per chart.
-const vizFiles = import.meta.glob('/src/assets/viz/**/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const viz = (path: string, uid: string) => {
-  const svg = vizFiles[`/src/assets/viz/${path}`];
-  if (!svg) throw new Error(`Viz not found: ${path}`);
-  return svg.replace('aria-labelledby="t d"', `aria-labelledby="t-${uid} d-${uid}"`).replace('<title id="t">', `<title id="t-${uid}">`).replace('<desc id="d">', `<desc id="d-${uid}">`);
-};
-const results = studies.flatMap((c) => {
-  const t = c.data.takeaways.find((x) => x.featured);
-  return t ? [{ id: c.id, client: c.data.client, svg: viz(t.viz, c.id), headline: c.data.home?.headline ?? t.headline, blurb: c.data.home?.blurb ?? t.blurb }] : [];
-});
+// Client Results: one headline result per client, each with one chart and one sentence (Steven, 2026-12-10).
+// The numbers live here and in src/assets/viz/home/, not in the case-study files, so the case-study pages are untouched.
+const resultCards = [
+  {
+    id: 'hoffman-orthodontics', client: 'Hoffman Orthodontics', logo: '/images/work/hoffman-logo.png',
+    headline: '9x organic traffic in 12 months',
+    viz: 'home/hoffman-organic-visits.svg',
+    source: 'Source: Semrush, September 2025 to September 2026',
+    sentence: 'Estimated monthly organic visits grew from 80 to 731 between September 2025 and September 2026.',
+  },
+  {
+    id: 'apex-pulmonary', client: 'Apex Pulmonary Consultants', logo: '/images/work/apex-logo.png',
+    headline: 'From launch to the #1 traffic source in nine months',
+    viz: 'home/apex-organic-share.svg',
+    source: 'Source: Google Analytics, November 2026',
+    sentence: 'Nine months after launch, organic search brings in 354 visits a month, 61% of all traffic to the site.',
+  },
+  {
+    id: 'mindful-pediatric-dentistry', client: 'Mindful Pediatric Dentistry & Orthodontics', logo: '/images/work/mindful-logo.png',
+    headline: '47x more Google search visibility year over year',
+    viz: 'home/mindful-search-impressions.svg',
+    source: 'Source: Google Search Console, November 2025 and November 2026',
+    sentence: 'The practice appeared in Google search results 16,721 times in November 2026, up from 353 a year earlier.',
+  },
+  // A card links to its case study only when that page exists; otherwise it shows "Case study coming soon".
+].map((r) => ({ ...r, hasStudy: studies.some((c) => c.id === r.id) }));
 // Real client sites shown in the hero and beside each industry link.
 const host = (url?: string) => (url ? new URL(url).hostname.replace(/^www\./, '') : '');
 const shots = studies.filter((c) => c.data.screenshot).map((c) => ({ src: c.data.screenshot!, host: host(c.data.website), client: c.data.client, industry: c.data.industry }));
@@ -150,30 +166,34 @@ const description = site.description;
     </div>
   </section>
 
-  {results.length > 0 && (
-    <section class="sec on-navy">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">Client Results</p>
-          <h2 class="h2--wide">Be the brand your competitors bring up in meetings.</h2>
-        </div>
-        <div class="resc-grid">
-          {results.map((r) => (
-            <article class="resc">
-              <div class="viz" set:html={r.svg} />
-              <div class="resc__body">
-                <p class="resc__client">{r.client}</p>
-                <h3>{r.headline}</h3>
-                <p class="b">{r.blurb}</p>
-                <a class="more" href={`/work/${r.id}/`} aria-label={`Read the ${r.client} case study`}>Read the case study <Fragment set:html={icon.arrow} /></a>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p class="res-more"><a class="more" href="/work/">See all our work <Fragment set:html={icon.arrow} /></a></p>
+  <section class="sec on-navy">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Client Results</p>
+        <h2 class="h2--wide">Be the brand your competitors bring up in meetings.</h2>
       </div>
-    </section>
-  )}
+      <div class="resc-grid">
+        {resultCards.map((r) => (
+          <article class="resc">
+            <div class="resc__head">
+              <img class="resc__logo" src={r.logo} alt={`${r.client} logo`} loading="lazy" />
+              <p class="resc__client">{r.client}</p>
+            </div>
+            <h3>{r.headline}</h3>
+            <figure class="resc__fig">
+              <Viz src={r.viz} />
+              <figcaption class="resc__src">{r.source}</figcaption>
+            </figure>
+            <p class="b">{r.sentence}</p>
+            {r.hasStudy
+              ? <a class="more" href={`/work/${r.id}/`} aria-label={`Read the ${r.client} case study`}>Read the case study <Fragment set:html={icon.arrow} /></a>
+              : <p class="resc__soon">Case study coming soon</p>}
+          </article>
+        ))}
+      </div>
+      <p class="res-more"><a class="more" href="/work/">See all our work <Fragment set:html={icon.arrow} /></a></p>
+    </div>
+  </section>
 
   <section class="sec biz">
     <div class="wrap biz__in">
