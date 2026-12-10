@@ -185,11 +185,12 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .cta :focus-visible{outline-color:var(--on-brand)}
 @media (min-width:960px){.cta__in{grid-template-columns:1.1fr .9fr;gap:4rem}}
 
-.advc-grid{display:grid;gap:2.25rem}
-.advc{padding-top:1.4rem;border-top:3px solid var(--brand)}
-.advc h3{margin-bottom:.7rem;font-size:1.4rem}
-.advc p{color:var(--muted)}
-@media (min-width:900px){.advc-grid{grid-template-columns:repeat(3,1fr);gap:3rem}}
+.adv__in{display:grid;gap:2.5rem}
+.adv__head .lede{margin-top:1.1rem}
+.adv__list{display:grid}
+.adv__item{display:grid;gap:.6rem;padding:1.6rem 0;border-top:2px solid var(--ink)}
+.adv__item p{color:var(--muted);max-width:60ch}
+@media (min-width:960px){.adv__in{grid-template-columns:.9fr 1.1fr;gap:5rem}.adv__item{grid-template-columns:15rem 1fr;gap:2rem}}
 .resc-grid{display:grid;gap:1.5rem}
 .resc{background:var(--surface);color:var(--ink);display:grid;align-content:start}
 .resc .viz{border:0;border-bottom:1px solid var(--line)}
