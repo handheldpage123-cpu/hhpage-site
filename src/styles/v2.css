@@ -146,7 +146,7 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .hero__form .form__status[data-state="error"]{color:#FFB4A8}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (min-width:960px){.hero__in{grid-template-columns:1.25fr .75fr;gap:4rem}}
-@media (max-width:719px){.hero{padding-bottom:5.5rem}.hero__lede{font-size:1.0625rem}.hero__act .btn{width:100%}.hero__phone{display:none}}
+@media (max-width:719px){.hero{padding-bottom:5.5rem}.hero__lede{font-size:1.0625rem}.hero__phone{display:none}}
 .proof{margin-top:-4.25rem;position:relative}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 30px rgba(19,27,47,.10)}
 .stat{padding:1.6rem clamp(1rem,3vw,2.25rem)}
