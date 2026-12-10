@@ -1,0 +1,36 @@
+---
+/**
+ * v2 header: on phones a sticky call / book bar sits above the logo row (split 50/50, 48px tall);
+ * on tablet and desktop the phone number and the booking button are in the header.
+ * Solid backgrounds only, so nothing shows through while the page scrolls.
+ */
+import { site } from '@/data/site';
+import { icon } from './icons';
+const tel = `tel:${site.phoneHref}`;
+const phone = site.phone.replace(/^\+1\s*/, '');
+---
+<div class="top">
+  <div class="mbar" role="group" aria-label="Call or book">
+    <a class="mbar__btn mbar__btn--call" href={tel} aria-label={`Call ${phone}`}><Fragment set:html={icon.phone} /><span class="mbar__num">{phone}</span><span class="mbar__short">Call</span></a>
+    <a class="mbar__btn mbar__btn--book" href={site.primaryCta.href}><Fragment set:html={icon.cal} /><span>{site.primaryCta.label}</span></a>
+  </div>
+  <header class="hdr">
+    <div class="wrap hdr__in">
+      <a class="logo" href="/" aria-label={`${site.name} home`}><Fragment set:html={icon.mark} /><span class="logo__word" aria-hidden="true">hhpage</span></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul>{site.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </nav>
+      <a class="hdr__phone" href={tel}><Fragment set:html={icon.phone} /><span>{phone}</span></a>
+      <a class="btn btn--primary hdr__cta" href={site.primaryCta.href}>{site.primaryCta.label}</a>
+      <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="nav"><Fragment set:html={icon.menu} /><span>Menu</span></button>
+    </div>
+  </header>
+</div>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.hdr__menu');
+  const n = document.getElementById('nav');
+  b?.addEventListener('click', () => {
+    const open = n?.classList.toggle('is-open') ?? false;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>

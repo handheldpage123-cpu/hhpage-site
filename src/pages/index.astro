@@ -1,11 +1,11 @@
 ---
-import Base from '@/layouts/Base.astro';
-import ProofBar from '@/components/ProofBar.astro';
-import FeaturedResults from '@/components/FeaturedResults.astro';
-import LeadForm from '@/components/LeadForm.astro';
-import Cta from '@/components/Cta.astro';
-import Faqs from '@/components/Faqs.astro';
-import Icon from '@/components/Icon.astro';
+/**
+ * Home page, design v2 (combined comp, selected 2026-12-10). Section order follows the content doc:
+ * hero, stats, Advantage, Services, Client Results, Businesses We Serve, FAQ, closing call to action.
+ * Copy comes from the same sources as before (site.ts and the content collections); only the design changed.
+ */
+import BaseV2 from '@/layouts/BaseV2.astro';
+import { icon } from '@/components/v2/icons';
 import { site } from '@/data/site';
 import { getCollection } from 'astro:content';
 import { faqPage } from '@/lib/schema';
@@ -13,146 +13,175 @@ import { faqPage } from '@/lib/schema';
 const services = (await getCollection('services', ({ data }) => !data.draft && data.featured)).sort((a, b) => (a.data.homeOrder ?? 999) - (b.data.homeOrder ?? 999));
 const industries = (await getCollection('industries', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order).map((f) => ({ q: f.data.question, a: f.data.answer }));
+const studies = (await getCollection('caseStudies', ({ data }) => !data.draft && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
 
-const industryIcon: Record<string, string> = { dental: 'tooth', orthodontic: 'braces', medical: 'medical' };
+// Case-study charts are inlined so they pick up the page's fonts, colors and dark mode. Ids are made unique per chart.
+const vizFiles = import.meta.glob('/src/assets/viz/**/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const viz = (path: string, uid: string) => {
+  const svg = vizFiles[`/src/assets/viz/${path}`];
+  if (!svg) throw new Error(`Viz not found: ${path}`);
+  return svg.replace('aria-labelledby="t d"', `aria-labelledby="t-${uid} d-${uid}"`).replace('<title id="t">', `<title id="t-${uid}">`).replace('<desc id="d">', `<desc id="d-${uid}">`);
+};
+const results = studies.flatMap((c) => {
+  const t = c.data.takeaways.find((x) => x.featured);
+  return t ? [{ id: c.id, client: c.data.client, svg: viz(t.viz, c.id), headline: c.data.home?.headline ?? t.headline, blurb: c.data.home?.blurb ?? t.blurb }] : [];
+});
+// Real client sites shown in the hero and beside each industry link.
+const host = (url?: string) => (url ? new URL(url).hostname.replace(/^www\./, '') : '');
+const shots = studies.filter((c) => c.data.screenshot).map((c) => ({ src: c.data.screenshot!, host: host(c.data.website), client: c.data.client, industry: c.data.industry }));
+const logos = studies.filter((c) => c.data.logo).map((c) => ({ src: c.data.logo!, client: c.data.client }));
+const shotFor = (industry: string) => shots.find((s) => s.industry === industry);
+
 const advantages = [
-  { icon: 'spark', title: 'Brilliantly Simple Strategy', body: "You don't need to be a marketing expert. That's our job. We build data-informed strategies around your business goals and make sure you understand the thinking behind every move." },
-  { icon: 'target', title: 'Every Dollar Justified', body: 'Less throwing ideas at the wall. More knowing where to aim. We use data, smart targeting, and continuous optimization to put your marketing resources where they matter most.' },
-  { icon: 'star', title: 'Specialists With Range', body: 'Creative minds, technical know-how, and years of hands-on experience. Our specialists know their craft and how to make it work alongside everything else.' },
+  { title: 'Brilliantly Simple Strategy', body: "You don't need to be a marketing expert. That's our job. We build data-informed strategies around your business goals and make sure you understand the thinking behind every move." },
+  { title: 'Every Dollar Justified', body: 'Less throwing ideas at the wall. More knowing where to aim. We use data, smart targeting, and continuous optimization to put your marketing resources where they matter most.' },
+  { title: 'Specialists With Range', body: 'Creative minds, technical know-how, and years of hands-on experience. Our specialists know their craft and how to make it work alongside everything else.' },
 ];
+// The tagline is set as two lines, split at its first sentence.
+const [tagA, tagB] = site.tagline.split(/(?<=\.)\s+/);
+const tel = `tel:${site.phoneHref}`;
+const phone = site.phone.replace(/^\+1\s*/, '');
 
 const title = 'Digital Marketing and Advertising Agency';
 const description = site.description;
 ---
-<Base title={title} description={description} schema={[faqPage(faqs)]} markdownPath="/index.md">
-  <!-- ===== Hero: booking-first, short strategy call form beside the headline. No photo: navy with a soft brand glow. ===== -->
-  <section class="hero">
-    <div class="hero__bg" aria-hidden="true"></div>
-    <div class="container hero__inner">
-      <div class="hero__copy stack">
+<BaseV2 title={title} description={description} schema={[faqPage(faqs)]} markdownPath="/index.md">
+  <section class="hero on-navy">
+    <div class="wrap hero__in">
+      <div>
         <h1>Digital Marketing and Advertising Agency</h1>
-        <p class="hero__tagline">We know the work. And we know what works.</p>
+        <p class="hero__tag"><span>{tagA}</span>{tagB && <span>{tagB}</span>}</p>
         <p class="hero__lede">At Hand Held Page, we combine experienced marketing minds, data-informed decisions, and thoughtful execution to help your business reach the right audience and turn attention into action.</p>
-        <p class="hero__jump"><a class="btn btn--primary btn--lg" href="#strategy-call">{site.primaryCta.label} <Icon name="arrow" size={18} /></a></p>
+        <div class="hero__act">
+          <a class="btn btn--primary btn--lg" href={site.primaryCta.href}>{site.primaryCta.label}</a>
+          <a class="hero__phone" href={tel}><Fragment set:html={icon.phone} /><span>{phone}</span></a>
+        </div>
       </div>
-      <div class="hero__form card" id="strategy-call">
-        <LeadForm kind="contact" variant="short" location="home_hero" heading="Request a strategy call" submitLabel={site.primaryCta.label} />
-      </div>
-    </div>
-  </section>
-
-  <ProofBar />
-
-  <!-- ===== The Hand Held Page Advantage ===== -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow eyebrow--dot">The Hand Held Page Advantage</p>
-        <h2>One agency for the strategy, the website, and the campaign.</h2>
-        <p class="lede">It takes the right people making all the right pieces work together.</p>
-      </div>
-      <div class="grid grid--3 reveal-group">
-        {advantages.map((a, i) => (
-          <article class="card adv reveal" style={`--delay:${i * 60}ms`}>
-            <span class="tile-icon"><Icon name={a.icon} size={24} /></span>
-            <h3>{a.title}</h3>
-            <p class="meta">{a.body}</p>
-          </article>
+      <div class="shots">
+        {shots.slice(0, 3).map((s) => (
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>{s.host}</span></div>
+            <img src={s.src} alt={`Home page of the ${s.client} website, built by Hand Held Page`} width="1568" height="680" />
+          </figure>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- ===== Our Services ===== -->
-  <section class="section section--band">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow eyebrow--dot">Our Services</p>
-        <h2>Digital strategy you can see, click, and measure.</h2>
-        <p class="lede">From getting found to getting results, we make every digital touchpoint count.</p>
-      </div>
-      <div class="svc reveal-group">
-        {services.map((s, i) => (
-          <a class="svc__tile reveal" href={`/services/${s.id}/`} style={`--delay:${(i % 3) * 60}ms`}>
-            <span class="tile-icon"><Icon name={s.data.icon} size={24} /></span>
-            <h3>{s.data.homeName ?? s.data.shortName}</h3>
-            <p class="meta">{s.data.summary}</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <FeaturedResults />
-
-  <!-- ===== Businesses We Serve ===== -->
-  <section class="section section--band">
-    <div class="container serve">
-      <div class="stack reveal">
-        <p class="eyebrow eyebrow--dot">Businesses We Serve</p>
-        <h2>Marketing is our business. Yours is our focus.</h2>
-        <p>Patients to care for. A team counting on you. Plenty to manage before marketing even makes the list. We help dental, orthodontic, and medical practices take marketing off their plates, from building the right strategy to putting it into action. You focus on running your practice. We'll handle the marketing.</p>
-      </div>
-      <ul class="serve__links reveal" style="--delay: 100ms">
-        {industries.map((i) => (
-          <li>
-            <a href={`/industries/${i.id}/`}>
-              <span class="tile-icon tile-icon--accent"><Icon name={industryIcon[i.id] ?? 'spark'} size={22} /></span>
-              <span class="serve__name">{i.data.shortName} Practices</span>
-              <Icon name="arrow" size={18} />
-            </a>
-          </li>
-        ))}
+  <section class="proof" aria-label="Hand Held Page at a glance">
+    <div class="wrap">
+      <dl class="stats">
+        {site.proof.map((p) => <div class="stat"><dt>{p.value}</dt><dd>{p.label}</dd></div>)}
+      </dl>
+      <ul class="logos" aria-label="Clients">
+        {logos.slice(0, 3).map((l) => <li class="lg"><img src={l.src} alt={`${l.client} logo`} loading="lazy" /></li>)}
+        <!-- Two open slots until more client logos are approved (Steven, 2026-12-10). -->
+        <li class="lg lg--ph"><span class="ph">Client logo placeholder</span></li>
+        <li class="lg lg--ph"><span class="ph">Client logo placeholder</span></li>
       </ul>
     </div>
   </section>
 
-  <Faqs items={faqs} />
-  <Cta />
-</Base>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head sec-head--wide">
+        <p class="kicker">The Hand Held Page Advantage</p>
+        <h2 class="h2--wide">One agency for the strategy, the website, and the campaign.</h2>
+        <p class="lede">It takes the right people making all the right pieces work together.</p>
+      </div>
+      <div class="advc-grid">
+        {advantages.map((a) => <div class="advc"><h3>{a.title}</h3><p>{a.body}</p></div>)}
+      </div>
+    </div>
+  </section>
 
-<style>
-  /* Booking-first hero: fixed navy in both themes, with a soft orange/blue glow and a faint dot grid instead of a photo. */
-  .hero { position: relative; isolation: isolate; background: var(--navy); color: var(--on-navy); padding-block: var(--space-12); overflow: hidden; }
-  .hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(50% 70% at 100% 100%, color-mix(in srgb, var(--accent-on-navy) 30%, transparent), transparent 70%),
-      radial-gradient(45% 65% at 0% 0%, color-mix(in srgb, #2C56A3 55%, transparent), transparent 70%); }
-  .hero__bg::after { content: ""; position: absolute; inset: 0; opacity: .3;
-    background-image: radial-gradient(rgba(255,255,255,.28) 1px, transparent 1px); background-size: 24px 24px;
-    mask-image: radial-gradient(60% 80% at 30% 40%, #000, transparent); -webkit-mask-image: radial-gradient(60% 80% at 30% 40%, #000, transparent); }
-  .hero__inner { display: grid; gap: var(--space-8); align-items: center; }
-  @media (min-width: 900px) { .hero { padding-block: var(--space-16); } .hero__inner { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-12); } }
-  .hero h1 { color: var(--on-navy); max-width: 14ch; }
-  .hero__tagline { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); color: var(--on-navy); }
-  .hero__lede { font-size: var(--text-lg); color: var(--on-navy-muted); max-width: 46ch; }
-  .hero__jump { margin: 0; }
-  .hero__copy a:focus-visible { outline-color: var(--on-navy); }
-  @media (min-width: 900px) { .hero__jump { display: none; } }
-  .hero__form { color: var(--ink); scroll-margin-top: 88px; box-shadow: var(--shadow); }
-  .hero__form :global(h2) { font-size: var(--text-xl); }
-  .hero__form :global(.btn) { width: 100%; justify-content: center; }
-  .hero__form :global(.cluster) { display: grid; }
+  <section class="sec svc-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Our Services</p>
+        <h2 class="h2--mid">Digital strategy you can see, click, and measure.</h2>
+        <p class="lede">From getting found to getting results, we make every digital touchpoint count.</p>
+      </div>
+      <div class="svc-grid">
+        {services.map((s) => (
+          <div class="svc">
+            <h3><a href={`/services/${s.id}/`}>{s.data.homeName ?? s.data.shortName} <Fragment set:html={icon.arrow} /></a></h3>
+            <p>{s.data.summary}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  .tile-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); background: var(--blue-soft); color: var(--blue); }
-  .tile-icon--accent { background: var(--accent); color: var(--accent-ink); width: 40px; height: 40px; }
-  .adv { display: grid; gap: var(--space-3); align-content: start; }
+  {results.length > 0 && (
+    <section class="sec on-navy">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Client Results</p>
+          <h2 class="h2--wide">Be the brand your competitors bring up in meetings.</h2>
+        </div>
+        <div class="resc-grid">
+          {results.map((r) => (
+            <article class="resc">
+              <div class="viz" set:html={r.svg} />
+              <div class="resc__body">
+                <p class="resc__client">{r.client}</p>
+                <h3>{r.headline}</h3>
+                <p class="b">{r.blurb}</p>
+                <a class="more" href={`/work/${r.id}/`} aria-label={`Read the ${r.client} case study`}>Read the case study <Fragment set:html={icon.arrow} /></a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="res-more"><a class="more" href="/work/">See all our work <Fragment set:html={icon.arrow} /></a></p>
+      </div>
+    </section>
+  )}
 
-  /* Services: nine equal tiles, three across on desktop */
-  .svc { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-  @media (min-width: 900px) { .svc { grid-template-columns: repeat(3, 1fr); } }
-  .svc__tile { position: relative; display: grid; align-content: start; gap: var(--space-3); padding: var(--space-6); border-radius: var(--radius-lg); color: inherit; text-decoration: none;
-    background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-  .svc__tile:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--blue) 50%, var(--line)); }
-  .svc__tile:nth-child(3n) .tile-icon { background: var(--accent-soft); color: var(--accent); }
-  .svc__tile h3 { font-size: var(--text-lg); }
-  .svc__tile .meta { color: var(--muted); font-size: var(--text-sm); }
+  <section class="sec biz">
+    <div class="wrap biz__in">
+      <div>
+        <p class="kicker">Businesses We Serve</p>
+        <h2>Marketing is our business. Yours is our focus.</h2>
+        <p>Patients to care for. A team counting on you. Plenty to manage before marketing even makes the list. We help dental, orthodontic, and medical practices take marketing off their plates, from building the right strategy to putting it into action. You focus on running your practice. We'll handle the marketing.</p>
+      </div>
+      <ul class="biz__links">
+        {industries.map((i) => { const s = shotFor(i.id); return (
+          <li>
+            <a href={`/industries/${i.id}/`} class={s ? undefined : 'biz__noimg'}>
+              {s && <img src={s.src} alt={`Home page of the ${s.client} website`} width="132" height="76" loading="lazy" />}
+              <span>{i.data.shortName} Practices</span>
+              <Fragment set:html={icon.arrow} />
+            </a>
+          </li>
+        ); })}
+      </ul>
+    </div>
+  </section>
 
-  /* Businesses we serve */
-  .serve { display: grid; gap: var(--space-8); align-items: center; }
-  @media (min-width: 900px) { .serve { grid-template-columns: 1.2fr 1fr; gap: var(--space-16); } }
-  .serve__links { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
-  .serve__links a { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line); color: inherit; text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-  .serve__links a:hover { transform: translateX(4px); box-shadow: var(--shadow-sm); border-color: color-mix(in srgb, var(--blue) 50%, var(--line)); }
-  .serve__name { flex: 1; }
-</style>
+  {faqs.length > 0 && (
+    <section class="sec faq-sec">
+      <div class="wrap faq__in">
+        <h2>Frequently Asked Questions</h2>
+        <div>
+          {faqs.map((f) => (
+            <details class="faq">
+              <summary><span>{f.q}</span></summary>
+              <div class="faq__a"><p>{f.a}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec cta">
+    <div class="wrap cta__in">
+      <h2>{site.cta.title}</h2>
+      <div>
+        <p>{site.cta.body}</p>
+        <p class="cta__act"><a class="btn btn--ink btn--lg" href={site.cta.href}>{site.cta.label}</a></p>
+      </div>
+    </div>
+  </section>
+</BaseV2>
