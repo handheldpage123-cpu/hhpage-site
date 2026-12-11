@@ -87,7 +87,7 @@ export function renderLlmsTxt(pages: LlmPage[]): string {
   out.push('');
   out.push(`> ${site.description}`);
   out.push('');
-  out.push(`HH Page (formerly Hand Held Page, also known as HHPage), based in Houston, Texas, is a digital marketing and advertising agency serving dental, orthodontic and medical practices across the United States: website development, hosting and accessibility, SEO and content marketing, listing management, Google and Meta advertising, reputation management, social media, and video production and photography. Website projects are quoted upfront; ongoing services are month to month; clients own their website, accounts and data. Contact: ${site.phone}, ${site.email}. Full text of every page: ${abs('/llms-full.txt')}.`);
+  out.push(`HH Page (Hand Held Page, also known as HHPage), based in Houston, Texas, is a digital marketing and advertising agency serving dental, orthodontic and medical practices across the United States: website development, hosting and accessibility, SEO and content marketing, listing management, Google and Meta advertising, reputation management, social media, and video production and photography. Website projects are quoted upfront; ongoing services are month to month; clients own their website, accounts and data. Contact: ${site.phone}, ${site.email}. Full text of every page: ${abs('/llms-full.txt')}.`);
   out.push('');
   for (const sec of sections) {
     const list = pages.filter((p) => p.section === sec);
