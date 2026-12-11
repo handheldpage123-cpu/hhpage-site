@@ -5,7 +5,7 @@ import LeadForm from '@/components/LeadForm.astro';
 import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
 const title = 'Client support';
-const description = 'Existing Hand Held Page clients: submit a website or account support request here. Website changes, hosting, domain and email, ads, listings, reviews and billing. Replies within one business day.';
+const description = 'Existing HH Page clients: submit a website or account support request here. Website changes, hosting, domain and email, ads, listings, reviews and billing. Replies within one business day.';
 ---
 <Base title={title} description={description} schema={[breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Support', url: site.url + '/support/' }])]} markdownPath="/support.md">
   <PageHero crumbs={[{ name: 'Support', href: '/support/' }]} eyebrow="Client support" title="Need something changed or fixed?" lede="Tell us what is happening and we will get it to the right person. We reply within one business day, usually the same day." />

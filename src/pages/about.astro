@@ -7,8 +7,8 @@ import { getCollection } from 'astro:content';
 import { breadcrumbs, person } from '@/lib/schema';
 import { site } from '@/data/site';
 const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
-const title = 'About Hand Held Page';
-const description = 'Hand Held Page is a small digital marketing team that has served 100+ practices over 15 years. Meet the people behind your strategy, website, and campaigns.';
+const title = 'About HH Page';
+const description = 'HH Page is a small digital marketing team that has served 100+ practices over 15 years. Meet the people behind your strategy, website, and campaigns.';
 const url = site.url + '/about/';
 const schema = [breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'About', url }]), ...team.map((t) => person({ name: t.data.name, role: t.data.role, url: `${url}#${t.id}`, sameAs: t.data.linkedin ? [t.data.linkedin] : [] }))];
 const philosophy = [
@@ -18,7 +18,7 @@ const philosophy = [
 ];
 ---
 <Base title={title} description={description} schema={schema} markdownPath="/about.md">
-  <PageHero crumbs={[{ name: 'About', href: '/about/' }]} title={title} lede="Hand Held Page started with a simple idea: practices deserve marketing they can understand, from people they can reach. Fifteen years and a hundred-plus practices later, that is still the idea." />
+  <PageHero crumbs={[{ name: 'About', href: '/about/' }]} title={title} lede="HH Page started with a simple idea: practices deserve marketing they can understand, from people they can reach. Fifteen years and a hundred-plus practices later, that is still the idea." />
   <ProofBar />
   <section class="section">
     <div class="container">

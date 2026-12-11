@@ -16,10 +16,10 @@ icon: "share"
 datePublished: 2026-10-28
 dateModified: 2026-12-02
 intro:
-  eyebrow: "Social Media Management at Hand Held Page"
+  eyebrow: "Social Media Management at HH Page"
   heading: "Your voice in the feed. Our team behind the scenes."
   body:
-    - "People often look at your social profiles to get a better feel for your business before deciding to get in touch. What they find should be just as compelling as what brought them there. Hand Held Page provides organic social media management that combines thoughtful content planning, original copy, and branded design to build familiarity with your business, strengthen customer relationships, and keep your brand relevant."
+    - "People often look at your social profiles to get a better feel for your business before deciding to get in touch. What they find should be just as compelling as what brought them there. HH Page provides organic social media management that combines thoughtful content planning, original copy, and branded design to build familiarity with your business, strengthen customer relationships, and keep your brand relevant."
     - "We take care of the content. You give people a business worth following."
 solutions:
   eyebrow: "Our Solutions"
@@ -44,10 +44,10 @@ process:
     - title: "Quarterly content review"
       body: "We evaluate which topics and creative formats resonate with your audience, using those insights to sharpen the direction of your content."
 advantage:
-  eyebrow: "The Hand Held Page Advantage"
+  eyebrow: "The HH Page Advantage"
   heading: "Your brand, your voice, our creative expertise"
   body:
-    - "A question your team answers every day could become your most useful post of the month. A candid office photo could introduce customers to the people they'll be doing business with. At Hand Held Page, we have the creative eye to recognize these opportunities and the marketing expertise to give them purpose. We get to know the business behind the brand, creating content that reflects how you speak, what you value, and what makes the experience of doing business with you different."
+    - "A question your team answers every day could become your most useful post of the month. A candid office photo could introduce customers to the people they'll be doing business with. At HH Page, we have the creative eye to recognize these opportunities and the marketing expertise to give them purpose. We get to know the business behind the brand, creating content that reflects how you speak, what you value, and what makes the experience of doing business with you different."
     - "You can hand over the creative work and still sound unmistakably like yourself."
 faqs:
   - q: "What's the difference between organic social media and paid social advertising?"

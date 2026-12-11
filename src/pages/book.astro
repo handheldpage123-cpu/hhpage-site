@@ -4,7 +4,7 @@ import PageHero from '@/components/PageHero.astro';
 import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
 const title = 'Book a Strategy Call';
-const description = 'Book a complimentary strategy call with Hand Held Page to talk through your goals, your current marketing, and where your investment could do the most.';
+const description = 'Book a complimentary strategy call with HH Page to talk through your goals, your current marketing, and where your investment could do the most.';
 // Steven Lynch's Calendar in GoHighLevel for now; PUBLIC_GHL_CALENDAR_URL in Cloudflare overrides it.
 const CALENDAR_DEFAULT = 'https://api.leadconnectorhq.com/widget/bookings/steven-lynch';
 const calendar = (import.meta.env.PUBLIC_GHL_CALENDAR_URL as string | undefined) || CALENDAR_DEFAULT;
