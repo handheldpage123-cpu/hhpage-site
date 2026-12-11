@@ -11,7 +11,7 @@ export function organization() {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: site.name,
-    alternateName: site.shortName,
+    alternateName: [site.shortName, 'Hand Held Page'],
     legalName: site.legalName,
     url: site.url,
     logo: `${site.url}/logo.png`,

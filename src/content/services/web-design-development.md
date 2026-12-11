@@ -16,10 +16,10 @@ icon: "layout"
 datePublished: 2026-10-28
 dateModified: 2026-12-02
 intro:
-  eyebrow: "Web Development at Hand Held Page"
+  eyebrow: "Web Development at HH Page"
   heading: "Outgrown your website? Good. Let’s build what’s next."
   body:
-    - "Your business has evolved. Your website should reflect that. Hand Held Page designs and develops custom websites that bring together thoughtful design, purposeful content, and the functionality your business needs to attract customers and turn visits into inquiries."
+    - "Your business has evolved. Your website should reflect that. HH Page designs and develops custom websites that bring together thoughtful design, purposeful content, and the functionality your business needs to attract customers and turn visits into inquiries."
     - "From the first impression to the final click, we give every page a reason to exist."
 solutions:
   eyebrow: "Our Solutions"
@@ -44,10 +44,10 @@ process:
     - title: "Launch and first-month monitoring"
       body: "We test your website's functionality, configure Google Analytics and inquiry tracking, and monitor performance during the first 30 days. Going live is where the real work of your website begins."
 advantage:
-  eyebrow: "The Hand Held Page Advantage"
+  eyebrow: "The HH Page Advantage"
   heading: "One team for web design, hosting, and marketing"
   body:
-    - "The people writing your website understand search. The people designing it understand conversions. And the team marketing it knows how it was built. With Hand Held Page, writing, design, development, hosting, and marketing work together, giving your website a stronger foundation for every campaign that follows. We agree on the project scope and price in writing, and your website, domain, and content remain yours."
+    - "The people writing your website understand search. The people designing it understand conversions. And the team marketing it knows how it was built. With HH Page, writing, design, development, hosting, and marketing work together, giving your website a stronger foundation for every campaign that follows. We agree on the project scope and price in writing, and your website, domain, and content remain yours."
     - "One connected team, a clear investment, and a website built to support your bigger business ambitions."
 faqs:
   - q: "How much does a custom website cost?"
@@ -59,7 +59,7 @@ faqs:
   - q: "Can you connect my website to my existing booking software or CRM?"
     a: "We build contact forms, booking links, and call tracking around the systems your business already uses, directing inquiries where your team needs them. Direct CRM integration and management are outside the scope of our website development service."
   - q: "Will I own my website once it's built?"
-    a: "Yes. Your website, domain, and content belong to you. We want you to continue working with Hand Held Page because you're happy with the work, not because your website is tied to our services."
+    a: "Yes. Your website, domain, and content belong to you. We want you to continue working with HH Page because you're happy with the work, not because your website is tied to our services."
 cta:
   title: "Be as proud of your website as you are of your practice."
   body: "You've put years into building a business worth choosing. Let's build a website that makes that just as apparent online."

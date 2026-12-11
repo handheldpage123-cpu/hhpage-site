@@ -9,10 +9,10 @@ import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
 const services = (await getCollection('services', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const title = 'Digital Marketing Services';
-const description = 'Website development and hosting, SEO, Google and Meta advertising, listings, reputation management, social media, and media production from Hand Held Page.';
+const description = 'Website development and hosting, SEO, Google and Meta advertising, listings, reputation management, social media, and media production from HH Page.';
 ---
 <Base title={title} description={description} schema={[breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Services', url: site.url + '/services/' }])]} markdownPath="/services/index.md">
-  <PageHero crumbs={[{ name: 'Services', href: '/services/' }]} title={title} tagline="Make your business hard to miss. And easy to choose." lede="Your next customer could discover you in a dozen different places. Hand Held Page brings the strategy, creative thinking, and technical expertise to make those moments count, wherever they happen.">
+  <PageHero crumbs={[{ name: 'Services', href: '/services/' }]} title={title} tagline="Make your business hard to miss. And easy to choose." lede="Your next customer could discover you in a dozen different places. HH Page brings the strategy, creative thinking, and technical expertise to make those moments count, wherever they happen.">
     <div class="cluster"><a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a></div>
   </PageHero>
 

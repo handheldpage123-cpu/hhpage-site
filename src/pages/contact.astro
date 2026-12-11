@@ -5,8 +5,8 @@ import LeadForm from '@/components/LeadForm.astro';
 import Icon from '@/components/Icon.astro';
 import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
-const title = 'Contact Hand Held Page';
-const description = 'Contact Hand Held Page with a question about our services, send us a message, or reach client support for website updates and technical assistance.';
+const title = 'Contact HH Page';
+const description = 'Contact HH Page with a question about our services, send us a message, or reach client support for website updates and technical assistance.';
 ---
 <Base title={title} description={description} schema={[breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Contact', url: site.url + '/contact/' }]), { '@type': 'ContactPage', '@id': site.url + '/contact/#contactpage', url: site.url + '/contact/' }]} markdownPath="/contact.md">
   <PageHero crumbs={[{ name: 'Contact', href: '/contact/' }]} title={title}>
@@ -40,7 +40,7 @@ const description = 'Contact Hand Held Page with a question about our services, 
   <section class="section section--band">
     <div class="container narrow stack">
       <h2>Have bigger plans in mind?</h2>
-      <p>If you're ready to explore what Hand Held Page could do for your business, let's set aside some time to talk strategy.</p>
+      <p>If you're ready to explore what HH Page could do for your business, let's set aside some time to talk strategy.</p>
       <p><a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a></p>
     </div>
   </section>

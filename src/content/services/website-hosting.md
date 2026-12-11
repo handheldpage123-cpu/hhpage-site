@@ -16,10 +16,10 @@ icon: "server"
 datePublished: 2026-10-28
 dateModified: 2026-12-02
 intro:
-  eyebrow: "Website Hosting at Hand Held Page"
+  eyebrow: "Website Hosting at HH Page"
   heading: "You run the practice. We keep the website running."
   body:
-    - "Your website puts your business to work around the clock, introducing your brand, answering questions, and bringing in new opportunities. Hand Held Page keeps it ready for the job with high-performance managed hosting, ongoing maintenance, security monitoring, and direct technical support."
+    - "Your website puts your business to work around the clock, introducing your brand, answering questions, and bringing in new opportunities. HH Page keeps it ready for the job with high-performance managed hosting, ongoing maintenance, security monitoring, and direct technical support."
     - "All the expertise your website needs, without another department for you to manage."
 solutions:
   eyebrow: "Our Solutions"
@@ -33,7 +33,7 @@ solutions:
       body: "A website should be as current as the business it represents. We maintain the software behind your site, resolve technical issues, and accommodate everyday content changes to keep your website relevant, functional, and ready for business."
 process:
   eyebrow: "Our Process"
-  heading: "How Hand Held Page keeps your website fast, secure, and up to date"
+  heading: "How HH Page keeps your website fast, secure, and up to date"
   steps:
     - title: "Hosting and backup setup"
       body: "We configure your website on high-performance servers, establish security measures, and set up automatic backups. Reliable hosting starts with getting the setup right."
@@ -42,7 +42,7 @@ process:
     - title: "Post-update checks and fixes"
       body: "An update is only successful if everything still works. We check your website for broken features and display issues, then make the necessary fixes."
 advantage:
-  eyebrow: "The Hand Held Page Advantage"
+  eyebrow: "The HH Page Advantage"
   heading: "Reliable hosting, comprehensive maintenance, and personal support"
   body:
     - "New team member? Different business hours? A contact form that suddenly stops sending? You've already got a team for that. With hosting and website management in the same hands, our technical specialists can investigate issues at the source and handle everyday changes as part of your general support. We're available Monday through Friday, 8 a.m. to 5 p.m. Central, with upfront quotes for larger projects."
@@ -54,7 +54,7 @@ faqs:
     a: "Updating business hours, introducing a new team member, replacing photos, or fixing a contact form are all examples of everyday support. Larger jobs, such as building new pages, introducing new features, or redesigning sections of your website, are quoted separately before work begins."
   - q: "Can you host and manage a website you didn't build?"
     a: "In most cases, yes. We'll review your website's existing technology and configuration to determine whether it's a good fit for our hosting environment before taking over its management."
-  - q: "Will I still own my website if Hand Held Page hosts it?"
+  - q: "Will I still own my website if HH Page hosts it?"
     a: "Absolutely. Your website, domain, and content remain yours. If you ever decide to change hosting providers, we'll cooperate with the handover. Your investment belongs to your business."
   - q: "How do I request a website update or technical assistance?"
     a: "Simply submit a request through our Support page. A real person from our team will get back to you during support hours, Monday through Friday, 8 a.m. to 5 p.m. Central."

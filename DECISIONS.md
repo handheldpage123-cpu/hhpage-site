@@ -34,7 +34,7 @@ Record of choices that are not obvious from the code, with their status. Questio
 - **Office address:** none public; fully remote; no LocalBusiness/address schema (Q13).
 - **EqualBrowse:** installed on every page, deferred (Q14).
 - **GA4:** G-0GT1QP7FC7 loaded after `load`; this setup is meant to become the standard for future GA4 setups (Q12). GTM optional via `site.analytics.gtm`.
-- **Brand:** "Hand Held Page" as site name and Organization name, "HHPage" as alternate. Logo unchanged. Rebrand likely 2027 (Q22) — follow-up.
+- **Brand:** "HH Page" as site name and Organization name (preferred name since 2026-12-11; the company is still Hand Held Page). "Hand Held Page" and "HHPage" as schema alternate names. Logo unchanged. Rebrand likely 2027 (Q22) — follow-up.
 - **Blog:** content collections in the repo for Phase 1; headless CMS (Keystatic proposed) layered on in Phase 2 (Q23).
 - **Copy:** Claude drafts, Steven edits (Q20). Everything in `src/content` and `site.ts` is draft.
 - **Search Console / GA4 access:** Steven will grant read access (Q19) so the redirect map can be checked against real traffic.

@@ -16,10 +16,10 @@ icon: "list"
 datePublished: 2026-10-28
 dateModified: 2026-12-02
 intro:
-  eyebrow: "Listing Management at Hand Held Page"
+  eyebrow: "Listing Management at HH Page"
   heading: "Different maps. Different apps. The right front door."
   body:
-    - "Finding your business should be the easy part of becoming your customer. Hand Held Page manages your business listings across the digital platforms people use to search, get directions, and make contact. By keeping your business name, address, phone number, and operating hours accurate and consistent, we help strengthen your local search presence and give customers reliable information wherever they find you."
+    - "Finding your business should be the easy part of becoming your customer. HH Page manages your business listings across the digital platforms people use to search, get directions, and make contact. By keeping your business name, address, phone number, and operating hours accurate and consistent, we help strengthen your local search presence and give customers reliable information wherever they find you."
     - "Wherever the search begins, let's make sure it leads to you."
 solutions:
   eyebrow: "Our Solutions"
@@ -44,10 +44,10 @@ process:
     - title: "Quarterly accuracy checks"
       body: "We re-audit your listings every quarter to identify discrepancies and address outdated information. Accuracy is something we maintain, not simply establish."
 advantage:
-  eyebrow: "The Hand Held Page Advantage"
+  eyebrow: "The HH Page Advantage"
   heading: "One monthly fee. A consistent presence across the web."
   body:
-    - "Moving to a bigger office? Opening another location? Tell us once, and we'll take care of getting the new information out there. Hand Held Page combines hands-on Google Business Profile management with wider directory distribution, giving your most important listing dedicated attention while efficiently maintaining your presence across the web. One monthly fee covers both, giving your business wider coverage without the cost of managing every profile individually."
+    - "Moving to a bigger office? Opening another location? Tell us once, and we'll take care of getting the new information out there. HH Page combines hands-on Google Business Profile management with wider directory distribution, giving your most important listing dedicated attention while efficiently maintaining your presence across the web. One monthly fee covers both, giving your business wider coverage without the cost of managing every profile individually."
     - "Your business information, one point of contact, and a team that understands where accuracy matters most."
 faqs:
   - q: "How much does business listing management cost?"

@@ -1,6 +1,6 @@
 # hhpage.com
 
-Hand Held Page (HHPage) agency website. Static [Astro](https://astro.build) site, versioned here, deployed to Cloudflare from this repository.
+HH Page (HHPage) agency website. Static [Astro](https://astro.build) site, versioned here, deployed to Cloudflare from this repository.
 
 ## Run it
 

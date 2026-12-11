@@ -7,10 +7,10 @@ import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort((a, b) => b.data.datePublished.getTime() - a.data.datePublished.getTime());
 const team = await getCollection('team');
-const authorName = (slug: string) => team.find((t) => t.id === slug)?.data.name ?? 'Hand Held Page';
+const authorName = (slug: string) => team.find((t) => t.id === slug)?.data.name ?? 'HH Page';
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
 const title = 'Blog';
-const description = 'Plain-language notes on practice marketing from Hand Held Page: what works for dental, orthodontic and medical practices, what to ignore, and what things should cost.';
+const description = 'Plain-language notes on practice marketing from HH Page: what works for dental, orthodontic and medical practices, what to ignore, and what things should cost.';
 ---
 <Base title={title} description={description} schema={[breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Blog', url: site.url + '/blog/' }])]} markdownPath="/blog/index.md">
   <PageHero crumbs={[{ name: 'Blog', href: '/blog/' }]} eyebrow="Blog" title="Notes on practice marketing, without the jargon." lede="Short, practical, and written by the people who do the work." />
