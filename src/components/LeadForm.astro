@@ -28,12 +28,14 @@ const { kind, heading, submitLabel = kind === 'support' ? 'Send support request'
 const CONTACT_WEBHOOK_DEFAULT = 'https://services.leadconnectorhq.com/hooks/yZOPS0fxvEYgKT5HDKtj/webhook-trigger/9e614483-3948-488a-9864-d91c7a3f2144';
 const webhook = kind === 'support' ? import.meta.env.PUBLIC_GHL_WEBHOOK_SUPPORT : (import.meta.env.PUBLIC_GHL_WEBHOOK_CONTACT || CONTACT_WEBHOOK_DEFAULT);
 const id = variant === 'short' ? `form-${kind}-short` : `form-${kind}`;
-// Suggestions only: the field is free text so any specialty can be entered.
-const specialties = ['General dentistry', 'Orthodontics', 'Pediatric dentistry', 'Oral surgery', 'Periodontics', 'Endodontics', 'Prosthodontics', 'Dermatology', 'Family medicine', 'Orthopedics', 'Pulmonology', 'Gastroenterology', 'Emergency medicine'];
+// "Not listed" is added after these and reveals an optional free-text box (specialty_other).
+const specialties = ['General / Family Dentistry', 'Pediatric Dentistry', 'Orthodontics', 'Oral Surgery', 'Periodontics', 'Endodontics', 'Prosthodontics', 'Medical Practice'];
+// Sent as form_name so GHL and the admin alert show which form a lead used.
+const formName = kind === 'support' ? 'Support' : variant === 'short' ? 'Home hero' : 'Contact page';
 ---
-<form class="form" id={id} data-kind={kind} data-webhook={webhook ?? ''} data-location={location} novalidate>
+<form class="form" id={id} data-kind={kind} data-form-name={formName} data-webhook={webhook ?? ''} data-location={location} novalidate>
   {heading && <h2>{heading}</h2>}
-  {variant === 'short' && kind === 'contact' && <p class="form__req">All fields are required.</p>}
+  {kind === 'contact' && <p class="form__req">All fields are required unless marked optional.</p>}
   {kind === 'support' ? (
     <>
       <div class="grid grid--2">
@@ -73,75 +75,62 @@ const specialties = ['General dentistry', 'Orthodontics', 'Pediatric dentistry',
         <span class="hint">Include the page URL if it is about your website.</span>
       </div>
     </>
-  ) : variant === 'short' ? (
-    <>
-      <div class="field">
-        <label for={`${id}-name`}>Name</label>
-        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
-      </div>
-      <div class="field">
-        <label for={`${id}-practice`}>Practice name</label>
-        <input id={`${id}-practice`} name="practice" type="text" autocomplete="organization" required />
-      </div>
-      <div class="field">
-        <label for={`${id}-email`}>Email</label>
-        <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" required />
-      </div>
-      <div class="field">
-        <label for={`${id}-phone`}>Phone</label>
-        <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
-      </div>
-      <div class="field">
-        <label for={`${id}-specialty`}>Specialty</label>
-        <input id={`${id}-specialty`} name="specialty" type="text" list={`${id}-specialties`} placeholder="e.g. Orthodontics" required />
-        <datalist id={`${id}-specialties`}>
-          {specialties.map((s) => <option value={s} />)}
-        </datalist>
-      </div>
-    </>
   ) : (
     <>
-      <div class="grid grid--2">
+      <div class={variant === 'full' ? 'grid grid--2' : 'fields'}>
         <div class="field">
           <label for={`${id}-name`}>Name</label>
-          <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+          <input id={`${id}-name`} name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required />
         </div>
         <div class="field">
           <label for={`${id}-practice`}>Practice name</label>
-          <input id={`${id}-practice`} name="practice" type="text" autocomplete="organization" required />
-        </div>
-        <div class="field">
-          <label for={`${id}-specialty`}>Medical specialty</label>
-          <input id={`${id}-specialty`} name="specialty" type="text" list={`${id}-specialties`} placeholder="e.g. Orthodontics" required />
-          <datalist id={`${id}-specialties`}>
-            {specialties.map((s) => <option value={s} />)}
-          </datalist>
-        </div>
-        <div class="field">
-          <label for={`${id}-email`}>Email</label>
-          <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" required />
+          <input id={`${id}-practice`} name="practice" type="text" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required />
         </div>
         <div class="field">
           <label for={`${id}-phone`}>Phone</label>
-          <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+          <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" required />
+        </div>
+        <div class="field">
+          <label for={`${id}-email`}>Email</label>
+          <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required />
+        </div>
+        <div class="field">
+          <label for={`${id}-specialty`}>Specialty</label>
+          <select id={`${id}-specialty`} name="specialty" data-specialty required>
+            <option value="">Choose one</option>
+            {specialties.map((s) => <option>{s}</option>)}
+            <option value="Not Listed">Not listed</option>
+          </select>
+        </div>
+        <div class="field" data-specialty-other hidden>
+          <label for={`${id}-specialty-other`}>Your specialty <span class="hint">(optional)</span></label>
+          <input id={`${id}-specialty-other`} name="specialty_other" type="text" autocapitalize="words" enterkeyhint="next" disabled />
         </div>
         <div class="field">
           <label for={`${id}-url`}>Practice URL <span class="hint">(optional)</span></label>
-          <input id={`${id}-url`} name="practice_url" type="text" autocomplete="url" inputmode="url" placeholder="yourpractice.com" />
+          <input id={`${id}-url`} name="practice_url" type="text" autocomplete="url" inputmode="url" autocapitalize="off" spellcheck="false" enterkeyhint={variant === 'full' ? 'next' : 'send'} placeholder="yourpractice.com" />
         </div>
       </div>
-      <fieldset class="choices">
-        <legend>Best way to communicate</legend>
-        <div class="cluster">
-          <label><input type="radio" name="preferred_contact" value="Phone" required /> Phone</label>
-          <label><input type="radio" name="preferred_contact" value="Text" /> Text</label>
-          <label><input type="radio" name="preferred_contact" value="Email" /> Email</label>
-        </div>
-      </fieldset>
-      <div class="field">
-        <label for={`${id}-message`}>How can we help you?</label>
-        <textarea id={`${id}-message`} name="message" required></textarea>
-      </div>
+      {variant === 'full' && (
+        <>
+          <fieldset class="choices">
+            <legend>Best way to communicate</legend>
+            <div class="cluster">
+              <label><input type="radio" name="preferred_contact" value="Phone" required /> Phone</label>
+              <label><input type="radio" name="preferred_contact" value="Text" /> Text</label>
+              <label><input type="radio" name="preferred_contact" value="Email" /> Email</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for={`${id}-message`}>How can we help you?</label>
+            <textarea id={`${id}-message`} name="message" required></textarea>
+          </div>
+        </>
+      )}
+      <label class="consent">
+        <input type="checkbox" name="sms_consent" value="Yes" />
+        <span>Yes, HH Page may text me about my request at the number above. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of service.</span>
+      </label>
     </>
   )}
   <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website_url" type="text" tabindex="-1" autocomplete="off" /></label></div>
@@ -149,9 +138,40 @@ const specialties = ['General dentistry', 'Orthodontics', 'Pediatric dentistry',
     <button class="btn btn--primary" type="submit">{submitLabel}</button>
     <p class="form__status" role="status" aria-live="polite"></p>
   </div>
+  {kind === 'contact' && <p class="form__privacy">We only use your details to reply to you. See our <a href="/privacy-policy/">privacy policy</a>.</p>}
 </form>
 
 <script>
+  // Attribution: remember how this visit arrived (UTMs, Google Ads click ID, landing page, referrer)
+  // for the rest of the browser session, so a lead who lands on a service page and submits from
+  // /contact/ still carries the source of the visit.
+  const ATTR_KEY = 'hhp_attribution';
+  const ATTR_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'];
+  const readAttribution = (): Record<string, string> => {
+    try { return JSON.parse(sessionStorage.getItem(ATTR_KEY) ?? '{}'); } catch { return {}; }
+  };
+  (() => {
+    const params = new URLSearchParams(location.search);
+    const fromUrl: Record<string, string> = {};
+    ATTR_FIELDS.forEach((k) => { const v = params.get(k); if (v) fromUrl[k] = v.slice(0, 200); });
+    const saved = readAttribution();
+    // A new campaign click replaces the stored source; otherwise keep the first landing of the session.
+    const next = Object.keys(fromUrl).length
+      ? { ...fromUrl, landing_page: location.href.split('#')[0], referrer: document.referrer }
+      : saved.landing_page ? saved : { landing_page: location.href.split('#')[0], referrer: document.referrer };
+    try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(next)); } catch { /* storage off: send what this page knows */ }
+  })();
+
+  // Specialty "Not listed" reveals an optional box to name it.
+  document.querySelectorAll<HTMLSelectElement>('select[data-specialty]').forEach((sel) => {
+    const box = sel.form?.querySelector<HTMLElement>('[data-specialty-other]');
+    const input = box?.querySelector('input');
+    if (!box || !input) return;
+    const sync = () => { const on = sel.value === 'Not Listed'; box.hidden = !on; input.disabled = !on; if (!on) input.value = ''; };
+    sel.addEventListener('change', sync);
+    sync();
+  });
+
   // Inline validation (WCAG 3.3.1 / 3.3.3): each problem is shown as text under its field, linked with
   // aria-describedby and aria-invalid, and focus moves to the first one. Replaces the browser's pop-up bubbles.
   const labelFor = (el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) =>
@@ -218,12 +238,23 @@ const specialties = ['General dentistry', 'Orthodontics', 'Pediatric dentistry',
       const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
       if (data.website_url) return; // honeypot
       delete data.website_url;
+      if (form.dataset.kind === 'contact') data.sms_consent = data.sms_consent === 'Yes' ? 'Yes' : 'No';
+      if (data.specialty === 'Not Listed' && !data.specialty_other) data.specialty_other = '';
       // Bare domains are fine to type; store a full URL for the CRM.
       if (data.practice_url && !/^https?:\/\//i.test(data.practice_url)) data.practice_url = `https://${data.practice_url.trim()}`;
       const [first_name, ...rest] = (data.name ?? '').trim().split(/\s+/);
       data.first_name = first_name ?? '';
       data.last_name = rest.join(' ');
-      const payload = { ...data, form_name: form.dataset.kind, ...(form.dataset.location ? { form_location: form.dataset.location } : {}), page: location.href, submitted_at: new Date().toISOString() };
+      const attribution = readAttribution();
+      const payload = {
+        ...data,
+        form_name: form.dataset.formName ?? form.dataset.kind,
+        lead_source: `Website - ${form.dataset.formName ?? form.dataset.kind}`,
+        ...(form.dataset.location ? { form_location: form.dataset.location } : {}),
+        page: location.href.split('#')[0],
+        ...Object.fromEntries(['landing_page', 'referrer', ...ATTR_FIELDS].map((k) => [k, attribution[k] ?? ''])),
+        submitted_at: new Date().toISOString(),
+      };
       const webhook = form.dataset.webhook;
       button.disabled = true;
       status.textContent = 'Sending…';
@@ -239,8 +270,13 @@ const specialties = ['General dentistry', 'Orthodontics', 'Pediatric dentistry',
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'form_submit', form_name: form.dataset.kind });
         if (window.gtag) window.gtag('event', 'form_submit', { form_name: form.dataset.kind });
-        // Contact leads land on the confirmation page once GHL has accepted the post.
-        if (webhook && form.dataset.kind === 'contact') { location.assign('/thank-you/'); return; }
+        // Contact leads land on the confirmation page once GHL has accepted the post. The flag lets the
+        // thank-you page fire the generate_lead conversion once per real submission (not on reloads or visits).
+        if (webhook && form.dataset.kind === 'contact') {
+          try { sessionStorage.setItem('hhp_lead', JSON.stringify({ form_name: form.dataset.formName, specialty: data.specialty ?? '' })); } catch { /* conversion falls back to form_submit */ }
+          location.assign('/thank-you/');
+          return;
+        }
         status.dataset.state = 'ok';
         status.textContent = form.dataset.kind === 'support' ? 'Got it. We reply within one business day, usually faster.' : 'Thanks. We will be in touch within one business day.';
         form.reset();
@@ -261,6 +297,11 @@ const specialties = ['General dentistry', 'Orthodontics', 'Pediatric dentistry',
   .choices label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding-right: var(--space-3); cursor: pointer; }
   .choices input { width: 1.15rem; height: 1.15rem; accent-color: var(--blue); }
   .form__req { font-size: .9375rem; margin: -.25rem 0 .25rem; }
+  .fields { display: contents; }
+  [data-specialty-other][hidden] { display: none; }
+  .consent { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2); align-items: start; font-size: .875rem; line-height: 1.45; cursor: pointer; }
+  .consent input { width: 1.15rem; height: 1.15rem; margin-top: .15rem; accent-color: var(--blue); }
+  .form__privacy { font-size: .875rem; margin: 0; }
   /* Error text is added by the script, so these rules are global. --error is set per theme in tokens.css and home-v3.css. */
   :global(.field__err) { margin: .35rem 0 0; font-size: .9375rem; font-weight: 600; color: var(--error, #B3261E); }
   :global(.field__err)::before { content: "! "; }
