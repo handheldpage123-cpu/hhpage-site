@@ -13,8 +13,8 @@ export const site = {
   tagline: 'We know the work. And we know what works.',
   description:
     'HH Page is a digital marketing and advertising agency for dental, orthodontic, and medical practices. Websites, hosting, SEO, Google and Meta advertising, listings, reputation management, and media production from one team.',
-  phone: '+1 (832) 409-0868',
-  phoneHref: '+18324090868',
+  phone: '+1 (832) 979-7258',
+  phoneHref: '+18329797258',
   email: 'support@hhpage.com',
   supportEmail: 'support@hhpage.com',
   serviceArea: 'United States',

@@ -1,9 +1,27 @@
 /*
   Home page design v3 (designer's Concept 03 + the v2 concept's Services grid), chosen by Steven 2026-12-15.
-  Loaded after v2.css, which still supplies the base, header, footer and lead form. Site fonts and the
-  AA-checked colour tokens from v2.css are kept; the concept's Arial and raw hex values are mapped onto them.
-  Light: page --surface (white), alternate bands --paper. Dark: the same tokens' dark values.
+  Loaded after v2.css, which still supplies the base, header, footer and lead form.
+  Fonts and colours are the designer's (Steven, 2026-12-15): Arial throughout, her light and dark palettes.
+  Two accessibility holds on her values: form-field borders stay at 3:1 (#75819A), and the keyboard focus ring
+  is navy in light mode and light orange in dark mode, because her #FF853D ring is under 3:1 on white.
 */
+
+/* Designer palette, mapped onto the v2 tokens */
+:root{--f-display:Arial,"Helvetica Neue",Helvetica,sans-serif;--f-body:Arial,"Helvetica Neue",Helvetica,sans-serif;
+ --surface:#FFFFFF;--paper:#F5F6F8;--ink:#172033;--muted:#505B6B;--line:#E0E4E9;
+ --brand:#FF853D;--on-brand:#172033;--brand-text:#B54B12;--link:#172033;--focus:#172033;
+ --navy:#151E30;--on-navy-muted:#C9D0DD;--navy-line:#39445A;--navy-surface:#202B40;--brand-on-navy:#FF9A60}
+:root[data-theme="dark"]{--surface:#151E30;--paper:#202B40;--ink:#F6F7FA;--muted:#C3CCDA;--line:#3A465B;
+ --brand:#FF853D;--on-brand:#172033;--brand-text:#FFAB78;--link:#F6F7FA;--focus:#FFAB78;
+ --navy:#151E30;--on-navy-muted:#C9D0DD;--navy-line:#3A465B;--navy-surface:#202B40;--brand-on-navy:#FFAB78}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--surface:#151E30;--paper:#202B40;--ink:#F6F7FA;--muted:#C3CCDA;--line:#3A465B;
+ --brand:#FF853D;--on-brand:#172033;--brand-text:#FFAB78;--link:#F6F7FA;--focus:#FFAB78;
+ --navy:#151E30;--on-navy-muted:#C9D0DD;--navy-line:#3A465B;--navy-surface:#202B40;--brand-on-navy:#FFAB78}}
+/* Her headings: heavy Arial with tight tracking */
+h1,h2,h3{font-weight:800}
+.h3-hero__tag{letter-spacing:-.075em!important}
+.h3-intro h2,.h3-cta h2{letter-spacing:-.05em}
+h3{letter-spacing:-.025em}
 
 /* Header and buttons: light header and pill buttons, as in the concept. Solid background, so nothing shows through when sticky. */
 :root{--r-btn:999px;--hdr-bg:var(--surface);--hdr-ink:var(--ink);--hdr-line:var(--line);
@@ -27,7 +45,6 @@ body{background:var(--surface)}
 
 /* Hero */
 .h3-hero{position:relative;overflow:hidden;background:var(--h3-navy)}
-:root[data-theme="dark"] .h3-hero{background:var(--navy)}
 .h3-hero::before{content:"";position:absolute;inset:0;pointer-events:none;
  background:radial-gradient(ellipse at 15% 15%,#344964,transparent 65%),repeating-linear-gradient(120deg,transparent 0 70px,#ffffff08 71px)}
 .h3-hero__in{position:relative;display:grid;gap:2.5rem;align-items:center;padding-top:clamp(2.75rem,6vw,4.5rem);padding-bottom:clamp(2.75rem,6vw,3.75rem)}
@@ -45,16 +62,16 @@ body{background:var(--surface)}
 @media (max-width:719px){.h3-hero__art{display:none}.h3-hero__lede{font-size:1.0625rem}.h3-stats{gap:.9rem 1.4rem}.h3-stats dt{font-size:1.3rem}}
 
 /* Hero form: white card with an orange top rule (overrides v2's navy card) */
-.h3-form .form{background:#fff;color:#131B2F;border:0;border-top:5px solid var(--h3-orange);border-radius:14px;box-shadow:0 25px 70px rgba(0,0,0,.35)}
-.h3-form h2{color:#131B2F}
-.h3-form .field label{color:#131B2F}
-.h3-form .field input{color:#131B2F;background:#F7F8FA;border:1.5px solid #75819A;border-radius:8px}
+.h3-form .form{background:#fff;color:#172033;border:0;border-top:5px solid var(--h3-orange);border-radius:14px;box-shadow:0 25px 70px rgba(0,0,0,.35)}
+.h3-form h2{color:#172033}
+.h3-form .field label{color:#172033}
+.h3-form .field input{color:#172033;background:#F7F8FA;border:1.5px solid #75819A;border-radius:8px}
 .h3-form .field input::placeholder{color:#5D687D}
-.h3-form .field input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.h3-form .field input:focus-visible{outline:3px solid #172033;outline-offset:2px}
 .h3-form .form__status{color:#535E74}
 .h3-form .form__status[data-state="error"]{color:#B3261E}
-.h3-form :focus-visible{outline-color:#2C56A3}
-.h3-form a{color:#2C56A3}
+.h3-form :focus-visible{outline-color:#172033}
+.h3-form a{color:#172033}
 
 /* Client logos: static grid (the concept drops the rotating strip) */
 .h3-logos{padding:2rem 0;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -89,7 +106,6 @@ body{background:var(--surface)}
 
 /* Client Results: metric rings */
 .h3-results{background:radial-gradient(ellipse at 0% 50%,#344A64 0%,#19273B 38%,var(--h3-navy) 75%)}
-:root[data-theme="dark"] .h3-results{background:radial-gradient(ellipse at 0% 50%,#24344B 0%,#111A2B 40%,var(--navy) 75%)}
 .h3-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
 .h3-case{text-align:center;display:grid;align-content:start;justify-items:center;gap:.75rem;padding:0 .5rem 1.5rem}
 .h3-case__client{font-weight:700;color:#F5F6FA;min-height:3.1em}
@@ -108,17 +124,17 @@ body{background:var(--surface)}
 
 /* Website Designs: desktop + phone frames (concept uses the desktop capture in the phones too) */
 .h3-port{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
-.h3-port__card{display:block;height:100%;padding:1.25rem 1rem 0;border-radius:12px;overflow:hidden;text-decoration:none;color:#131B2F;background:linear-gradient(145deg,#FF9A60,#ED712C 55%,#C74B15);transition:transform .2s}
+.h3-port__card{display:block;height:100%;padding:1.25rem 1rem 0;border-radius:12px;overflow:hidden;text-decoration:none;color:#172033;background:linear-gradient(145deg,#FF9A60,#ED712C 55%,#C74B15);transition:transform .2s}
 .h3-port li:nth-child(2) .h3-port__card{background:linear-gradient(145deg,#344A64,#151E30);color:#fff}
 .h3-port__card:hover{transform:translateY(-5px)}
 .h3-port__top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;min-height:4.4rem;padding-bottom:.9rem;border-bottom:1px solid currentColor}
 .h3-port__top strong{font-size:1rem;line-height:1.25}
 .h3-port__top span{font-size:.75rem;font-weight:700;white-space:nowrap}
 .h3-port__devices{display:block;position:relative;height:300px;margin-top:1.25rem;overflow:hidden}
-.h3-port__desk{position:absolute;left:12%;width:76%;top:0;height:100%;background:#fff;border:5px solid #131B2F;border-radius:8px 8px 0 0;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.h3-port__dots{display:block;font-size:8px;letter-spacing:2px;padding:3px 7px;background:#131B2F;color:#fff}
+.h3-port__desk{position:absolute;left:12%;width:76%;top:0;height:100%;background:#fff;border:5px solid #172033;border-radius:8px 8px 0 0;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.h3-port__dots{display:block;font-size:8px;letter-spacing:2px;padding:3px 7px;background:#172033;color:#fff}
 .h3-port__desk img{width:100%;height:calc(100% - 17px);object-fit:cover;object-position:left top}
-.h3-port__phone{position:absolute;width:29%;height:62%;top:29%;border:5px solid #131B2F;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 5px 14px rgba(0,0,0,.35)}
+.h3-port__phone{position:absolute;width:29%;height:62%;top:29%;border:5px solid #172033;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 5px 14px rgba(0,0,0,.35)}
 .h3-port__phone img{height:100%;width:100%;object-fit:cover;object-position:top left}
 .h3-port__phone--l{left:0}.h3-port__phone--r{right:0}
 .h3-port__phone--r img{object-position:top right}

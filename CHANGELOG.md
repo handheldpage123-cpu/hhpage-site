@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — designer fonts/colours and new phone number (2026-12-15)
+
+- Home page now uses the designer's Arial type and her light and dark palettes (`home-v3.css` maps them onto the v2 tokens). Two holds for WCAG: form-field borders stay at 3:1, and the focus ring is navy (light) / light orange (dark). Bricolage Grotesque and Figtree no longer load on the home page; Jost stays for the logo wordmark.
+- Phone number changed site wide to (832) 979-7258 (`site.ts`, plus the lead-form error message). Header, footer, mobile call bar, schema and llms.txt all read it from `site.ts`.
+
 ## Unreleased — home page design v3 (2026-12-15)
 
 Steven chose the designer's Concept 03 (`design/comps/designer-2026-12-15/hhpage-v3.html`) with the Services section from her v2 concept (`hhpage-v2.html`).
