@@ -1,59 +1,55 @@
 ---
 /**
- * Home page, design v2 (combined comp, selected 2026-12-10). Section order follows the content doc:
- * hero, stats, Advantage, Services, Client Results, Businesses We Serve, FAQ, closing call to action.
- * Copy comes from the same sources as before (site.ts and the content collections); only the design changed.
+ * Home page, design v3 (designer's Concept 03, chosen by Steven 2026-12-15) with the Services section
+ * from the designer's v2 concept (one grid of nine cards in place of Concept 03's three service bands).
+ * Section order: hero (with stats), client logos, Services, Advantage, Client Results, Website Designs,
+ * Businesses We Serve, FAQ, closing call to action. Copy still comes from site.ts and the content collections.
+ * Source files: design/comps/designer-2026-12-15/.
  */
 import BaseV2 from '@/layouts/BaseV2.astro';
-import Viz from '@/components/Viz.astro';
 import LeadForm from '@/components/LeadForm.astro';
 import { icon } from '@/components/v2/icons';
 import { site } from '@/data/site';
 import { getCollection } from 'astro:content';
 import { faqPage } from '@/lib/schema';
+import '@/styles/home-v3.css';
 
 const services = (await getCollection('services', ({ data }) => !data.draft && data.featured)).sort((a, b) => (a.data.homeOrder ?? 999) - (b.data.homeOrder ?? 999));
 const industries = (await getCollection('industries', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order).map((f) => ({ q: f.data.question, a: f.data.answer }));
 const studies = (await getCollection('caseStudies', ({ data }) => !data.draft && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
 
-// Client Results: one headline result per client, each with one chart and one sentence (Steven, 2026-12-10).
-// The numbers live here and in src/assets/viz/home/, not in the case-study files, so the case-study pages are untouched.
+// Client Results: one headline result per client (Steven, 2026-12-10), shown as a metric ring in the v3 design.
+// Mindful's figure is a search visibility claim; never word it as traffic.
 const resultCards = [
   {
-    id: 'hoffman-orthodontics', client: 'Hoffman Orthodontics', logo: '/images/work/hoffman-logo.png',
+    id: 'hoffman-orthodontics', client: 'Hoffman Orthodontics', metric: '9x', share: 0,
     headline: '9x organic traffic in 12 months',
-    viz: 'home/hoffman-organic-visits.svg',
     source: 'Source: Semrush, September 2025 to September 2026',
     sentence: 'Estimated monthly organic visits grew from 80 to 731 between September 2025 and September 2026.',
   },
   {
-    id: 'apex-pulmonary', client: 'Apex Pulmonary Consultants', logo: '/images/work/apex-logo.png',
+    id: 'apex-pulmonary', client: 'Apex Pulmonary Consultants', metric: '61%', share: 61,
     headline: 'From launch to the #1 traffic source in nine months',
-    viz: 'home/apex-organic-share.svg',
     source: 'Source: Google Analytics, November 2026',
     sentence: 'Nine months after launch, organic search brings in 354 visits a month, 61% of all traffic to the site.',
   },
   {
-    id: 'mindful-pediatric-dentistry', client: 'Mindful Pediatric Dentistry & Orthodontics', logo: '/images/work/mindful-logo.png',
+    id: 'mindful-pediatric-dentistry', client: 'Mindful Pediatric Dentistry & Orthodontics', metric: '47x', share: 0,
     headline: '47x more Google search visibility year over year',
-    viz: 'home/mindful-search-impressions.svg',
     source: 'Source: Google Search Console, November 2025 and November 2026',
     sentence: 'The practice appeared in Google search results 16,721 times in November 2026, up from 353 a year earlier.',
   },
   // A card links to its case study only when that page exists; otherwise it shows "Case study coming soon".
 ].map((r) => ({ ...r, hasStudy: studies.some((c) => c.id === r.id) }));
-// Real client sites shown beside each industry link.
-const host = (url?: string) => (url ? new URL(url).hostname.replace(/^www\./, '') : '');
-const shots = studies.filter((c) => c.data.screenshot).map((c) => ({ src: c.data.screenshot!, host: host(c.data.website), client: c.data.client, industry: c.data.industry }));
-// Clients shown on the home page that have no case study yet (Steven, 2026-12-10).
-const jennings = { client: 'Jennings Orthodontics', url: 'https://drjenningsortho.com/', shot: '/images/work/jennings-home.jpg', logo: '/images/work/jennings-logo.png' };
-const guardian = { client: 'Guardian Capital', url: 'https://guardiancapitalllc.com/', logo: '/images/work/guardian-logo.png' };
-// Client logos in the rotating strip: case-study clients first, then the rest (Steven, 2026-12-10).
-// `bg` sets the tile colour for logos drawn for a dark background.
-const moreLogos: { client: string; url: string; src: string; bg?: string }[] = [
-  { client: 'Jennings Orthodontics', url: jennings.url, src: jennings.logo },
-  { client: 'Guardian Capital', url: guardian.url, src: guardian.logo },
+
+// Website Designs: case-study clients with a home-page screenshot, shown in a desktop and phone frame.
+const designs = studies.filter((c) => c.data.screenshot).slice(0, 3).map((c) => ({ id: c.id, client: c.data.client, shot: c.data.screenshot! }));
+
+// Client logos: case-study clients first, then the rest (Steven, 2026-12-10). Dark mode swaps in the white versions.
+const moreLogos: { client: string; url: string; src: string }[] = [
+  { client: 'Jennings Orthodontics', url: 'https://drjenningsortho.com/', src: '/images/work/jennings-logo.png' },
+  { client: 'Guardian Capital', url: 'https://guardiancapitalllc.com/', src: '/images/work/guardian-logo.png' },
   { client: 'Hughes & Cozad Orthodontics', url: 'https://hughescozadortho.com/', src: '/images/clients/hughes-cozad-logo.png' },
   { client: 'Creed Orthodontics', url: 'https://creedorthodontics.com/', src: '/images/clients/creed-logo.png' },
   { client: 'Orthodontic Specialists', url: 'https://drcolville.com/', src: '/images/clients/colville-logo.png' },
@@ -65,155 +61,200 @@ const moreLogos: { client: string; url: string; src: string; bg?: string }[] = [
   { client: 'Stevenson Smiles Family Dentistry', url: 'https://stevensonsmilespv.com/', src: '/images/clients/stevenson-smiles-logo.png' },
   { client: 'Angleton Family Dental and Orthodontics', url: 'https://angletonfamilydental.com/', src: '/images/clients/angleton-logo.png' },
 ];
-const logos: { client: string; url: string; src: string; bg?: string }[] = [
+const logos = [
   ...studies.filter((c) => c.data.logo && c.data.website).slice(0, 3).map((c) => ({ src: c.data.logo!, client: c.data.client, url: c.data.website! })),
   ...moreLogos,
 ];
-// Dark mode shows a white-on-transparent version of each logo (Steven, 2026-12-10). Files: public/images/clients/white/.
 const whiteLogo = (src: string) => `/images/clients/white/${src.split('/').pop()!.replace('-logo', '')}`;
-const shotFor = (industry: string) => shots.find((s) => s.industry === industry);
 
+// Line icons (24px grid, stroke = currentColor) in place of the concept's text symbols, which render unevenly across fonts.
+const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const svcIcon: Record<string, string> = {
+  'website-hosting': svg('<rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.25h.01M7 16.75h.01M11 7.25h6M11 16.75h6"/>'),
+  'web-design-development': svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M6 6.25h.01M8.5 6.25h.01M9.5 12.5 7.5 14.5l2 2M14.5 12.5l2 2-2 2"/>'),
+  'paid-search': svg('<path d="M3.5 17.5 9.5 11.5l4 4 7-7"/><path d="M15 8.5h5.5V14"/>'),
+  'meta-advertising': svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.75"/><circle cx="12" cy="12" r="1.2"/>'),
+  seo: svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'),
+  'review-management': svg('<path d="m12 3.5 2.6 5.3 5.9.9-4.25 4.1 1 5.85L12 16.9l-5.25 2.75 1-5.85L3.5 9.7l5.9-.9Z"/>'),
+  'media-production': svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10.5 5-3v9l-5-3"/>'),
+  'listing-management': svg('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>'),
+  'accessible-web-design': svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.4" r="1.1"/><path d="M7.5 10h9M12 10v4.5M12 14.5l-2.5 4M12 14.5l2.5 4"/>'),
+};
 const advantages = [
-  { title: 'Brilliantly Simple Strategy', body: "You don't need to be a marketing expert. That's our job. We build data-informed strategies around your business goals and make sure you understand the thinking behind every move." },
-  { title: 'Every Dollar Justified', body: 'Less throwing ideas at the wall. More knowing where to aim. We use data, smart targeting, and continuous optimization to put your marketing resources where they matter most.' },
-  { title: 'Specialists With Range', body: 'Creative minds, technical know-how, and years of hands-on experience. Our specialists know their craft and how to make it work alongside everything else.' },
+  { title: 'Brilliantly Simple Strategy', icon: svg('<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8Z"/>'), body: "You don't need to be a marketing expert. That's our job. We build data-informed strategies around your business goals and make sure you understand the thinking behind every move." },
+  { title: 'Every Dollar Justified', icon: svg('<path d="M3.5 17.5 9.5 11.5l4 4 7-7"/><path d="M15 8.5h5.5V14"/>'), body: 'Less throwing ideas at the wall. More knowing where to aim. We use data, smart targeting, and continuous optimization to put your marketing resources where they matter most.' },
+  { title: 'Specialists With Range', icon: svg('<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>'), body: 'Creative minds, technical know-how, and years of hands-on experience. Our specialists know their craft and how to make it work alongside everything else.' },
 ];
-// The tagline is set as two lines, split at its first sentence.
-const [tagA, tagB] = site.tagline.split(/(?<=\.)\s+/);
-const tel = `tel:${site.phoneHref}`;
-const phone = site.phone.replace(/^\+1\s*/, '');
+// Industry line art from the designer's Concept 03.
+const frame = (g: string) => `<svg viewBox="0 0 300 165" fill="none" aria-hidden="true"><circle cx="150" cy="82" r="70" fill="#ffffff0b" stroke="#ffffff20"/><circle cx="150" cy="82" r="55" stroke="#ffffff20" stroke-dasharray="3 6"/><g transform="translate(67 0)" stroke="#ffab78" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${g}</g><path d="M20 125h45l18-18M280 40h-45l-18 18" stroke="#ffffff35"/><circle cx="20" cy="125" r="4" fill="#ff853d"/><circle cx="280" cy="40" r="4" fill="#ff853d"/></svg>`;
+const industryArt: Record<string, string> = {
+  dental: frame('<path d="M83 49C65 33 44 44 44 67c0 19 12 28 16 49 3 15 13 15 17 0l6-20 6 20c4 15 14 15 17 0 4-21 16-30 16-49 0-23-21-34-39-18Z"/><path d="M70 57q13 8 26 0"/>'),
+  orthodontic: frame('<path d="M38 60q45-28 90 0v40q-45 28-90 0Z"/><path d="M38 80h90M56 52v56M83 46v68M110 52v56"/><rect x="48" y="72" width="16" height="16" rx="3"/><rect x="75" y="72" width="16" height="16" rx="3"/><rect x="102" y="72" width="16" height="16" rx="3"/>'),
+  medical: frame('<rect x="44" y="43" width="78" height="83" rx="12"/><path d="M73 43v-8h20v8M83 60v25M70 72h26M58 103h50M58 113h32"/>'),
+};
 
+// The tagline is set as two lines, split at its first sentence; the second line is orange.
+const [tagA, tagB] = site.tagline.split(/(?<=\.)\s+/);
 const title = 'Digital Marketing and Advertising Agency';
 const description = site.description;
 ---
 <BaseV2 title={title} description={description} schema={[faqPage(faqs)]} markdownPath="/index.md">
-  <section class="hero on-navy">
-    <div class="wrap hero__in">
+  <section class="h3-hero on-navy">
+    <div class="wrap h3-hero__in">
       <div>
-        <h1>Digital Marketing and Advertising Agency</h1>
-        <p class="hero__tag"><span>{tagA}</span>{tagB && <span>{tagB}</span>}</p>
-        <p class="hero__lede">At HH Page, we combine experienced marketing minds, data-informed decisions, and thoughtful execution to help your business reach the right audience and turn attention into action.</p>
-        <div class="hero__act">
-          <a class="hero__phone" href={tel}><Fragment set:html={icon.phone} /><span>{phone}</span></a>
+        <h1 class="h3-eyebrow">Digital Marketing and Advertising Agency</h1>
+        <p class="h3-hero__tag"><span>{tagA}</span>{tagB && <em>{tagB}</em>}</p>
+        <p class="h3-hero__lede">At HH Page, we combine experienced marketing minds, data-informed decisions, and thoughtful execution to help your business reach the right audience and turn attention into action.</p>
+        <dl class="h3-stats" aria-label="HH Page at a glance">
+          {site.proof.map((p) => <div><dt>{p.value}</dt><dd>{p.label}</dd></div>)}
+        </dl>
+        <div class="h3-hero__art" aria-hidden="true">
+          <svg fill="none" viewBox="0 0 480 110"><path d="M0 90H480M0 60H480M0 30H480" opacity=".12" stroke="#fff"/><path d="M0 94 C70 94 75 70 125 77 S210 84 250 48 S320 66 375 30 S440 40 480 4" stroke="#ff853d" stroke-width="3"/><circle cx="375" cy="30" fill="#ff853d" r="5"/></svg>
         </div>
       </div>
-      <div class="hero__form">
+      <div class="hero__form h3-form">
         <LeadForm kind="contact" variant="short" heading="Request a strategy call" submitLabel="Book a strategy call" location="home-hero" />
       </div>
     </div>
   </section>
 
-  <section class="proof" aria-label="HH Page at a glance">
+  <section class="h3-logos" aria-labelledby="logos-h">
     <div class="wrap">
-      <dl class="stats">
-        {site.proof.map((p) => <div class="stat"><dt>{p.value}</dt><dd>{p.label}</dd></div>)}
-      </dl>
-      <div class="logos" data-logos>
-        <div class="logos__view">
-          {[false, true].map((copy) => (
-            <ul class="logos__track" aria-label={copy ? undefined : 'Clients'} aria-hidden={copy ? 'true' : undefined}>
-              {logos.map((l) => (
-                <li class="lg" style={l.bg ? `background:${l.bg}` : undefined}>
-                  <a href={l.url} target="_blank" rel="noopener" tabindex={copy ? -1 : undefined} aria-label={`Visit the ${l.client} website (opens in a new tab)`}><img class="lg__color" src={l.src} alt={`${l.client} logo`} loading="lazy" /><img class="lg__white" src={whiteLogo(l.src)} alt={`${l.client} logo`} loading="lazy" /></a>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec adv">
-    <div class="wrap adv__in">
-      <div class="adv__head">
-        <p class="kicker">The HH Page Advantage</p>
-        <h2>One agency for the strategy, the website, and the campaign.</h2>
-        <p class="lede">It takes the right people making all the right pieces work together.</p>
-      </div>
-      <div class="adv__list">
-        {advantages.map((a) => <div class="adv__item"><h3>{a.title}</h3><p>{a.body}</p></div>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="sec svc-sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Our Services</p>
-        <h2 class="h2--mid">Digital strategy you can see, click, and measure.</h2>
-        <p class="lede">From getting found to getting results, we make every digital touchpoint count.</p>
-      </div>
-      <div class="svc-grid">
-        {services.map((s) => (
-          <div class="svc">
-            <h3><a href={`/services/${s.id}/`}>{s.data.homeName ?? s.data.shortName} <Fragment set:html={icon.arrow} /></a></h3>
-            <p>{s.data.summary}</p>
-          </div>
+      <h2 id="logos-h" class="h3-logos__label">Practices we work with</h2>
+      <ul class="h3-logos__grid">
+        {logos.map((l) => (
+          <li class="lg">
+            <a href={l.url} target="_blank" rel="noopener" aria-label={`Visit the ${l.client} website (opens in a new tab)`}><img class="lg__color" src={l.src} alt={`${l.client} logo`} loading="lazy" /><img class="lg__white" src={whiteLogo(l.src)} alt="" loading="lazy" /></a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
-  <section class="sec on-navy">
+  <section class="h3-sec h3-sec--alt">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Client Results</p>
-        <h2 class="h2--wide">Be the brand your competitors bring up in meetings.</h2>
+      <div class="h3-intro">
+        <p class="h3-eyebrow">Our Services</p>
+        <h2>Digital strategy you can see, click, and measure.</h2>
+        <p>From getting found to getting results, we make every digital touchpoint count.</p>
       </div>
-      <div class="resc-grid">
-        {resultCards.map((r) => (
-          <article class="resc">
-            <div class="resc__head">
-              <img class="resc__logo" src={r.logo} alt={`${r.client} logo`} loading="lazy" />
-              <p class="resc__client">{r.client}</p>
-            </div>
-            <h3>{r.headline}</h3>
-            <figure class="resc__fig">
-              <Viz src={r.viz} />
-              <figcaption class="resc__src">{r.source}</figcaption>
-            </figure>
-            <p class="b">{r.sentence}</p>
-            {r.hasStudy
-              ? <a class="more" href={`/work/${r.id}/`} aria-label={`Read the ${r.client} case study`}>Read the case study <Fragment set:html={icon.arrow} /></a>
-              : <p class="resc__soon">Case study coming soon</p>}
+      <ul class="h3-svc">
+        {services.map((s) => (
+          <li>
+            <a class="h3-svc__card" href={`/services/${s.id}/`}>
+              <span class="h3-icon" set:html={svcIcon[s.id] ?? svcIcon['web-design-development']} />
+              <h3>{s.data.homeName ?? s.data.shortName}</h3>
+              <p>{s.data.summary}</p>
+              <span class="h3-svc__go"><Fragment set:html={icon.arrow} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="h3-sec">
+    <div class="wrap">
+      <div class="h3-intro">
+        <p class="h3-eyebrow">The HH Page Advantage</p>
+        <h2>One agency for the strategy, the website, and the campaign.</h2>
+        <p>It takes the right people making all the right pieces work together.</p>
+      </div>
+      <div class="h3-adv">
+        {advantages.map((a) => (
+          <article class="h3-adv__tile">
+            <span class="h3-adv__icon" set:html={a.icon} />
+            <h3>{a.title}</h3>
+            <p>{a.body}</p>
           </article>
         ))}
       </div>
-      <p class="res-more"><a class="more" href="/work/">See all our work <Fragment set:html={icon.arrow} /></a></p>
     </div>
   </section>
 
-  <section class="sec biz">
-    <div class="wrap biz__in">
-      <div>
-        <p class="kicker">Businesses We Serve</p>
+  <section class="h3-sec h3-results on-navy">
+    <div class="wrap">
+      <div class="h3-intro">
+        <p class="h3-eyebrow">Client Results</p>
+        <h2>Be the brand your competitors bring up in meetings.</h2>
+      </div>
+      <div class="h3-cases">
+        {resultCards.map((r) => (
+          <article class="h3-case">
+            <p class="h3-case__client">{r.client}</p>
+            <div class:list={['h3-ring', { 'h3-ring--share': r.share }]} style={r.share ? `--share:${r.share}%` : undefined} aria-hidden="true"><span>{r.metric}</span></div>
+            <h3>{r.headline}</h3>
+            <p>{r.sentence}</p>
+            <p class="h3-case__src">{r.source}</p>
+            {r.hasStudy
+              ? <a class="more" href={`/work/${r.id}/`} aria-label={`Read the ${r.client} case study`}>Read the case study <Fragment set:html={icon.arrow} /></a>
+              : <p class="h3-case__soon">Case study coming soon</p>}
+          </article>
+        ))}
+      </div>
+      <p class="h3-center"><a class="more" href="/work/">See all our work <Fragment set:html={icon.arrow} /></a></p>
+    </div>
+  </section>
+
+  {designs.length > 0 && (
+    <section class="h3-sec">
+      <div class="wrap">
+        <div class="h3-intro">
+          <p class="h3-eyebrow">Selected work</p>
+          <h2>Website Designs</h2>
+        </div>
+        <ul class="h3-port">
+          {designs.map((d) => (
+            <li>
+              <a class="h3-port__card" href={`/work/${d.id}/`}>
+                <span class="h3-port__top"><strong>{d.client}</strong><span>HH Page</span></span>
+                <span class="h3-port__devices">
+                  <span class="h3-port__desk"><span class="h3-port__dots" aria-hidden="true">● ● ●</span><img src={d.shot} alt={`Home page of the ${d.client} website`} loading="lazy" /></span>
+                  <span class="h3-port__phone h3-port__phone--l" aria-hidden="true"><img src={d.shot} alt="" loading="lazy" /></span>
+                  <span class="h3-port__phone h3-port__phone--r" aria-hidden="true"><img src={d.shot} alt="" loading="lazy" /></span>
+                </span>
+                <span class="h3-port__cap">Explore the case study <Fragment set:html={icon.arrow} /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="h3-center"><a class="btn btn--primary" href="/work/">See all our work <Fragment set:html={icon.arrow} /></a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="h3-sec h3-sec--alt">
+    <div class="wrap">
+      <div class="h3-intro">
+        <p class="h3-eyebrow">Businesses We Serve</p>
         <h2>Marketing is our business. Yours is our focus.</h2>
         <p>Patients to care for. A team counting on you. Plenty to manage before marketing even makes the list. We help dental, orthodontic, and medical practices take marketing off their plates, from building the right strategy to putting it into action. You focus on running your practice. We'll handle the marketing.</p>
       </div>
-      <ul class="biz__links">
-        {industries.map((i) => { const s = shotFor(i.id); return (
+      <ul class="h3-ind">
+        {industries.map((i) => (
           <li>
-            <a href={`/industries/${i.id}/`} class={s ? undefined : 'biz__noimg'}>
-              {s && <img src={s.src} alt={`Home page of the ${s.client} website`} width="132" height="76" loading="lazy" />}
-              <span>{i.data.shortName} Practices</span>
-              <Fragment set:html={icon.arrow} />
+            <a class="h3-ind__card" href={`/industries/${i.id}/`}>
+              <span class="h3-ind__art" set:html={industryArt[i.id] ?? industryArt.medical} />
+              <span class="h3-ind__label"><span>{i.data.shortName} Practices</span><span class="h3-ind__go" set:html={icon.arrow} /></span>
             </a>
           </li>
-        ); })}
+        ))}
       </ul>
     </div>
   </section>
 
   {faqs.length > 0 && (
-    <section class="sec faq-sec">
-      <div class="wrap faq__in">
-        <h2>Frequently Asked Questions</h2>
-        <div>
+    <section class="h3-sec">
+      <div class="wrap">
+        <div class="h3-intro">
+          <p class="h3-eyebrow">Questions</p>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="h3-faq">
           {faqs.map((f) => (
-            <details class="faq">
+            <details>
               <summary><span>{f.q}</span></summary>
-              <div class="faq__a"><p>{f.a}</p></div>
+              <p>{f.a}</p>
             </details>
           ))}
         </div>
@@ -221,13 +262,11 @@ const description = site.description;
     </section>
   )}
 
-  <section class="sec cta">
-    <div class="wrap cta__in">
+  <section class="h3-cta">
+    <div class="wrap">
       <h2>{site.cta.title}</h2>
-      <div>
-        <p>{site.cta.body}</p>
-        <p class="cta__act"><a class="btn btn--ink btn--lg" href={site.cta.href}>{site.cta.label}</a></p>
-      </div>
+      <p>{site.cta.body}</p>
+      <a class="btn btn--ink btn--lg" href={site.cta.href}>{site.cta.label} <Fragment set:html={icon.arrow} /></a>
     </div>
   </section>
 </BaseV2>
