@@ -24,6 +24,7 @@
   --success: #17794E; /* 5.0:1 on paper */
   --warning: #B4541A;
   --focus: #2C56A3;
+  --error: #B3261E; /* 6.3:1 on paper */
 
   /* Data-viz ramp (case-study graphics): sequential blue, dark -> light in light mode */
   --viz-t1: #1B3A72;
@@ -97,6 +98,7 @@
     --success: #4CC28B;
     --warning: #F0965C;
     --focus: #86A8EA;
+    --error: #FF8A80;
   --viz-t1: #C3D3F0;
   --viz-t2: #86A8EA;
   --viz-t3: #5A7CC9;
@@ -131,6 +133,7 @@
   --success: #4CC28B;
   --warning: #F0965C;
   --focus: #86A8EA;
+  --error: #FF8A80;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
 }

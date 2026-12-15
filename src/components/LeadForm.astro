@@ -33,6 +33,7 @@ const specialties = ['General dentistry', 'Orthodontics', 'Pediatric dentistry',
 ---
 <form class="form" id={id} data-kind={kind} data-webhook={webhook ?? ''} data-location={location} novalidate>
   {heading && <h2>{heading}</h2>}
+  {variant === 'short' && kind === 'contact' && <p class="form__req">All fields are required.</p>}
   {kind === 'support' ? (
     <>
       <div class="grid grid--2">
@@ -151,13 +152,69 @@ const specialties = ['General dentistry', 'Orthodontics', 'Pediatric dentistry',
 </form>
 
 <script>
+  // Inline validation (WCAG 3.3.1 / 3.3.3): each problem is shown as text under its field, linked with
+  // aria-describedby and aria-invalid, and focus moves to the first one. Replaces the browser's pop-up bubbles.
+  const labelFor = (el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) =>
+    (el.labels?.[0]?.textContent ?? el.name).replace(/\(optional\)/i, '').trim().toLowerCase();
+  const messageFor = (el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+    const v = el.validity;
+    if (el instanceof HTMLInputElement && el.type === 'radio') return 'Choose one of these options.';
+    if (el instanceof HTMLSelectElement) return 'Choose one.';
+    if (v.valueMissing) return `Enter your ${labelFor(el)}.`;
+    if (v.typeMismatch && el.type === 'email') return 'Enter an email address like name@practice.com.';
+    return el.validationMessage || 'Check this field.';
+  };
+  const clearError = (el: Element) => {
+    const host = el.closest('fieldset.choices') ?? el.closest('.field');
+    host?.querySelector('.field__err')?.remove();
+    const targets = el.closest('fieldset.choices') ? host!.querySelectorAll('input') : [el];
+    targets.forEach((t) => {
+      t.removeAttribute('aria-invalid');
+      const ids = (t.getAttribute('aria-describedby') ?? '').split(' ').filter((x) => x && !x.endsWith('-err'));
+      ids.length ? t.setAttribute('aria-describedby', ids.join(' ')) : t.removeAttribute('aria-describedby');
+    });
+  };
+  const showError = (el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, msg: string) => {
+    const group = el.closest('fieldset.choices');
+    const host = group ?? el.closest('.field');
+    if (!host) return;
+    const errId = `${group ? (el.name + '-group') : el.id}-err`;
+    const p = document.createElement('p');
+    p.className = 'field__err'; p.id = errId; p.textContent = msg;
+    host.appendChild(p);
+    const targets = group ? group.querySelectorAll('input') : [el];
+    targets.forEach((t) => {
+      t.setAttribute('aria-invalid', 'true');
+      t.setAttribute('aria-describedby', [t.getAttribute('aria-describedby'), errId].filter(Boolean).join(' '));
+    });
+  };
+  const validate = (form: HTMLFormElement) => {
+    const controls = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')]
+      .filter((el) => !el.closest('.hp'));
+    controls.forEach(clearError);
+    const seenGroups = new Set<string>();
+    let first: HTMLElement | null = null;
+    for (const el of controls) {
+      if (el.checkValidity()) continue;
+      if (el instanceof HTMLInputElement && el.type === 'radio') { if (seenGroups.has(el.name)) continue; seenGroups.add(el.name); }
+      showError(el, messageFor(el));
+      first ??= el;
+    }
+    if (first) { first.focus(); return false; }
+    return true;
+  };
+  document.querySelectorAll<HTMLFormElement>('form[data-kind]').forEach((form) => {
+    // Clear a field's error as soon as it is fixed.
+    form.addEventListener('input', (e) => { const el = e.target as HTMLInputElement; if (el.getAttribute('aria-invalid') && el.checkValidity()) clearError(el); });
+    form.addEventListener('change', (e) => { const el = e.target as HTMLInputElement; if (el.getAttribute('aria-invalid') && el.checkValidity()) clearError(el); });
+  });
   document.querySelectorAll<HTMLFormElement>('form[data-kind]').forEach((form) => {
     const status = form.querySelector<HTMLElement>('.form__status')!;
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       status.dataset.state = '';
-      if (!form.reportValidity()) return;
+      if (!validate(form)) return;
       const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
       if (data.website_url) return; // honeypot
       delete data.website_url;
@@ -203,4 +260,9 @@ const specialties = ['General dentistry', 'Orthodontics', 'Pediatric dentistry',
   .choices legend { font-weight: 600; font-size: var(--text-sm); padding: 0; margin-bottom: var(--space-2); }
   .choices label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding-right: var(--space-3); cursor: pointer; }
   .choices input { width: 1.15rem; height: 1.15rem; accent-color: var(--blue); }
+  .form__req { font-size: .9375rem; margin: -.25rem 0 .25rem; }
+  /* Error text is added by the script, so these rules are global. --error is set per theme in tokens.css and home-v3.css. */
+  :global(.field__err) { margin: .35rem 0 0; font-size: .9375rem; font-weight: 600; color: var(--error, #B3261E); }
+  :global(.field__err)::before { content: "! "; }
+  :global(form [aria-invalid="true"]) { border-color: var(--error, #B3261E) !important; border-width: 2px; }
 </style>
