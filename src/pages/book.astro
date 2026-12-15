@@ -3,6 +3,7 @@ import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
+import LeadForm from '@/components/LeadForm.astro';
 const title = 'Book a Strategy Call';
 const description = 'Book a complimentary strategy call with HH Page to talk through your goals, your current marketing, and where your investment could do the most.';
 // Dedicated "Strategy Call" calendar in GoHighLevel (Steven Lynch, 30 min, Google Meet); PUBLIC_GHL_CALENDAR_URL in Cloudflare overrides it.
@@ -23,11 +24,18 @@ const topics = [
   <section class="section section--tight section--band">
     <div class="container grid book">
       <div class="stack">
-        <h2>Find a time that works for you.</h2>
-        <div class="card">
-          {/* GHL calendar embed. Loaded lazily so it never blocks the page. */}
+        {/* Step 1: the same fields as the contact form (same GHL webhook and fields). Step 2: the calendar,
+            prefilled with name, email and phone so the booking lands on the same contact. */}
+        <div class="card" id="book-step-1">
+          <p class="step">Step 1 of 2</p>
+          <h2>Tell us about your practice.</h2>
+          <LeadForm kind="contact" variant="book" submitLabel="Continue to scheduling" />
+        </div>
+        <div class="card" id="book-step-2" hidden>
+          <p class="step">Step 2 of 2</p>
+          <h2>Find a time that works for you.</h2>
           {calendar ? (
-            <iframe src={calendar} title="Book a strategy call" loading="lazy" style="width:100%;min-height:720px;border:0;" id="ghl-calendar"></iframe>
+            <iframe data-src={calendar} title="Book a strategy call" style="width:100%;min-height:720px;border:0;" id="ghl-calendar"></iframe>
           ) : (
             <p class="meta">The booking calendar is being connected. Until then, call <a href={`tel:${site.phoneHref}`}>{site.phone}</a> or <a href="/contact/">send us a message</a> with two or three times that work for you.</p>
           )}
@@ -53,10 +61,35 @@ const topics = [
     </div>
   </section>
 </Base>
+<script>
+  // Show the calendar once the intake form is accepted (or right away for someone who filled it in this session).
+  const KEY = 'hhp_booker';
+  const step1 = document.getElementById('book-step-1');
+  const step2 = document.getElementById('book-step-2');
+  const frame = document.getElementById('ghl-calendar') as HTMLIFrameElement | null;
+  function openCalendar(d: Record<string, string>, scroll: boolean) {
+    if (frame?.dataset.src) {
+      const u = new URL(frame.dataset.src);
+      for (const k of ['first_name', 'last_name', 'email', 'phone']) if (d[k]) u.searchParams.set(k, d[k]);
+      frame.src = u.toString();
+    }
+    step1?.setAttribute('hidden', '');
+    step2?.removeAttribute('hidden');
+    if (scroll) step2?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.addEventListener('hhp:booker', (e) => {
+    const d = (e as CustomEvent).detail as Record<string, string>;
+    try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch { /* storage off */ }
+    openCalendar(d, true);
+  });
+  try { const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (saved) openCalendar(saved, false); } catch { /* storage off */ }
+</script>
 <style>
   .hero-h2 { font-size: var(--text-2xl); }
   .book { grid-template-columns: 1fr; gap: var(--space-12); }
   @media (min-width: 900px) { .book { grid-template-columns: 1.4fr 1fr; align-items: start; } }
   .book h2 { font-size: var(--text-2xl); }
+  .step { font-size: var(--text-sm); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin: 0; }
+  [hidden] { display: none !important; }
   .topics { padding-left: 1.2em; display: grid; gap: var(--space-3); }
 </style>

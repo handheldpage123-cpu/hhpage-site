@@ -16,8 +16,9 @@ interface Props {
   kind: 'contact' | 'support';
   heading?: string;
   submitLabel?: string;
-  /** 'short' is the five-field contact form used in the home page hero. Same webhook and workflow as the full form. */
-  variant?: 'full' | 'short';
+  /** 'short' is the five-field contact form used in the home page hero. 'book' is the full form on /book/:
+   * instead of going to /thank-you/ it fires an hhp:booker event so the page can show the calendar. Same webhook and workflow. */
+  variant?: 'full' | 'short' | 'book';
   /** Sent as form_location so GoHighLevel can tell where on the site a lead came from. */
   location?: string;
 }
@@ -27,13 +28,14 @@ const { kind, heading, submitLabel = kind === 'support' ? 'Send support request'
 // GHL workflow: "HHPage Website - Contact Form" in the HHpage sub-account.
 const CONTACT_WEBHOOK_DEFAULT = 'https://services.leadconnectorhq.com/hooks/yZOPS0fxvEYgKT5HDKtj/webhook-trigger/9e614483-3948-488a-9864-d91c7a3f2144';
 const webhook = kind === 'support' ? import.meta.env.PUBLIC_GHL_WEBHOOK_SUPPORT : (import.meta.env.PUBLIC_GHL_WEBHOOK_CONTACT || CONTACT_WEBHOOK_DEFAULT);
-const id = variant === 'short' ? `form-${kind}-short` : `form-${kind}`;
+const id = variant === 'full' ? `form-${kind}` : `form-${kind}-${variant}`;
+const wide = variant !== 'short';
 // "Not listed" is added after these and reveals an optional free-text box (specialty_other).
 const specialties = ['General / Family Dentistry', 'Pediatric Dentistry', 'Orthodontics', 'Oral Surgery', 'Periodontics', 'Endodontics', 'Prosthodontics', 'Medical Practice'];
 // Sent as form_name so GHL and the admin alert show which form a lead used.
-const formName = kind === 'support' ? 'Support' : variant === 'short' ? 'Home hero' : 'Contact page';
+const formName = kind === 'support' ? 'Support' : variant === 'short' ? 'Home hero' : variant === 'book' ? 'Book page' : 'Contact page';
 ---
-<form class="form" id={id} data-kind={kind} data-form-name={formName} data-webhook={webhook ?? ''} data-location={location} novalidate>
+<form class="form" id={id} data-kind={kind} data-variant={variant} data-form-name={formName} data-webhook={webhook ?? ''} data-location={location} novalidate>
   {heading && <h2>{heading}</h2>}
   {kind === 'contact' && <p class="form__req">All fields are required unless marked optional.</p>}
   {kind === 'support' ? (
@@ -77,7 +79,7 @@ const formName = kind === 'support' ? 'Support' : variant === 'short' ? 'Home he
     </>
   ) : (
     <>
-      <div class={variant === 'full' ? 'grid grid--2' : 'fields'}>
+      <div class={wide ? 'grid grid--2' : 'fields'}>
         <div class="field">
           <label for={`${id}-name`}>Name</label>
           <input id={`${id}-name`} name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required />
@@ -108,10 +110,10 @@ const formName = kind === 'support' ? 'Support' : variant === 'short' ? 'Home he
         </div>
         <div class="field">
           <label for={`${id}-url`}>Practice URL <span class="hint">(optional)</span></label>
-          <input id={`${id}-url`} name="practice_url" type="text" autocomplete="url" inputmode="url" autocapitalize="off" spellcheck="false" enterkeyhint={variant === 'full' ? 'next' : 'send'} placeholder="yourpractice.com" />
+          <input id={`${id}-url`} name="practice_url" type="text" autocomplete="url" inputmode="url" autocapitalize="off" spellcheck="false" enterkeyhint={wide ? 'next' : 'send'} placeholder="yourpractice.com" />
         </div>
       </div>
-      {variant === 'full' && (
+      {wide && (
         <>
           <fieldset class="choices">
             <legend>Best way to communicate</legend>
@@ -272,6 +274,11 @@ const formName = kind === 'support' ? 'Support' : variant === 'short' ? 'Home he
         if (window.gtag) window.gtag('event', 'form_submit', { form_name: form.dataset.kind });
         // Contact leads land on the confirmation page once GHL has accepted the post. The flag lets the
         // thank-you page fire the generate_lead conversion once per real submission (not on reloads or visits).
+        // /book/ intake: hand the contact details to the page so it can open the calendar, prefilled.
+        if (webhook && form.dataset.variant === 'book') {
+          form.dispatchEvent(new CustomEvent('hhp:booker', { bubbles: true, detail: { first_name: data.first_name, last_name: data.last_name, email: data.email, phone: data.phone } }));
+          return;
+        }
         if (webhook && form.dataset.kind === 'contact') {
           try { sessionStorage.setItem('hhp_lead', JSON.stringify({ form_name: form.dataset.formName, specialty: data.specialty ?? '' })); } catch { /* conversion falls back to form_submit */ }
           location.assign('/thank-you/');
