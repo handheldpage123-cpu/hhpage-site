@@ -1,0 +1,41 @@
+---
+/**
+ * Landing page after someone books on the GHL "Strategy Call" calendar (the calendar redirects here).
+ * GHL loads it inside the /book/ iframe, so the script breaks out to the full window and fires the
+ * GA4 booking conversion once. noindex and out of the sitemap.
+ */
+import Base from '@/layouts/Base.astro';
+import { site } from '@/data/site';
+const title = "You're booked!";
+const description = 'Your strategy call with HH Page is on the calendar.';
+---
+<Base title={title} description={description} noindex>
+  <section class="section">
+    <div class="container narrow stack">
+      <h1>You're booked!</h1>
+      <p class="lede">Your strategy call is on the calendar. Watch your inbox for a confirmation email and a calendar invite with your Google Meet link.</p>
+      <p>Come with a plan or come with questions. Either works. If you need a different time, use the reschedule link in your confirmation email, or call us at <a href={`tel:${site.phoneHref}`}>{site.phone.replace('+1 ', '')}</a>, Monday through Friday, 8 to 5 Central.</p>
+      <p><a class="btn" href="/">Back to the home page</a></p>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  // GA4 booking conversion. GHL redirects its iframe here after a booking: set a flag, then move the
+  // whole window here; the top-level load fires book_appointment once. Direct visits and reloads do not count.
+  // Mark book_appointment as a key event in GA4.
+  (() => {
+    if (window.top !== window.self) {
+      try { sessionStorage.setItem('hhp_booked', '1'); } catch (e) { /* no storage */ }
+      try { window.top.location.href = location.pathname; } catch (e) { /* stay in frame */ }
+      return;
+    }
+    let booked = null;
+    try { booked = sessionStorage.getItem('hhp_booked'); sessionStorage.removeItem('hhp_booked'); } catch (e) { /* no storage */ }
+    if (!booked) return;
+    const params = { calendar: 'Strategy Call', currency: 'USD', value: 0 };
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: 'book_appointment' }, params));
+    if (window.gtag) window.gtag('event', 'book_appointment', params);
+  })();
+</script>
