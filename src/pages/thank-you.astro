@@ -12,7 +12,8 @@ const description = 'Your message is with the HH Page team, and you will be hear
   <section class="section">
     <div class="container narrow stack">
       <h1>Thanks for getting in touch!</h1>
-      <p class="lede">Your message is with our team, and you'll be hearing from us. We're looking forward to learning more about the business you've built and the plans you have for it.</p>
+      <p class="lede">Your message is with our team, and someone will reach out within one business day. We're looking forward to learning more about the business you've built and the plans you have for it.</p>
+      <p>Questions before then? Call us at <a href={`tel:${site.phoneHref}`}>{site.phone.replace('+1 ', '')}</a>, Monday through Friday, 8 to 5 Central.</p>
     </div>
   </section>
   <section class="section section--band">
@@ -23,3 +24,17 @@ const description = 'Your message is with the HH Page team, and you will be hear
     </div>
   </section>
 </Base>
+
+<script is:inline>
+  // GA4 lead conversion: fires once per real form submission. The form sets this flag just before
+  // redirecting here, so reloads and direct visits do not count. Mark generate_lead as a key event in GA4.
+  (() => {
+    let lead = null;
+    try { lead = JSON.parse(sessionStorage.getItem('hhp_lead') || 'null'); sessionStorage.removeItem('hhp_lead'); } catch (e) { /* no storage */ }
+    if (!lead) return;
+    const params = { form_name: lead.form_name || 'Contact', specialty: lead.specialty || '', currency: 'USD', value: 0 };
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: 'generate_lead' }, params));
+    if (window.gtag) window.gtag('event', 'generate_lead', params);
+  })();
+</script>

@@ -65,9 +65,10 @@ body{background:var(--surface)}
 .h3-form .form{background:#fff;color:#172033;border:0;border-top:5px solid var(--h3-orange);border-radius:14px;box-shadow:0 25px 70px rgba(0,0,0,.35)}
 .h3-form h2{color:#172033}
 .h3-form .field label{color:#172033}
-.h3-form .field input{color:#172033;background:#F7F8FA;border:1.5px solid #75819A;border-radius:8px}
+.h3-form .field input,.h3-form .field select{width:100%;min-height:48px;font:inherit;font-size:1rem;}
+.h3-form .field input,.h3-form .field select{color:#172033;background:#F7F8FA;border:1.5px solid #75819A;border-radius:8px}
 .h3-form .field input::placeholder{color:#5D687D}
-.h3-form .field input:focus-visible{outline:3px solid #172033;outline-offset:2px}
+.h3-form .field input:focus-visible,.h3-form .field select:focus-visible{outline:3px solid #172033;outline-offset:2px}
 .h3-form .form__status{color:#535E74}
 .h3-form .form__status[data-state="error"]{color:#B3261E}
 .h3-form{--error:#B3261E}

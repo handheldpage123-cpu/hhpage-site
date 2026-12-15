@@ -136,9 +136,9 @@ h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
 .hero__form .form{background:var(--navy-surface);border:1px solid var(--navy-line);box-shadow:0 18px 40px rgba(0,0,0,.45);padding:clamp(1.4rem,3vw,2.25rem);display:grid;gap:.9rem}
 .hero__form h2{font-size:1.5rem;color:#fff;margin-bottom:.35rem}
 .hero__form .field label{display:block;font-weight:600;font-size:.9375rem;margin-bottom:.3rem}
-.hero__form .field input{width:100%;min-height:48px;padding:.55rem .8rem;font:inherit;font-size:1rem;color:#fff;background:var(--navy);border:1.5px solid #8A97B4;border-radius:0}
+.hero__form .field select,.hero__form .field input{width:100%;min-height:48px;padding:.55rem .8rem;font:inherit;font-size:1rem;color:#fff;background:var(--navy);border:1.5px solid #8A97B4;border-radius:0}
 .hero__form .field input::placeholder{color:#B9C3D8}
-.hero__form .field input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero__form .field select:focus-visible,.hero__form .field input:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .hero__form .cluster{display:grid;gap:.7rem;margin-top:.35rem}
 .hero__form .btn{width:100%;min-height:56px;font-size:1.0625rem}
 .hero__form .form__status{font-size:.9375rem;color:var(--on-navy-muted)}
