@@ -5,8 +5,8 @@ import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
 const title = 'Book a Strategy Call';
 const description = 'Book a complimentary strategy call with HH Page to talk through your goals, your current marketing, and where your investment could do the most.';
-// Steven Lynch's Calendar in GoHighLevel for now; PUBLIC_GHL_CALENDAR_URL in Cloudflare overrides it.
-const CALENDAR_DEFAULT = 'https://api.leadconnectorhq.com/widget/bookings/steven-lynch';
+// Dedicated "Strategy Call" calendar in GoHighLevel (Steven Lynch, 30 min, Google Meet); PUBLIC_GHL_CALENDAR_URL in Cloudflare overrides it.
+const CALENDAR_DEFAULT = 'https://api.leadconnectorhq.com/widget/bookings/hhpage-strategy-call';
 const calendar = (import.meta.env.PUBLIC_GHL_CALENDAR_URL as string | undefined) || CALENDAR_DEFAULT;
 const topics = [
   { t: 'Your business and goals.', d: "The direction you're taking your business and the customers you want to reach." },
