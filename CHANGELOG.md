@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — home page design v3 (2026-12-15)
+
+Steven chose the designer's Concept 03 (`design/comps/designer-2026-12-15/hhpage-v3.html`) with the Services section from her v2 concept (`hhpage-v2.html`).
+
+- **Home** (`src/pages/index.astro`, new `src/styles/home-v3.css`): light header and pill buttons; hero with orange second tagline line, stats inside the hero, trend-line art and a white strategy-call form card (same GHL short form); static "Practices we work with" logo grid (replaces the rotating strip; dark mode keeps the white logos); Services as nine cards with icons (v2 concept); Advantage as three tiles; Client Results as metric rings (9x, 61%, 47x) in place of the charts; new Website Designs section (desktop and phone frames from the case-study screenshots); industry cards with line art; card-style FAQ; centred orange closing band; compact footer.
+- Kept from the site, not the concept: site fonts and AA-checked colour tokens, "HH Page" brand name, H1 "Digital Marketing and Advertising Agency", phone in the header, line icons in place of the concept's text symbols.
+- Only the home page uses BaseV2, so the header and footer changes affect the home page only.
+
 ## Unreleased — revised copy and site structure (2026-12-02)
 
 Source: Google Doc "HHPage.com Rebuild – Revised Copy" (17 pages). This branch also carries the four held branches it depends on: case studies (#8), home redesign (#9), contact form (#13) and booking-first hero (#14).
