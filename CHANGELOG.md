@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — home page review fixes (2026-12-15)
+
+From Steven's decisions in the Rebuild Console's Home page review.
+- **A1** Footer phone and llms.txt links get a 44px tap area.
+- **A2** Hero form says "All fields are required."
+- **A3** `LeadForm` shows errors as text under each field (aria-invalid, aria-describedby, focus to the first problem) instead of browser pop-ups. Applies to every form that uses the component (home hero, Contact, Support). New `--error` token, light and dark.
+- **A4** "Explore the case study" sits on a solid navy strip with white text on the Website Designs cards.
+- **D1** Hero form button now reads "Request my strategy call"; "Book a strategy call" stays for the calendar.
+- **D2** Logo row is the 8 most legible logos in one row (Guardian Capital out); 4 per row on tablets, 2 on phones.
+- **D3** Home footer reads "© 2026 Hand Held Page. All rights reserved." `site.legalName` (schema, llms.txt) is unchanged until the legal entity name is confirmed.
+- **D5** "See all our work" removed under Client Results; the button under Website Designs stays.
+- **N3** `npm run check:a11y` runs axe-core (WCAG 2.2 A/AA) on the built home page in light and dark mode on every PR. One new dev package: axe-core. It drives the runner's own Chrome, so no browser package.
+- Skipped by Steven: D4 (Website Designs cards), D6 (ring headings), N2 (designer note).
+
 ## Unreleased — designer fonts/colours and new phone number (2026-12-15)
 
 - Home page now uses the designer's Arial type and her light and dark palettes (`home-v3.css` maps them onto the v2 tokens). Two holds for WCAG: form-field borders stay at 3:1, and the focus ring is navy (light) / light orange (dark). Bricolage Grotesque and Figtree no longer load on the home page; Jost stays for the logo wordmark.

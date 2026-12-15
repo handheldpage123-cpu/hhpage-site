@@ -46,24 +46,17 @@ const resultCards = [
 // Website Designs: case-study clients with a home-page screenshot, shown in a desktop and phone frame.
 const designs = studies.filter((c) => c.data.screenshot).slice(0, 3).map((c) => ({ id: c.id, client: c.data.client, shot: c.data.screenshot! }));
 
-// Client logos: case-study clients first, then the rest (Steven, 2026-12-10). Dark mode swaps in the white versions.
-const moreLogos: { client: string; url: string; src: string }[] = [
-  { client: 'Jennings Orthodontics', url: 'https://drjenningsortho.com/', src: '/images/work/jennings-logo.png' },
-  { client: 'Guardian Capital', url: 'https://guardiancapitalllc.com/', src: '/images/work/guardian-logo.png' },
-  { client: 'Hughes & Cozad Orthodontics', url: 'https://hughescozadortho.com/', src: '/images/clients/hughes-cozad-logo.png' },
+// Client logos: one row of the 8 most legible logos; Guardian Capital is left out because the row is
+// titled "Practices we work with" (Steven confirmed, 2026-12-15 home page review D2).
+const logos: { client: string; url: string; src: string }[] = [
+  { client: 'Hoffman Orthodontics', url: 'https://hoffmanortho.com/', src: '/images/work/hoffman-logo.png' },
+  { client: 'Apex Pulmonary Consultants', url: 'https://apexpulmonary.org/', src: '/images/work/apex-logo.png' },
   { client: 'Creed Orthodontics', url: 'https://creedorthodontics.com/', src: '/images/clients/creed-logo.png' },
-  { client: 'Orthodontic Specialists', url: 'https://drcolville.com/', src: '/images/clients/colville-logo.png' },
-  { client: 'RJ Orthodontics & Associates', url: 'https://rjorthodontics.com/', src: '/images/clients/rj-orthodontics-logo.png' },
   { client: 'SmileFIT Orthodontics', url: 'https://smilefitorthodontics.com/', src: '/images/clients/smilefit-logo.png' },
-  { client: 'West U Smiles', url: 'https://westusmiles.com/', src: '/images/clients/west-u-smiles-logo.png' },
-  { client: 'Texas Orthodontic Specialists', url: 'https://texasorthodonticspecialists.com/', src: '/images/clients/texas-orthodontic-specialists-logo.png' },
   { client: 'Pura Dentistry', url: 'https://puradentistry.com/', src: '/images/clients/pura-logo.png' },
-  { client: 'Stevenson Smiles Family Dentistry', url: 'https://stevensonsmilespv.com/', src: '/images/clients/stevenson-smiles-logo.png' },
   { client: 'Angleton Family Dental and Orthodontics', url: 'https://angletonfamilydental.com/', src: '/images/clients/angleton-logo.png' },
-];
-const logos = [
-  ...studies.filter((c) => c.data.logo && c.data.website).slice(0, 3).map((c) => ({ src: c.data.logo!, client: c.data.client, url: c.data.website! })),
-  ...moreLogos,
+  { client: 'RJ Orthodontics & Associates', url: 'https://rjorthodontics.com/', src: '/images/clients/rj-orthodontics-logo.png' },
+  { client: 'Orthodontic Specialists', url: 'https://drcolville.com/', src: '/images/clients/colville-logo.png' },
 ];
 const whiteLogo = (src: string) => `/images/clients/white/${src.split('/').pop()!.replace('-logo', '')}`;
 
@@ -113,7 +106,7 @@ const description = site.description;
         </div>
       </div>
       <div class="hero__form h3-form">
-        <LeadForm kind="contact" variant="short" heading="Request a strategy call" submitLabel="Book a strategy call" location="home-hero" />
+        <LeadForm kind="contact" variant="short" heading="Request a strategy call" submitLabel="Request my strategy call" location="home-hero" />
       </div>
     </div>
   </section>
@@ -192,7 +185,6 @@ const description = site.description;
           </article>
         ))}
       </div>
-      <p class="h3-center"><a class="more" href="/work/">See all our work <Fragment set:html={icon.arrow} /></a></p>
     </div>
   </section>
 

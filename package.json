@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "check:llms": "node scripts/check-llms.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "verify": "npm run build && npm run check:llms && npm run check:links"
+    "verify": "npm run build && npm run check:llms && npm run check:links && npm run check:a11y",
+    "check:a11y": "node scripts/check-a11y.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -21,6 +22,7 @@
     "astro": "^7.4.3"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "typescript": "^6.0.3"
   }
 }

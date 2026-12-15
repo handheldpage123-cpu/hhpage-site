@@ -70,6 +70,8 @@ body{background:var(--surface)}
 .h3-form .field input:focus-visible{outline:3px solid #172033;outline-offset:2px}
 .h3-form .form__status{color:#535E74}
 .h3-form .form__status[data-state="error"]{color:#B3261E}
+.h3-form{--error:#B3261E}
+.h3-form .form__req{color:#505B6B}
 .h3-form :focus-visible{outline-color:#172033}
 .h3-form a{color:#172033}
 
@@ -77,10 +79,10 @@ body{background:var(--surface)}
 .h3-logos{padding:2rem 0;background:var(--surface);border-bottom:1px solid var(--line)}
 .h3-logos__label{font-family:var(--f-body);font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted);margin:0 auto 1.25rem;max-width:none}
 .h3-logos__grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.75rem}
-.h3-logos .lg{width:auto;height:64px;padding:.5rem .6rem;border-radius:6px}
-.h3-logos .lg img{max-height:44px}
-@media (max-width:1023px){.h3-logos__grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media (max-width:599px){.h3-logos__grid{grid-template-columns:repeat(3,minmax(0,1fr))}.h3-logos .lg{height:56px}}
+.h3-logos .lg{width:auto;height:80px;padding:.5rem .55rem;border-radius:6px}
+.h3-logos .lg img{max-height:60px}
+@media (max-width:1023px){.h3-logos__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:599px){.h3-logos__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.h3-logos .lg{height:72px}}
 
 /* Services: the v2 concept's single grid of nine cards */
 .h3-svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
@@ -138,7 +140,7 @@ body{background:var(--surface)}
 .h3-port__phone img{height:100%;width:100%;object-fit:cover;object-position:top left}
 .h3-port__phone--l{left:0}.h3-port__phone--r{right:0}
 .h3-port__phone--r img{object-position:top right}
-.h3-port__cap{display:flex;justify-content:center;align-items:center;gap:.4rem;padding:.9rem 0;font-size:.875rem;font-weight:700}
+.h3-port__cap{display:flex;justify-content:center;align-items:center;gap:.4rem;margin:0 -1rem;padding:.9rem 1rem;background:#172033;color:#fff;font-size:.875rem;font-weight:700}
 .h3-port__card:hover .h3-port__cap{text-decoration:underline}
 @media (max-width:1023px){.h3-port{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:639px){.h3-port{grid-template-columns:1fr}.h3-port li{max-width:440px;width:100%;margin-inline:auto}}
@@ -179,6 +181,7 @@ body{background:var(--surface)}
 .ftr__brand p{font-size:.875rem}
 .ftr__nav{justify-content:flex-start}
 .ftr__legal{padding-top:.75rem;font-size:.8125rem}
+.ftr__brand a[href^="tel:"],.ftr__legal a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.25rem;margin-inline:-.25rem}
 @media (min-width:900px){.ftr__nav{justify-content:flex-end}}
 
 @media (prefers-reduced-motion:reduce){.h3-svc__card:hover,.h3-port__card:hover,.h3-ind__card:hover,.h3-ind__card:hover svg{transform:none}}
