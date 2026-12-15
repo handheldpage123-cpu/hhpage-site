@@ -160,7 +160,7 @@ const specialties = ['General dentistry', 'Orthodontics', 'Pediatric dentistry',
     const v = el.validity;
     if (el instanceof HTMLInputElement && el.type === 'radio') return 'Choose one of these options.';
     if (el instanceof HTMLSelectElement) return 'Choose one.';
-    if (v.valueMissing) return `Enter your ${labelFor(el)}.`;
+    if (v.valueMissing) return `Enter your ${el.type === 'tel' ? 'phone number' : labelFor(el)}.`;
     if (v.typeMismatch && el.type === 'email') return 'Enter an email address like name@practice.com.';
     return el.validationMessage || 'Check this field.';
   };
