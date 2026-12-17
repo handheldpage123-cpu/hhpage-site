@@ -1,10 +1,14 @@
 ---
-import Base from '@/layouts/Base.astro';
-import PageHero from '@/components/PageHero.astro';
-import ProofBar from '@/components/ProofBar.astro';
-import Cta from '@/components/Cta.astro';
-import Faqs from '@/components/Faqs.astro';
-import Placeholder from '@/components/Placeholder.astro';
+/**
+ * Service page template, design v3. No designer mockup yet: built from the home page and internal-page parts
+ * (Steven, 2026-12-17). Same outline and copy as before: hero, stats, intro, solutions, process, advantage,
+ * optional video, FAQ, closing call to action.
+ */
+import Inner from '@/layouts/InnerV3.astro';
+import InnerHero from '@/components/v2/InnerHero.astro';
+import StatBar from '@/components/v2/StatBar.astro';
+import CtaBand from '@/components/v2/CtaBand.astro';
+import { checkIcon } from '@/components/v2/art';
 import { getCollection } from 'astro:content';
 import { breadcrumbs, service as serviceSchema, faqPage } from '@/lib/schema';
 import { site } from '@/data/site';
@@ -22,102 +26,107 @@ const schema = [
   faqPage(d.faqs),
 ];
 const pad = (n: number) => String(n + 1).padStart(2, '0');
+const updated = d.dateModified.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+// The last paragraph of a multi-paragraph block is its closing line, set in bold.
+const closer = (list: readonly string[], i: number) => (i > 0 && i === list.length - 1 ? 'iv-closer' : undefined);
 ---
-<Base title={d.metaTitle ?? d.title} description={d.description} schema={schema} datePublished={d.datePublished} dateModified={d.dateModified} markdownPath={`/services/${entry.id}.md`}>
-  <PageHero crumbs={[{ name: 'Services', href: '/services/' }, { name: d.shortName, href: `/services/${entry.id}/` }]} title={d.title} lede={d.lede} updated={d.dateModified}>
-    <div class="cluster">
-      <a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a>
-    </div>
-  </PageHero>
+<Inner title={d.metaTitle ?? d.title} description={d.description} schema={schema} datePublished={d.datePublished} dateModified={d.dateModified} markdownPath={`/services/${entry.id}.md`}>
+  <InnerHero crumb={d.shortName} trail={[{ name: 'Services', href: '/services/' }]} eyebrow="Services" variant="industry" lede={d.lede}>
+    <Fragment slot="title">{d.title}</Fragment>
+    <a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a>
+    <p class="iv-hero__updated">Last updated {updated}</p>
+  </InnerHero>
+  <StatBar />
 
-  <ProofBar />
-
-  <section class="section">
-    <div class="container intro">
-      <div class="section-head">
-        <p class="eyebrow eyebrow--dot">{d.intro.eyebrow}</p>
-        <h2>{d.intro.heading}</h2>
-      </div>
-      <div class="intro__body stack">
-        {d.intro.body.map((p, i) => <p class={i > 0 && i === d.intro.body.length - 1 ? 'closer' : undefined}>{p}</p>)}
-      </div>
+  <section class="iv-lead">
+    <div class="wrap iv-wrap">
+      <p class="iv-eyebrow">{d.intro.eyebrow}</p>
+      <h2>{d.intro.heading}</h2>
+      {d.intro.body.map((p, i) => <p class={closer(d.intro.body, i)}>{p}</p>)}
     </div>
   </section>
 
-  <section class="section section--band">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow eyebrow--dot">{d.solutions.eyebrow}</p>
+  <section class="iv-sec iv-sec--alt">
+    <div class="wrap iv-wrap">
+      <div class="iv-head">
+        <p class="iv-eyebrow">{d.solutions.eyebrow}</p>
         <h2>{d.solutions.heading}</h2>
       </div>
-      <div class="grid grid--3">
+      <ul class="iv-grid3">
         {d.solutions.items.map((s) => (
-          <article class="card stack">
-            <h3>{s.title}</h3>
-            <p class="meta">{s.body}</p>
-          </article>
+          <li>
+            <article class="iv-card iv-svc">
+              <span class="iv-icon" set:html={checkIcon} />
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow eyebrow--dot">{d.process.eyebrow}</p>
+  <section class="iv-sec">
+    <div class="wrap iv-wrap">
+      <div class="iv-head">
+        <p class="iv-eyebrow">{d.process.eyebrow}</p>
         <h2>{d.process.heading}</h2>
       </div>
-      <ol class="steps">
+      <ol class:list={['iv-steps', `iv-steps--${d.process.steps.length}`]}>
         {d.process.steps.map((s, i) => (
-          <li class="step">
-            <span class="step__n" aria-hidden="true">{pad(i)}</span>
-            <div class="stack"><h3>{s.title}</h3><p>{s.body}</p></div>
+          <li class="iv-step">
+            <span class="iv-step__badge" aria-hidden="true">{pad(i)}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="section section--band">
-    <div class="container intro">
-      <div class="section-head">
-        <p class="eyebrow eyebrow--dot">{d.advantage.eyebrow}</p>
+  <section class="iv-own on-navy">
+    <div class="wrap iv-wrap iv-own__in">
+      <div>
+        <p class="iv-eyebrow">{d.advantage.eyebrow}</p>
         <h2>{d.advantage.heading}</h2>
       </div>
-      <div class="intro__body stack">
-        {d.advantage.body.map((p, i) => <p class={i > 0 && i === d.advantage.body.length - 1 ? 'closer' : undefined}>{p}</p>)}
+      <div class="iv-own__body">
+        {d.advantage.body.map((p, i) => <p class={closer(d.advantage.body, i)}>{p}</p>)}
       </div>
     </div>
   </section>
 
   {d.video && (
-    <section class="section">
-      <div class="container video">
-        <div class="section-head"><h2>{d.video.heading}</h2></div>
-        {d.video.url ? (
-          <div class="video__frame"><iframe src={d.video.url} title={d.video.heading} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-        ) : (
-          <Placeholder label="Testimonial video from The Customer Story" ratio="16 / 9" />
-        )}
-        <p class="video__caption">{d.video.caption}</p>
+    <section class="iv-sec iv-sec--alt">
+      <div class="wrap iv-wrap">
+        <div class="iv-head"><h2>{d.video.heading}</h2></div>
+        <div class="iv-video">
+          {d.video.url ? (
+            <div class="iv-video__frame"><iframe src={d.video.url} title={d.video.heading} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+          ) : (
+            <div class="iv-video__frame ph">Testimonial video from The Customer Story</div>
+          )}
+          <p class="iv-video__cap">{d.video.caption}</p>
+        </div>
       </div>
     </section>
   )}
 
-  <Faqs items={d.faqs} />
-  <Cta title={d.cta.title} body={d.cta.body} />
-</Base>
-<style>
-  .intro { display: grid; gap: var(--space-6); }
-  @media (min-width: 900px) { .intro { grid-template-columns: 1fr 1.2fr; gap: var(--space-16); align-items: start; } .intro .section-head { margin-bottom: 0; } }
-  .intro__body { font-size: var(--text-lg); }
-  .closer { font-family: var(--font-display); font-weight: 600; }
-  .steps { list-style: none; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
-  .step { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: start; padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
-  .step__n { font-family: var(--font-mono); color: var(--accent-text); font-size: var(--text-lg); padding-top: 0.1em; }
-  .step h3 { font-size: var(--text-lg); }
-  .video { max-width: 900px; }
-  .video__frame { aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); }
-  .video__frame iframe { width: 100%; height: 100%; border: 0; }
-  .video__caption { margin-top: var(--space-3); font-weight: 600; }
-</style>
+  {d.faqs.length > 0 && (
+    <section class="iv-sec">
+      <div class="wrap iv-wrap">
+        <div class="iv-head"><h2>Frequently Asked Questions</h2></div>
+        <div class="h3-faq">
+          {d.faqs.map((f) => (
+            <details>
+              <summary><span>{f.q}</span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand title={d.cta.title} body={d.cta.body} />
+</Inner>

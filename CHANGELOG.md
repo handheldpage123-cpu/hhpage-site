@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — service pages in the v3 style (2026-12-17)
+
+Steven asked for the service pages to match the home page and the new internal pages now; the designer will review afterwards. No mockup exists for these, so they are built from the same parts.
+
+- **Services index** (`src/pages/services/index.astro`): navy hero with the tagline and booking button, stat bar, the three service groups as icon cards (same icons as the home page, now in `src/components/v2/art.ts`), orange closing band.
+- **Service page template** (`src/pages/services/[slug].astro`, all ten services): navy hero with breadcrumb, booking button and "Last updated"; stat bar; centred intro; solutions as three cards; process as numbered cards (3, 4 or 5 steps); HH Page Advantage as a navy band; the testimonial video block on Media Production; card-style FAQ as on the home page; orange closing band.
+- Copy, titles, meta descriptions, schema and Markdown twins are unchanged.
+- `check:a11y` also covers `/services/`, `/services/seo/` and `/services/media-production/`.
+- Stacked on the internal pages branch (PR #32).
+
 ## Unreleased — internal pages on the designer's mockups (2026-12-17)
 
 The designer's page mockups (`design/comps/designer-2026-12-17/`) applied to five pages: About, Blog, How we work, Industries and Work.
