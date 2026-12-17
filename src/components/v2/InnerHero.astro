@@ -7,10 +7,14 @@ interface Props {
   /** Current page name, shown after Home in the breadcrumb. */
   crumb: string;
   eyebrow?: string;
+  /** Pages between Home and this one in the breadcrumb. */
+  trail?: { name: string; href: string }[];
+  /** Bold line between the H1 and the lede. */
+  tagline?: string;
   lede?: string;
   variant?: 'default' | 'industry' | 'portfolio';
 }
-const { crumb, eyebrow, lede, variant = 'default' } = Astro.props;
+const { crumb, eyebrow, trail = [], tagline, lede, variant = 'default' } = Astro.props;
 // Optional buttons under the lede (default slot).
 const actions = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim() : '';
 ---
@@ -19,11 +23,13 @@ const actions = Astro.slots.has('default') ? (await Astro.slots.render('default'
     <nav class="iv-crumb" aria-label="Breadcrumb">
       <ol>
         <li><a href="/">Home</a></li>
+        {trail.map((t) => <li><a href={t.href}>{t.name}</a></li>)}
         <li aria-current="page">{crumb}</li>
       </ol>
     </nav>
     {eyebrow && <p class="iv-eyebrow">{eyebrow}</p>}
     <h1><slot name="title" /></h1>
+    {tagline && <p class="iv-hero__tag">{tagline}</p>}
     {lede && <p class="iv-hero__lede">{lede}</p>}
     {actions && <div class="iv-hero__act" set:html={actions} />}
   </div>
