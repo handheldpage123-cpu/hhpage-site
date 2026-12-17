@@ -1,52 +1,77 @@
 ---
-import Base from '@/layouts/Base.astro';
-import PageHero from '@/components/PageHero.astro';
-import Cta from '@/components/Cta.astro';
+/** Work (case studies) index, design v3 (designer's mockup, 2026-12-17: design/comps/designer-2026-12-17/work-page-mockup-v2.html). */
+import Inner from '@/layouts/InnerV3.astro';
+import InnerHero from '@/components/v2/InnerHero.astro';
+import CtaBand from '@/components/v2/CtaBand.astro';
+import { icon } from '@/components/v2/icons';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
+import { clientResults } from '@/data/results';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 const studies = (await getCollection('caseStudies', ({ data }) => !data.draft && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
 const industries = await getCollection('industries');
 const industryName = (slug: string) => industries.find((i) => i.id === slug)?.data.shortName ?? slug;
+// Headline and sentence per client match the home page's Client Results (src/data/results.ts); a study
+// without an entry there falls back to its featured takeaway and summary.
+const result = (id: string) => clientResults.find((r) => r.id === id);
+// Dark mode shows the white logo (public/images/clients/white/<name>.png), as on the home page, when one exists.
+const whiteLogo = (src: string) => {
+  const path = `/images/clients/white/${src.split('/').pop()!.replace('-logo', '')}`;
+  return existsSync(join(process.cwd(), 'public', path)) ? path : null;
+};
 const title = 'Our work';
 const description = 'Case studies from dental, orthodontic and medical practices: what we changed, what it cost, and what happened to the numbers.';
 ---
-<Base title={title} description={description} schema={[breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Work', url: site.url + '/work/' }])]} markdownPath="/work/index.md">
-  <PageHero crumbs={[{ name: 'Work', href: '/work/' }]} eyebrow="Work" title="What happened to the numbers." lede="Every case study shows the before, the after, and what we did in between. Numbers come from Semrush, Google Analytics and the practice's Google Business Profile." />
-  <section class="section section--tight">
-    <div class="container">
+<Inner title={title} description={description} schema={[breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Work', url: site.url + '/work/' }])]} markdownPath="/work/index.md">
+  <InnerHero crumb="Work" eyebrow="Work" variant="portfolio" lede="Every case study shows the before, the after, and what we did in between. Numbers come from Semrush, Google Analytics and the practice's Google Business Profile.">
+    <Fragment slot="title">What happened<br class="iv-br" /> <span>to the numbers.</span></Fragment>
+  </InnerHero>
+  <section class="iv-sec iv-sec--alt iv-sec--cases" aria-label="Case studies">
+    <div class="wrap iv-wrap">
       {studies.length === 0 ? (
-        <div class="card stack">
-          <h2 class="h3">Case studies are being written up now</h2>
-          <p class="meta">We work with 100+ practices and are collecting before-and-after numbers for the first set. In the meantime, ask us on a call and we will walk you through a practice like yours.</p>
+        <div class="iv-card iv-empty">
+          <h2>Case studies are being written up now</h2>
+          <p>We work with 100+ practices and are collecting before-and-after numbers for the first set. In the meantime, ask us on a call and we will walk you through a practice like yours.</p>
           <a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a>
         </div>
       ) : (
-        <div class="grid grid--2">
+        <ul class="iv-cases">
           {studies.map((c) => {
-            const featured = c.data.takeaways.find((t) => t.featured);
+            const r = result(c.id);
+            const headline = r?.headline ?? c.data.takeaways.find((t) => t.featured)?.headline;
+            const sentence = r?.sentence ?? c.data.summary;
+            const white = c.data.logo ? whiteLogo(c.data.logo) : null;
             return (
-              <a class="card card--link study" href={`/work/${c.id}/`}>
-                {c.data.screenshot && <img class="study__shot" src={c.data.screenshot} alt="" width="1568" height="680" loading="lazy" decoding="async" />}
-                <p class="eyebrow">{industryName(c.data.industry)}{c.data.location ? ` · ${c.data.location}` : ''}</p>
-                {c.data.logo && <span class="study__logo"><img src={c.data.logo} alt="" loading="lazy" decoding="async" /></span>}
-                <h2 class="h3">{c.data.client}</h2>
-                {featured && <p class="study__stat">{featured.headline}</p>}
-                <p class="meta">{c.data.summary}</p>
-                <span class="more">Read the case study →</span>
-              </a>
+              <li>
+                <article class="iv-case">
+                  {/* The picture repeats the link below it, so it is skipped by keyboard and screen readers. */}
+                  <a class="iv-case__visual" href={`/work/${c.id}/`} tabindex="-1" aria-hidden="true">
+                    <span class="iv-case__brand">{c.data.client}</span>
+                    {c.data.screenshot && (
+                      <span class="iv-case__frame">
+                        <span class="iv-case__bar"><i></i><i></i><i></i></span>
+                        <img src={c.data.screenshot} alt="" width="1568" height="680" loading="lazy" decoding="async" />
+                      </span>
+                    )}
+                  </a>
+                  <div class="iv-case__body">
+                    <p class="iv-case__loc">{industryName(c.data.industry)}{c.data.location ? ` · ${c.data.location}` : ''}</p>
+                    {c.data.logo && <img class:list={['iv-case__logo', white && 'has-white']} src={c.data.logo} alt={`${c.data.client} logo`} loading="lazy" decoding="async" />}
+                    {white && <img class="iv-case__logo iv-case__logo--white" src={white} alt={`${c.data.client} logo`} loading="lazy" decoding="async" />}
+                    <h2>{c.data.client}</h2>
+                    {headline && <p class="iv-case__metric">{headline}</p>}
+                    <p class="iv-case__desc">{sentence}</p>
+                    <a class="iv-more" href={`/work/${c.id}/`} aria-label={`Read the ${c.data.client} case study`}>Read the case study <span class="iv-more__go" set:html={icon.arrow} /></a>
+                  </div>
+                </article>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
     </div>
   </section>
-  <Cta />
-</Base>
-<style>
-  .h3 { font-size: var(--text-xl); }
-  .study__shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-  .study__logo { display: inline-grid; place-items: center; background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); justify-self: start; }
-  .study__logo img { max-width: 160px; max-height: 56px; width: auto; height: auto; display: block; }
-  .study__stat { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; color: var(--blue); }
-</style>
+  <CtaBand />
+</Inner>

@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased — internal pages on the designer's mockups (2026-12-17)
+
+The designer's page mockups (`design/comps/designer-2026-12-17/`) applied to five pages: About, Blog, How we work, Industries and Work.
+
+- New `src/layouts/InnerV3.astro` (wraps BaseV2), `src/styles/inner-v3.css`, and `src/components/v2/InnerHero.astro`, `StatBar.astro`, `CtaBand.astro`. The five pages no longer use `Base.astro` / `global.css`.
+- **About:** navy hero, stat bar, philosophy cards with icons, team cards with an initials banner, orange closing band.
+- **How we work:** hero with the booking button, stat bar, "after hello" intro with the speech-bubble art, four numbered process cards, navy client-ownership band.
+- **Industries:** three cards with the home page's line art (moved to `src/components/v2/art.ts`).
+- **Blog:** wide post card with artwork; "Read" goes to the post (the mockup linked back to the blog index).
+- **Work:** case-study cards with the site screenshot in a browser frame, logo, headline number and summary.
+- Copy, titles, meta descriptions, schema and Markdown twins are unchanged; the mockups' text matched the site.
+- Fonts: Arial with heavy headings, as on the home page (Steven, 2026-12-17). The mockups were set in Figtree.
+- Work cards use the home page's Client Results headline and sentence per client (`src/data/results.ts`, now shared by both pages), and show the white client logos in dark mode. The case-study files are unchanged.
+- Colours use the shared tokens, so the pages also work in dark mode (the mockups are light only).
+- Shared header and footer (also on the home page): the current section is underlined in the menu; the footer adds the tagline, support email and support hours, as in the mockups. The phone call / book bar stays on phones.
+- `check:a11y` now covers the five pages as well as the home page.
+- Not changed: Services, Contact, Book, Support, and the single industry, blog post and case-study pages (still on the earlier template).
+
 ## Unreleased — home page review fixes (2026-12-15)
 
 From Steven's decisions in the Rebuild Console's Home page review.

@@ -8,6 +8,9 @@ import { site } from '@/data/site';
 import { icon } from './icons';
 const tel = `tel:${site.phoneHref}`;
 const phone = site.phone.replace(/^\+1\s*/, '');
+// Marks the menu item of the section the visitor is in (underlined in the design).
+const here = Astro.url.pathname;
+const current = (href: string) => (here === href || here.startsWith(href) ? 'page' : undefined);
 ---
 <div class="top">
   <div class="mbar" role="group" aria-label="Call or book">
@@ -18,7 +21,7 @@ const phone = site.phone.replace(/^\+1\s*/, '');
     <div class="wrap hdr__in">
       <a class="logo" href="/" aria-label={`${site.name} home`}><Fragment set:html={icon.mark} /><span class="logo__word" aria-hidden="true">hhpage</span></a>
       <nav class="nav" id="nav" aria-label="Main">
-        <ul>{site.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        <ul>{site.nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul>
       </nav>
       <a class="hdr__phone" href={tel}><Fragment set:html={icon.phone} /><span>{phone}</span></a>
       <a class="btn btn--primary hdr__cta" href={site.primaryCta.href}>{site.primaryCta.label}</a>
