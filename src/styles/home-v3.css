@@ -55,11 +55,14 @@ body{background:var(--surface)}
 .h3-hero__tag span,.h3-hero__tag em{display:block}
 .h3-hero__tag em{font-style:normal;color:var(--h3-orange)}
 .h3-hero__lede{font-size:1.15rem;color:var(--on-navy-muted);max-width:34rem}
-.h3-stats{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:1.75rem;padding-top:1.4rem;border-top:1px solid #ffffff2a}
+/* The trend line is sized to the stats row, so it always ends under the last stat. */
+.h3-proof{margin-top:1.75rem;padding-top:1.4rem;border-top:1px solid #ffffff2a}
+.h3-proof__fit{display:grid;width:fit-content;max-width:100%}
+.h3-stats{display:flex;flex-wrap:wrap;gap:1rem 2rem}
 .h3-stats dt{font-family:var(--f-display);font-weight:800;font-size:1.6rem;line-height:1.1;color:#FF9A60}
 .h3-stats dd{margin:.15rem 0 0;color:var(--on-navy-muted);font-size:.9375rem}
-.h3-hero__art{max-width:420px;margin-top:1.4rem;opacity:.75}
-.h3-hero__art svg{width:100%}
+.h3-hero__art{width:0;min-width:100%;margin-top:1.4rem;opacity:.75}
+.h3-hero__art svg{display:block;width:100%;height:auto}
 @media (max-width:719px){.h3-hero__art{display:none}.h3-hero__lede{font-size:1.0625rem}.h3-stats{gap:.9rem 1.4rem}.h3-stats dt{font-size:1.3rem}}
 
 /* Hero form: white card with an orange top rule (overrides v2's navy card) */
