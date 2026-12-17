@@ -2,7 +2,7 @@
 /**
  * Layout for internal pages on design v3 (designer's page mockups, 2026-12-17): About, Blog, How we work,
  * Industries and Work. Wraps BaseV2 (same head, schema, header, footer, analytics) and adds the internal-page
- * stylesheet and the Figtree font the mockups are set in.
+ * stylesheet. Type is Arial, as on the home page.
  */
 import BaseV2 from '@/layouts/BaseV2.astro';
 import '@/styles/home-v3.css';
@@ -20,6 +20,5 @@ interface Props {
 }
 ---
 <BaseV2 {...Astro.props}>
-  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" />
   <slot />
 </BaseV2>

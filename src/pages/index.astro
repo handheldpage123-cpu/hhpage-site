@@ -11,6 +11,7 @@ import LeadForm from '@/components/LeadForm.astro';
 import { icon } from '@/components/v2/icons';
 import { industryArt } from '@/components/v2/art';
 import { site } from '@/data/site';
+import { clientResults } from '@/data/results';
 import { getCollection } from 'astro:content';
 import { faqPage } from '@/lib/schema';
 import '@/styles/home-v3.css';
@@ -21,28 +22,9 @@ const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.
 const studies = (await getCollection('caseStudies', ({ data }) => !data.draft && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
 
 // Client Results: one headline result per client (Steven, 2026-12-10), shown as a metric ring in the v3 design.
-// Mindful's figure is a search visibility claim; never word it as traffic.
-const resultCards = [
-  {
-    id: 'hoffman-orthodontics', client: 'Hoffman Orthodontics', metric: '9x', share: 0,
-    headline: '9x organic traffic in 12 months',
-    source: 'Source: Semrush, September 2025 to September 2026',
-    sentence: 'Estimated monthly organic visits grew from 80 to 731 between September 2025 and September 2026.',
-  },
-  {
-    id: 'apex-pulmonary', client: 'Apex Pulmonary Consultants', metric: '61%', share: 61,
-    headline: 'From launch to the #1 traffic source in nine months',
-    source: 'Source: Google Analytics, November 2026',
-    sentence: 'Nine months after launch, organic search brings in 354 visits a month, 61% of all traffic to the site.',
-  },
-  {
-    id: 'mindful-pediatric-dentistry', client: 'Mindful Pediatric Dentistry & Orthodontics', metric: '47x', share: 0,
-    headline: '47x more Google search visibility year over year',
-    source: 'Source: Google Search Console, November 2025 and November 2026',
-    sentence: 'The practice appeared in Google search results 16,721 times in November 2026, up from 353 a year earlier.',
-  },
-  // A card links to its case study only when that page exists; otherwise it shows "Case study coming soon".
-].map((r) => ({ ...r, hasStudy: studies.some((c) => c.id === r.id) }));
+// The copy lives in src/data/results.ts, shared with the Work page.
+// A card links to its case study only when that page exists; otherwise it shows "Case study coming soon".
+const resultCards = clientResults.map((r) => ({ ...r, hasStudy: studies.some((c) => c.id === r.id) }));
 
 // Website Designs: case-study clients with a home-page screenshot, shown in a desktop and phone frame.
 const designs = studies.filter((c) => c.data.screenshot).slice(0, 3).map((c) => ({ id: c.id, client: c.data.client, shot: c.data.screenshot! }));

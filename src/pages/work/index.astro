@@ -7,9 +7,20 @@ import { icon } from '@/components/v2/icons';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
+import { clientResults } from '@/data/results';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 const studies = (await getCollection('caseStudies', ({ data }) => !data.draft && !data.placeholder)).sort((a, b) => a.data.order - b.data.order);
 const industries = await getCollection('industries');
 const industryName = (slug: string) => industries.find((i) => i.id === slug)?.data.shortName ?? slug;
+// Headline and sentence per client match the home page's Client Results (src/data/results.ts); a study
+// without an entry there falls back to its featured takeaway and summary.
+const result = (id: string) => clientResults.find((r) => r.id === id);
+// Dark mode shows the white logo (public/images/clients/white/<name>.png), as on the home page, when one exists.
+const whiteLogo = (src: string) => {
+  const path = `/images/clients/white/${src.split('/').pop()!.replace('-logo', '')}`;
+  return existsSync(join(process.cwd(), 'public', path)) ? path : null;
+};
 const title = 'Our work';
 const description = 'Case studies from dental, orthodontic and medical practices: what we changed, what it cost, and what happened to the numbers.';
 ---
@@ -28,7 +39,10 @@ const description = 'Case studies from dental, orthodontic and medical practices
       ) : (
         <ul class="iv-cases">
           {studies.map((c) => {
-            const featured = c.data.takeaways.find((t) => t.featured);
+            const r = result(c.id);
+            const headline = r?.headline ?? c.data.takeaways.find((t) => t.featured)?.headline;
+            const sentence = r?.sentence ?? c.data.summary;
+            const white = c.data.logo ? whiteLogo(c.data.logo) : null;
             return (
               <li>
                 <article class="iv-case">
@@ -44,10 +58,11 @@ const description = 'Case studies from dental, orthodontic and medical practices
                   </a>
                   <div class="iv-case__body">
                     <p class="iv-case__loc">{industryName(c.data.industry)}{c.data.location ? ` · ${c.data.location}` : ''}</p>
-                    {c.data.logo && <img class="iv-case__logo" src={c.data.logo} alt={`${c.data.client} logo`} loading="lazy" decoding="async" />}
+                    {c.data.logo && <img class:list={['iv-case__logo', white && 'has-white']} src={c.data.logo} alt={`${c.data.client} logo`} loading="lazy" decoding="async" />}
+                    {white && <img class="iv-case__logo iv-case__logo--white" src={white} alt={`${c.data.client} logo`} loading="lazy" decoding="async" />}
                     <h2>{c.data.client}</h2>
-                    {featured && <p class="iv-case__metric">{featured.headline}</p>}
-                    <p class="iv-case__desc">{c.data.summary}</p>
+                    {headline && <p class="iv-case__metric">{headline}</p>}
+                    <p class="iv-case__desc">{sentence}</p>
                     <a class="iv-more" href={`/work/${c.id}/`} aria-label={`Read the ${c.data.client} case study`}>Read the case study <span class="iv-more__go" set:html={icon.arrow} /></a>
                   </div>
                 </article>

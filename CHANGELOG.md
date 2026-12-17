@@ -11,7 +11,8 @@ The designer's page mockups (`design/comps/designer-2026-12-17/`) applied to fiv
 - **Blog:** wide post card with artwork; "Read" goes to the post (the mockup linked back to the blog index).
 - **Work:** case-study cards with the site screenshot in a browser frame, logo, headline number and summary.
 - Copy, titles, meta descriptions, schema and Markdown twins are unchanged; the mockups' text matched the site.
-- Fonts: these five pages load Figtree, as the mockups do. The home page stays on Arial.
+- Fonts: Arial with heavy headings, as on the home page (Steven, 2026-12-17). The mockups were set in Figtree.
+- Work cards use the home page's Client Results headline and sentence per client (`src/data/results.ts`, now shared by both pages), and show the white client logos in dark mode. The case-study files are unchanged.
 - Colours use the shared tokens, so the pages also work in dark mode (the mockups are light only).
 - Shared header and footer (also on the home page): the current section is underlined in the menu; the footer adds the tagline, support email and support hours, as in the mockups. The phone call / book bar stays on phones.
 - `check:a11y` now covers the five pages as well as the home page.

@@ -6,9 +6,7 @@
   Navy sections (hero, ownership band, card artwork) stay navy in both modes, as on the home page.
 */
 
-/* The mockups set these pages in Figtree; the home page stays on Arial. */
-html:root{--f-display:"Figtree",Inter,Arial,sans-serif;--f-body:"Figtree",Inter,Arial,sans-serif}
-h1,h2,h3{font-weight:700}
+/* Type: Arial and heavy headings, as on the home page (Steven, 2026-12-17). The mockups were set in Figtree. */
 
 .iv-wrap{max-width:calc(1160px + 2*var(--gut))}
 .iv-br{display:inline}
@@ -36,7 +34,7 @@ h1,h2,h3{font-weight:700}
 /* Stat bar */
 .iv-stats{background:var(--surface);border-bottom:1px solid var(--line);padding:28px 0}
 .iv-stats dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0;text-align:center}
-.iv-stats dt{font-family:var(--f-display);font-size:30px;font-weight:700;letter-spacing:-.045em;line-height:1.2;color:var(--ink)}
+.iv-stats dt{font-family:var(--f-display);font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1.2;color:var(--ink)}
 .iv-stats dd{margin:0;font-size:.8125rem;color:var(--muted)}
 
 /* Sections and section headings */
@@ -142,9 +140,15 @@ h1,h2,h3{font-weight:700}
 .iv-empty{max-width:720px;margin:0 auto;display:grid;gap:14px;justify-items:start}
 .iv-empty h2{font-size:24px;max-width:none}
 
-/* Dark mode: client logos are dark artwork on a transparent background, so they sit on a white tile. */
-:root[data-theme="dark"] .iv-case__logo{background:#fff;border-radius:6px;padding:4px 8px;height:50px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iv-case__logo{background:#fff;border-radius:6px;padding:4px 8px;height:50px}}
+/* Dark mode: white logo on a transparent background, as on the home page. A logo with no white version sits on a white tile. */
+.iv-case__logo--white{display:none}
+:root[data-theme="dark"] .iv-case__logo.has-white{display:none}
+:root[data-theme="dark"] .iv-case__logo--white{display:block}
+:root[data-theme="dark"] .iv-case__logo:not(.has-white):not(.iv-case__logo--white){background:#fff;border-radius:6px;padding:4px 8px;height:50px}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .iv-case__logo.has-white{display:none}
+ :root:not([data-theme="light"]) .iv-case__logo--white{display:block}
+ :root:not([data-theme="light"]) .iv-case__logo:not(.has-white):not(.iv-case__logo--white){background:#fff;border-radius:6px;padding:4px 8px;height:50px}}
 
 /* Closing band: the mockups' headline width */
 .h3-cta h2{max-width:22ch;letter-spacing:-.045em}
