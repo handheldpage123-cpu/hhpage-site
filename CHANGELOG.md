@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — menu (2026-12-17)
+
+- Menu is now About, Services, Blog (`site.nav`), in the header and the footer. Industries, How we work and Work are hidden from both menus until Steven finishes those pages; the pages still exist and the home page still links to them.
+
 ## Unreleased — service pages in the v3 style (2026-12-17)
 
 Steven asked for the service pages to match the home page and the new internal pages now; the designer will review afterwards. No mockup exists for these, so they are built from the same parts.

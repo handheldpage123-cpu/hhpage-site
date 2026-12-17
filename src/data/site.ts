@@ -60,12 +60,11 @@ export const site = {
     gtm: '', // optional; leave blank to load GA4 directly
   },
   equalBrowseScript: 'https://app.equalbrowse.com/panel/js/60d5877ce6/accessibility.js',
+  // Menu order set by Steven 2026-12-17. Industries, How we work and Work are left out of the header and footer
+  // menus until he finishes those pages; the pages themselves still exist.
   nav: [
-    { label: 'Services', href: '/services/' },
-    { label: 'Industries', href: '/industries/' },
-    { label: 'How we work', href: '/how-we-work/' },
-    { label: 'Work', href: '/work/' },
     { label: 'About', href: '/about/' },
+    { label: 'Services', href: '/services/' },
     { label: 'Blog', href: '/blog/' },
   ],
   footerNav: [
