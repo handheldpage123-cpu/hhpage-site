@@ -62,11 +62,15 @@ const description = site.description;
         <h1 class="h3-eyebrow">Digital Marketing and Advertising Agency</h1>
         <p class="h3-hero__tag"><span>{tagA}</span>{tagB && <em>{tagB}</em>}</p>
         <p class="h3-hero__lede">At HH Page, we combine experienced marketing minds, data-informed decisions, and thoughtful execution to help your business reach the right audience and turn attention into action.</p>
+        <div class="h3-proof">
+        <div class="h3-proof__fit">
         <dl class="h3-stats" aria-label="HH Page at a glance">
           {site.proof.map((p) => <div><dt>{p.value}</dt><dd>{p.label}</dd></div>)}
         </dl>
         <div class="h3-hero__art" aria-hidden="true">
           <svg fill="none" viewBox="0 0 480 110"><path d="M0 90H480M0 60H480M0 30H480" opacity=".12" stroke="#fff"/><path d="M0 94 C70 94 75 70 125 77 S210 84 250 48 S320 66 375 30 S440 40 480 4" stroke="#ff853d" stroke-width="3"/><circle cx="375" cy="30" fill="#ff853d" r="5"/></svg>
+        </div>
+        </div>
         </div>
       </div>
       <div class="hero__form h3-form">
