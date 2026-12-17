@@ -1,8 +1,9 @@
 ---
-import Base from '@/layouts/Base.astro';
-import PageHero from '@/components/PageHero.astro';
-import ProofBar from '@/components/ProofBar.astro';
-import Cta from '@/components/Cta.astro';
+/** About page, design v3 (designer's mockup, 2026-12-17: design/comps/designer-2026-12-17/about-page-mockup-v2.html). */
+import Inner from '@/layouts/InnerV3.astro';
+import InnerHero from '@/components/v2/InnerHero.astro';
+import StatBar from '@/components/v2/StatBar.astro';
+import CtaBand from '@/components/v2/CtaBand.astro';
 import { getCollection } from 'astro:content';
 import { breadcrumbs, person } from '@/lib/schema';
 import { site } from '@/data/site';
@@ -11,49 +12,59 @@ const title = 'About HH Page';
 const description = 'HH Page is a small digital marketing team that has served 100+ practices over 15 years. Meet the people behind your strategy, website, and campaigns.';
 const url = site.url + '/about/';
 const schema = [breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'About', url }]), ...team.map((t) => person({ name: t.data.name, role: t.data.role, url: `${url}#${t.id}`, sameAs: t.data.linkedin ? [t.data.linkedin] : [] }))];
+const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">${d}</svg>`;
 const philosophy = [
-  { title: 'Our Mission', body: "To make good marketing work for the practices that need it. That means getting the fundamentals right, putting the right strategies to work, and making sure there's a business reason behind every recommendation. Sometimes the smartest move is doing more. Sometimes it's doing what already works, better." },
-  { title: 'Our Vision', body: 'We believe practices deserve the expertise of a good marketing agency without all the baggage that can come with one. Fair prices, straightforward conversations, and the freedom to invest in what their business actually needs. Good marketing should be within reach, not wrapped in unnecessary complexity.' },
-  { title: 'Our Values', body: "We'd rather earn your business than talk you into it. We don't recommend services just to fill a proposal, and we don't make simple things sound complicated to justify a bigger bill. We explain our thinking, respect your budget, and stand behind the work we agree to do." },
+  { title: 'Our Mission', icon: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'), body: "To make good marketing work for the practices that need it. That means getting the fundamentals right, putting the right strategies to work, and making sure there's a business reason behind every recommendation. Sometimes the smartest move is doing more. Sometimes it's doing what already works, better." },
+  { title: 'Our Vision', icon: svg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'), body: 'We believe practices deserve the expertise of a good marketing agency without all the baggage that can come with one. Fair prices, straightforward conversations, and the freedom to invest in what their business actually needs. Good marketing should be within reach, not wrapped in unnecessary complexity.' },
+  { title: 'Our Values', icon: svg('<path d="M12 21 3 12a5 5 0 0 1 9-4 5 5 0 0 1 9 4Z"/>'), body: "We'd rather earn your business than talk you into it. We don't recommend services just to fill a proposal, and we don't make simple things sound complicated to justify a bigger bill. We explain our thinking, respect your budget, and stand behind the work we agree to do." },
 ];
+// Initials stand in for headshots until team photos are supplied.
+const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 ---
-<Base title={title} description={description} schema={schema} markdownPath="/about.md">
-  <PageHero crumbs={[{ name: 'About', href: '/about/' }]} title={title} lede="HH Page started with a simple idea: practices deserve marketing they can understand, from people they can reach. Fifteen years and a hundred-plus practices later, that is still the idea." />
-  <ProofBar />
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow eyebrow--dot">Our Philosophy</p>
-        <h2>We know the work. And we know what works.</h2>
-        <p class="lede">There's a difference between knowing what can be done and knowing what's worth doing for your business.</p>
+<Inner title={title} description={description} schema={schema} markdownPath="/about.md">
+  <InnerHero crumb="About" lede="HH Page started with a simple idea: practices deserve marketing they can understand, from people they can reach. Fifteen years and a hundred-plus practices later, that is still the idea.">
+    <Fragment slot="title">About <span>HH Page</span></Fragment>
+  </InnerHero>
+  <StatBar />
+  <section class="iv-sec iv-sec--alt">
+    <div class="wrap iv-wrap">
+      <div class="iv-head">
+        <p class="iv-eyebrow">Our philosophy</p>
+        <h2>We know the work. And<br class="iv-br" /> we know what works.</h2>
+        <p>There's a difference between knowing what can be done and knowing what's worth doing for your business.</p>
       </div>
-      <div class="grid grid--3">
+      <div class="iv-grid3">
         {philosophy.map((p) => (
-          <article class="card stack">
+          <article class="iv-card">
+            <span class="iv-icon" set:html={p.icon} />
             <h3>{p.title}</h3>
-            <p class="meta">{p.body}</p>
+            <p>{p.body}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
-  <section class="section section--band">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow eyebrow--dot">Our Team</p>
+  <section class="iv-sec">
+    <div class="wrap iv-wrap">
+      <div class="iv-head">
+        <p class="iv-eyebrow">Our team</p>
         <h2>Small team. Big plans for your business.</h2>
-        <p class="lede">The people behind your strategy, websites, and campaigns are the same people you'll get to know.</p>
+        <p>The people behind your strategy, websites, and campaigns are the same people you'll get to know.</p>
       </div>
-      <div class="grid grid--3">
+      <div class="iv-grid3">
         {team.map((t) => (
-          <article class="card stack" id={t.id}>
-            <h3>{t.data.name}, {t.data.role}</h3>
-            <p class="meta">{t.data.bio}</p>
-            {t.data.linkedin && <a href={t.data.linkedin} rel="me noopener">LinkedIn</a>}
+          <article class="iv-card iv-team" id={t.id}>
+            <div class="iv-team__banner"><span aria-hidden="true">{initials(t.data.name)}</span></div>
+            <div class="iv-team__body">
+              <h3>{t.data.name}</h3>
+              <p class="iv-team__role">{t.data.role}</p>
+              <p>{t.data.bio}</p>
+              {t.data.linkedin && <a href={t.data.linkedin} rel="me noopener">{t.data.name} on LinkedIn</a>}
+            </div>
           </article>
         ))}
       </div>
     </div>
   </section>
-  <Cta title="Now that we've met, let's talk about your goals." body="You've got the plans. We've got a few good questions, plenty of ideas, and a team that loves putting them to work." />
-</Base>
+  <CtaBand title="Now that we've met, let's talk about your goals." body="You've got the plans. We've got a few good questions, plenty of ideas, and a team that loves putting them to work." />
+</Inner>

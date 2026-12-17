@@ -10,7 +10,7 @@ import { spawn } from 'node:child_process';
 import { join, extname } from 'node:path';
 import { createRequire } from 'node:module';
 
-const PAGES = ['/'];
+const PAGES = ['/', '/about/', '/blog/', '/how-we-work/', '/industries/', '/work/'];
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const require = createRequire(import.meta.url);
 const AXE = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');

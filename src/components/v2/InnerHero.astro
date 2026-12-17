@@ -1,0 +1,30 @@
+---
+/**
+ * Navy hero for internal pages (design v3). The H1 goes in the "title" slot so a page can set part of it
+ * in orange with a <span> and add <br class="iv-br" /> line breaks (hidden on small screens).
+ */
+interface Props {
+  /** Current page name, shown after Home in the breadcrumb. */
+  crumb: string;
+  eyebrow?: string;
+  lede?: string;
+  variant?: 'default' | 'industry' | 'portfolio';
+}
+const { crumb, eyebrow, lede, variant = 'default' } = Astro.props;
+// Optional buttons under the lede (default slot).
+const actions = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim() : '';
+---
+<section class:list={['iv-hero', 'on-navy', variant !== 'default' && `iv-hero--${variant}`]}>
+  <div class="wrap iv-wrap">
+    <nav class="iv-crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">{crumb}</li>
+      </ol>
+    </nav>
+    {eyebrow && <p class="iv-eyebrow">{eyebrow}</p>}
+    <h1><slot name="title" /></h1>
+    {lede && <p class="iv-hero__lede">{lede}</p>}
+    {actions && <div class="iv-hero__act" set:html={actions} />}
+  </div>
+</section>

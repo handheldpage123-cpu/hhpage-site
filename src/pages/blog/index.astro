@@ -1,7 +1,9 @@
 ---
-import Base from '@/layouts/Base.astro';
-import PageHero from '@/components/PageHero.astro';
-import Cta from '@/components/Cta.astro';
+/** Blog index, design v3 (designer's mockup, 2026-12-17: design/comps/designer-2026-12-17/blog-mockup-v2.html). */
+import Inner from '@/layouts/InnerV3.astro';
+import InnerHero from '@/components/v2/InnerHero.astro';
+import CtaBand from '@/components/v2/CtaBand.astro';
+import { icon } from '@/components/v2/icons';
 import { getCollection } from 'astro:content';
 import { breadcrumbs } from '@/lib/schema';
 import { site } from '@/data/site';
@@ -9,23 +11,34 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort((a,
 const team = await getCollection('team');
 const authorName = (slug: string) => team.find((t) => t.id === slug)?.data.name ?? 'HH Page';
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
 const title = 'Blog';
 const description = 'Plain-language notes on practice marketing from HH Page: what works for dental, orthodontic and medical practices, what to ignore, and what things should cost.';
+// One piece of card artwork for every post (a page with a rising line), until posts carry their own images.
+const art = '<svg viewBox="0 0 320 220" fill="none" aria-hidden="true"><circle cx="160" cy="110" r="86" stroke="#ffffff22"/><circle cx="160" cy="110" r="105" stroke="#ffffff12"/><rect x="93" y="42" width="134" height="137" rx="10" fill="#263b51" stroke="#ffffff55"/><path d="M114 69h91M114 83h66M114 99h91" stroke="#dce2ea" stroke-width="4" stroke-linecap="round"/><path d="M115 151l23-23 20 10 39-32" stroke="#ff873b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="197" cy="106" r="5" fill="#ff873b"/><path d="M114 161h91" stroke="#ffffff44"/><circle cx="237" cy="52" r="5" fill="#ff873b"/><circle cx="76" cy="163" r="3" fill="#ff873b"/></svg>';
 ---
-<Base title={title} description={description} schema={[breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Blog', url: site.url + '/blog/' }])]} markdownPath="/blog/index.md">
-  <PageHero crumbs={[{ name: 'Blog', href: '/blog/' }]} eyebrow="Blog" title="Notes on practice marketing, without the jargon." lede="Short, practical, and written by the people who do the work." />
-  <section class="section section--tight">
-    <div class="container grid grid--2">
-      {posts.map((p) => (
-        <article class="card">
-          <p class="eyebrow">{fmt(p.data.datePublished)} · {authorName(p.data.author)}</p>
-          <h2 class="h3"><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
-          <p class="meta">{p.data.description}</p>
-          <a class="more" href={`/blog/${p.id}/`}>Read →</a>
-        </article>
-      ))}
+<Inner title={title} description={description} schema={[breadcrumbs([{ name: 'Home', url: site.url + '/' }, { name: 'Blog', url: site.url + '/blog/' }])]} markdownPath="/blog/index.md">
+  <InnerHero crumb="Blog" eyebrow="Blog" lede="Short, practical, and written by the people who do the work.">
+    <Fragment slot="title">Notes on practice marketing,<br class="iv-br" /> <span>without the jargon.</span></Fragment>
+  </InnerHero>
+  <section class="iv-sec iv-sec--alt" aria-label="Blog articles">
+    <div class="wrap iv-wrap">
+      <ul class="iv-posts">
+        {posts.map((p) => (
+          <li>
+            <article class="iv-post">
+              <div class="iv-post__art" aria-hidden="true" set:html={art} />
+              <div class="iv-post__copy">
+                <p class="iv-eyebrow"><time datetime={iso(p.data.datePublished)}>{fmt(p.data.datePublished)}</time> · {authorName(p.data.author)}</p>
+                <h2>{p.data.title}</h2>
+                <p>{p.data.description}</p>
+                <a class="iv-more" href={`/blog/${p.id}/`} aria-label={`Read: ${p.data.title}`}>Read <span class="iv-more__go" set:html={icon.arrow} /></a>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
-  <Cta />
-</Base>
-<style>.h3 { font-size: var(--text-xl); }</style>
+  <CtaBand />
+</Inner>

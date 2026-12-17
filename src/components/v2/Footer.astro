@@ -11,6 +11,9 @@ const links = [...site.nav, ...site.footerNav];
       <a class="logo" href="/" aria-label={`${site.name} home`}><Fragment set:html={icon.mark} /><span class="logo__word" aria-hidden="true">hhpage</span></a>
       <p>Based in Houston, TX, serving businesses nationwide.</p>
       <p><a href={`tel:${site.phoneHref}`}>{phone}</a></p>
+      <p>{site.tagline}</p>
+      <p><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></p>
+      <p>Support {site.supportHours}</p>
     </div>
     <nav aria-label="Footer">
       <ul class="ftr__nav">{links.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>

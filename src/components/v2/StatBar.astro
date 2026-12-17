@@ -1,0 +1,11 @@
+---
+/** Three-column stat bar under the hero on internal pages (design v3). Values come from site.proof. */
+import { site } from '@/data/site';
+---
+<section class="iv-stats" aria-label={`${site.name} at a glance`}>
+  <div class="wrap iv-wrap">
+    <dl>
+      {site.proof.map((p) => <div><dt>{p.value}</dt><dd>{p.label}</dd></div>)}
+    </dl>
+  </div>
+</section>
