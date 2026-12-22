@@ -1,7 +1,8 @@
 /**
  * Client Results: one headline result per client (Steven, 2026-12-10). Shared by the home page (metric rings)
  * and the Work page (case-study cards) so the two never disagree.
- * Apex and Mindful lead with a Google Maps position (Steven, 2026-12-22); always name Google Maps and the search, never a bare "#1 on Google".
+ * Three different kinds of win (Steven, 2026-12-22): Hoffman traffic growth, Apex a dated Google Maps ranking, Mindful search visibility.
+ * Apex: always name Google Maps and the search, never a bare "#1 on Google". Mindful: a visibility claim; never word it as traffic.
  */
 export const clientResults = [
   {
@@ -17,9 +18,9 @@ export const clientResults = [
     sentence: 'Apex opened in February 2026 with no website. By June it held the #1 Google Maps result for its top local search, and by September its new site ranked #1 in the organic results too.',
   },
   {
-    id: 'mindful-pediatric-dentistry', client: 'Mindful Pediatric Dentistry & Orthodontics', metric: '#1', share: 0,
-    headline: '#1 on Google Maps for pediatric orthodontist searches in McKinney',
-    source: 'Source: Google search results checked from McKinney, TX, December 22, 2026',
-    sentence: 'Seven months after its new website launched, Mindful is the top Google Maps result when McKinney parents search for a pediatric orthodontist.',
+    id: 'mindful-pediatric-dentistry', client: 'Mindful Pediatric Dentistry & Orthodontics', metric: '47x', share: 0,
+    headline: '47x more appearances in Google search in a year',
+    source: 'Source: Google Search Console, November 2025 and November 2026',
+    sentence: 'Google showed the practice in search results 16,721 times in November 2026, up from 353 a year earlier.',
   },
 ];
