@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — Apex Pulmonary case study refresh (2026-12-22)
+
+Steven asked for the Apex result on the home page and its case-study page to lead with the ranking win.
+
+- **Home and Work cards** (`src/data/results.ts`): Apex is now "From a brand-new practice to #1 on Google in seven months" with a "#1" ring (was the 61% organic share).
+- **Case study** (`src/content/case-studies/apex-pulmonary.md`): new title, meta, numbers table, three takeaways and story (new practice, complete optimized site at launch, 2026 and 2027 SEO and AI search practices, ranking timeline), plus three on-page questions. Figures now cover launch through November 2026.
+- **Graphics** (`src/assets/viz/apex/`): ranking timeline, visits by channel since launch, and since-launch result tiles replace the October versions.
+- **Sources note**: new optional `sourcesNote` field on case studies replaces the default Semrush note when figures come from elsewhere.
+- Data: DataForSEO Google result snapshots (Feb 24, Apr 13, Jun 2, Jul 27, Sep 26, 2026) and a live check from Flower Mound on Dec 22, 2026; GA4 and Google Business Profile, Mar 1 to Nov 30, 2026 (from the client's Looker Studio report). FOLLOW-UP: client sign-off and a quote; supporting art from ChatGPT image generation is pending Steven's API key.
+
 ## Unreleased — menu (2026-12-17)
 
 - Menu is now About, Services, Blog (`site.nav`), in the header and the footer. Industries, How we work and Work are hidden from both menus until Steven finishes those pages; the pages still exist and the home page still links to them.

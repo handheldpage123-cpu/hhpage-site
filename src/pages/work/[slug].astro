@@ -84,7 +84,7 @@ const websiteHost = entry.data.website ? new URL(entry.data.website).host : unde
   )}
 
   {entry.data.sources.length > 0 && (
-    <section class="section--tight"><div class="container"><p class="updated">Sources: {entry.data.sources.join(' · ')}. Organic traffic and keyword figures are Semrush estimates; sessions, engagement and form submissions are from the practice's Google Analytics.</p></div></section>
+    <section class="section--tight"><div class="container"><p class="updated">Sources: {entry.data.sources.join(' · ')}. {entry.data.sourcesNote ?? "Organic traffic and keyword figures are Semrush estimates; sessions, engagement and form submissions are from the practice's Google Analytics."}</p></div></section>
   )}
 
   {others.length > 0 && (

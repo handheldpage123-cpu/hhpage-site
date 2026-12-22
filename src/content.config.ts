@@ -97,6 +97,7 @@ const caseStudies = defineCollection({
       )
       .default([]),
     sources: z.array(z.string()).default([]), // "Semrush, Nov 2026", "Google Analytics, Oct 2026"
+    sourcesNote: z.string().optional(), // replaces the default note after the sources list when the figures come from elsewhere
   }),
 });
 

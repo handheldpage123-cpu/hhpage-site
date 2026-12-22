@@ -11,10 +11,10 @@ export const clientResults = [
     sentence: 'Estimated monthly organic visits grew from 80 to 731 between September 2025 and September 2026.',
   },
   {
-    id: 'apex-pulmonary', client: 'Apex Pulmonary Consultants', metric: '61%', share: 61,
-    headline: 'From launch to the #1 traffic source in nine months',
-    source: 'Source: Google Analytics, November 2026',
-    sentence: 'Nine months after launch, organic search brings in 354 visits a month, 61% of all traffic to the site.',
+    id: 'apex-pulmonary', client: 'Apex Pulmonary Consultants', metric: '#1', share: 0,
+    headline: 'From a brand-new practice to #1 on Google in seven months',
+    source: 'Source: Google search results for "pulmonologist flower mound," 2026',
+    sentence: 'Apex opened in February 2026 with no website. By September its new site ranked #1 for its top local search, and it holds the top Google map result today.',
   },
   {
     id: 'mindful-pediatric-dentistry', client: 'Mindful Pediatric Dentistry & Orthodontics', metric: '47x', share: 0,
