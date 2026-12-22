@@ -181,6 +181,89 @@
 @media (max-width:760px){.iv-lead{padding:44px 0 48px}.iv-lead p:not(.iv-eyebrow){font-size:1rem}}
 @media (max-width:640px){.iv-steps > li,.iv-steps--4 > li,.iv-steps--5 > li:nth-child(n+4){grid-column:1 / -1}}
 
+/* Case-study pages (Steven, 2026-12-22): built from the same parts as the service pages, no designer mockup yet. */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.iv-hero--case{padding:46px 0 60px}
+.iv-hero--case h1{font-size:clamp(32px,4.3vw,54px);line-height:1.1;letter-spacing:-.045em;max-width:940px}
+.iv-hero--case h1 span{display:block}
+.iv-hero--case .iv-hero__lede{font-size:1.125rem;max-width:720px;margin-top:20px}
+.iv-hero__art{display:none}
+@media (min-width:980px){
+ .iv-hero--art .iv-wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,26vw,320px);gap:48px;align-items:center}
+ .iv-hero--art .iv-hero__art{display:block;width:100%;height:auto;object-fit:contain}}
+.cs-sec{padding:68px 0}
+.cs-kpis{background:var(--surface);border-bottom:1px solid var(--line);padding:32px 0}
+.cs-kpis ul{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px 28px;margin:0;padding:0;list-style:none}
+.cs-kpis li{display:grid;gap:6px;align-content:start;border-left:3px solid var(--brand);padding-left:16px}
+.cs-kpis strong{font-family:var(--f-display);font-size:clamp(34px,3.6vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.cs-kpis span{font-size:.9375rem;line-height:1.45;color:var(--muted)}
+.cs-glance{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}
+.cs-shot{display:block;border:6px solid #172033;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(21,34,56,.12)}
+.cs-shot__bar{display:flex;gap:5px;padding:8px 10px;background:#172033}
+.cs-shot__bar i{width:7px;height:7px;border-radius:50%;background:#FF873B}
+.cs-shot img{display:block;width:100%;height:auto}
+.cs-facts{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:26px}
+.cs-facts h2{font-size:24px;letter-spacing:-.03em;margin:0 0 16px;max-width:none}
+.cs-facts__logo{display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:8px}
+.cs-facts__logo img{max-width:220px;max-height:80px;width:auto;height:auto}
+.cs-facts dl{margin:0}
+.cs-facts dl div{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cs-facts dl div:last-child{border-bottom:0;padding-bottom:0}
+.cs-facts dt{font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.cs-facts dd{margin:0;font-weight:700;color:var(--ink)}
+.cs-facts dd a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:var(--link)}
+.cs-results{display:grid;gap:24px}
+.cs-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:32px}
+.cs-result:nth-child(even){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.cs-result:nth-child(even) .cs-result__copy{order:2}
+.cs-result__n{font-family:var(--f-display);font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--brand-text);margin-bottom:14px}
+.cs-result h3{font-size:clamp(23px,2.4vw,30px);line-height:1.18;letter-spacing:-.03em;margin:0 0 12px}
+.cs-result__copy > p:last-child{font-size:1rem;line-height:1.7;color:var(--muted)}
+.cs-result__viz{border-radius:10px}
+.cs-prose{max-width:760px;margin:0 auto}
+.cs-prose h2{font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.04em;max-width:none;margin:44px 0 14px}
+.cs-prose h2:first-child{margin-top:0}
+.cs-prose h3{font-size:21px;line-height:1.25;margin:28px 0 8px}
+.cs-prose p{font-size:1.0625rem;line-height:1.75;margin:0 0 16px}
+.cs-prose ul,.cs-prose ol{margin:0 0 16px;padding-left:1.3rem;display:grid;gap:10px}
+.cs-prose ul{list-style:disc}
+.cs-prose li{font-size:1.0625rem;line-height:1.7}
+.cs-prose li::marker{color:var(--brand-text)}
+.cs-prose a{color:var(--link);text-decoration:underline;text-underline-offset:.18em}
+.cs-quote{max-width:760px;margin:40px auto 0;padding:4px 0 4px 24px;border-left:4px solid var(--brand);font-family:var(--f-display);font-size:1.375rem;font-weight:700;line-height:1.4}
+.cs-quote footer{font-family:var(--f-body);font-size:.9375rem;font-weight:400;color:var(--muted);margin-top:12px}
+.cs-table{max-width:940px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cs-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cs-table th,.cs-table td{text-align:left;padding:15px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.cs-table tbody tr:last-child th,.cs-table tbody tr:last-child td{border-bottom:0}
+.cs-table thead th{font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+.cs-table tbody th{font-weight:400}
+.cs-table td:nth-child(2){color:var(--muted)}
+.cs-table td:nth-child(3){font-weight:800;color:var(--ink)}
+.cs-table td:nth-child(4){color:var(--muted);white-space:nowrap}
+.cs-src{max-width:940px;margin:18px auto 0;font-size:.8125rem;line-height:1.6;color:var(--muted)}
+.cs-more{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:20px;margin:0 auto;padding:0;list-style:none;max-width:940px}
+.cs-more .iv-card h3{margin-top:8px}
+@media (max-width:980px){
+ .cs-kpis ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cs-glance{grid-template-columns:1fr;gap:28px}
+ .cs-result,.cs-result:nth-child(even){grid-template-columns:1fr;gap:24px;padding:24px}
+ .cs-result:nth-child(even) .cs-result__copy{order:0}}
+@media (max-width:640px){
+ .cs-sec{padding:48px 0}
+ .cs-kpis ul,.cs-more{grid-template-columns:1fr}
+ .cs-result{padding:18px}
+ .cs-prose p,.cs-prose li{font-size:1rem}
+ /* The table becomes one card per metric so nothing scrolls sideways on a phone. */
+ .cs-table{background:none;border:0;border-radius:0;overflow:visible}
+ .cs-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+ .cs-table table,.cs-table tbody,.cs-table tr,.cs-table th,.cs-table td{display:block}
+ .cs-table tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+ .cs-table tbody th{padding:0 0 10px;border:0;font-weight:700}
+ .cs-table td{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border:0;border-top:1px solid var(--line)}
+ .cs-table td::before{content:attr(data-label);color:var(--muted);font-weight:400}
+ .cs-table td:nth-child(4){white-space:normal}}
+
 /* Closing band: the mockups' headline width */
 .h3-cta h2{max-width:22ch;letter-spacing:-.045em}
 

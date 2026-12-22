@@ -66,7 +66,7 @@ export async function allLlmPages(): Promise<LlmPage[]> {
   }
   pages.push({ path: '/work/', mdPath: '/work/index.md', title: 'Our work', summary: 'Case studies with before-and-after numbers.', section: 'Case studies', body: studies.length ? studies.map((c) => `- [${c.data.title}](${abs(`/work/${c.id}/`)}): ${c.data.summary}`).join('\n') : 'Case studies are being written up.' });
   for (const c of studies) {
-    pages.push({ path: `/work/${c.id}/`, mdPath: `/work/${c.id}.md`, title: c.data.title, summary: c.data.summary, section: 'Case studies', dateModified: c.data.dateModified, body: `${c.data.description}\n\n## Results\n\n${c.data.results.map((r) => `- ${r.metric}: ${r.before} → ${r.after}${r.period ? ` (${r.period})` : ''}`).join('\n')}\n\n${c.body ?? ''}` });
+    pages.push({ path: `/work/${c.id}/`, mdPath: `/work/${c.id}.md`, title: c.data.title, summary: c.data.summary, section: 'Case studies', dateModified: c.data.dateModified, body: `${c.data.description}\n\n## Results\n\n${c.data.results.map((r) => `- ${r.metric}: ${r.before} → ${r.after}${r.period ? ` (${r.period})` : ''}`).join('\n')}\n\n${c.body ?? ''}${c.data.faqs.length ? `\n\n## Common Questions\n\n${c.data.faqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}` : ''}` });
   }
   pages.push({ path: '/blog/', mdPath: '/blog/index.md', title: 'Blog', summary: 'Plain-language notes on practice marketing.', section: 'Optional', body: posts.map((p) => `- [${p.data.title}](${abs(`/blog/${p.id}/`)}): ${p.data.summary}`).join('\n') || 'No posts yet.' });
   for (const p of posts) {
