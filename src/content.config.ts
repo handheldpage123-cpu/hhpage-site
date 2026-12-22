@@ -97,6 +97,10 @@ const caseStudies = defineCollection({
       )
       .default([]),
     sources: z.array(z.string()).default([]), // "Semrush, Nov 2026", "Google Analytics, Oct 2026"
+    /** Three or four headline results shown in a bar under the hero. */
+    highlights: z.array(z.object({ value: z.string(), label: z.string() })).max(4).default([]),
+    /** Questions shown as an accordion near the end of the page (also FAQPage schema). */
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     sourcesNote: z.string().optional(), // replaces the default note after the sources list when the figures come from elsewhere
   }),
 });

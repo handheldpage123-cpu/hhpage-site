@@ -12,7 +12,7 @@ interface Props {
   /** Bold line between the H1 and the lede. */
   tagline?: string;
   lede?: string;
-  variant?: 'default' | 'industry' | 'portfolio';
+  variant?: 'default' | 'industry' | 'portfolio' | 'case';
 }
 const { crumb, eyebrow, trail = [], tagline, lede, variant = 'default' } = Astro.props;
 // Optional buttons under the lede (default slot).

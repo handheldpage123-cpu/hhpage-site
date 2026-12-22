@@ -42,6 +42,10 @@ takeaways:
     headline: "A local-first site structure that converts"
     blurb: "We built the site around how patients actually search: location pages, service-by-location pages and helpful content, backed by an optimized Google Business Profile. The result is a web presence that keeps compounding, with calls from Google up 65% year over year."
     viz: "hoffman/long-term-foundation.svg"
+highlights:
+  - { value: "9×", label: "organic traffic in twelve months, from 80 to 731 visits a month" }
+  - { value: "47", label: "keywords on page one of Google, up from 8" }
+  - { value: "+65%", label: "calls from the Google listing, year over year" }
 sources: ["Semrush, November 2026", "Google Analytics, October 2026", "Google Business Profile, October 2026"]
 ---
 

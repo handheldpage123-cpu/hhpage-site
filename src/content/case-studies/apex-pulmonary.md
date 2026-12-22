@@ -46,6 +46,18 @@ takeaways:
     headline: "A complete, optimized site at launch"
     blurb: "The full foundation went live on day one: service pages, a physician profile, patient forms, a blog and an optimized Google Business Profile. Since launch the Google listing has produced 832 calls and 988 direction requests, with a 4.96 average rating across 21 new reviews."
     viz: "apex/built-right.svg"
+highlights:
+  - { value: "#1", label: "on Google Maps for its top local search, three months after launch" }
+  - { value: "#1", label: "in the organic results for the same search, seven months after launch" }
+  - { value: "57%", label: "of all website visits come from organic search" }
+  - { value: "77", label: "form submissions from organic search since launch" }
+faqs:
+  - q: "How long does it take a new medical practice to rank on Google?"
+    a: "For Apex it took about three months to reach #1 on Google Maps and page one of the organic results for its main local search, and seven months to reach #1 in the organic results. Timing depends on the market and the competition, but a new practice should not expect to wait years when the site launches complete and optimized."
+  - q: "What should a new practice website include at launch?"
+    a: "A home page built around the main local search, a page for each service, a physician profile with credentials, patient forms, a reviews page, and an optimized Google Business Profile with tracking in place. Launching with all of it gives Google a full picture of the practice from the first day."
+  - q: "How do you get a new practice to show up in AI search results?"
+    a: "The same content that ranks in Google feeds AI search: clear answers to real patient questions, facts about the practice stated in plain text, and consistent information on the website and the Google listing."
 sources: ["DataForSEO Google results, 2026", "Semrush, December 2026", "Google Analytics, March to November 2026", "Google Business Profile, March to November 2026"]
 sourcesNote: "Rankings are from Google search result snapshots for the United States, plus a check run from Flower Mound, TX on December 22, 2026. Rankings vary by the searcher's location and device. Visits and form submissions are from the practice's Google Analytics, and calls, direction requests and reviews are from its Google Business Profile."
 ---
@@ -76,17 +88,3 @@ We launched the complete site on schedule on February 27, 2026. Nothing was left
 The site now ranks for 43 keywords, up from one in March. That includes #1 for the practice name and for Dr. Iluyomade's name.
 
 Rankings turned into patients. From March through November 2026, organic search brought 3,383 visits, 57% of all traffic, and 77 of the site's 124 form submissions. The Google listing added 832 calls and 988 direction requests in the same period.
-
-## Common Questions
-
-### How long does it take a new medical practice to rank on Google?
-
-For Apex it took about three months to reach #1 on Google Maps and page one of the organic results for its main local search, and seven months to reach #1 in the organic results. Timing depends on the market and the competition, but a new practice should not expect to wait years when the site launches complete and optimized.
-
-### What should a new practice website include at launch?
-
-A home page built around the main local search, a page for each service, a physician profile with credentials, patient forms, a reviews page, and an optimized Google Business Profile with tracking in place. Launching with all of it gives Google a full picture of the practice from the first day.
-
-### How do you get a new practice to show up in AI search results?
-
-The same content that ranks in Google feeds AI search: clear answers to real patient questions, facts about the practice stated in plain text, and consistent information on the website and the Google listing.

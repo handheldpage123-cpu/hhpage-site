@@ -43,6 +43,10 @@ takeaways:
     blurb: "Organic visitors are the practice's most engaged audience by a wide margin, and the site turns them into patients: 26 new-patient forms in October, plus a surge in calls straight from the Google listing."
     viz: "mindful/built-to-rank.svg"
     featured: true
+highlights:
+  - { value: "5×", label: "the keywords ranking in Google in six months, from 33 to 171" }
+  - { value: "12", label: "keywords on page one of Google, up from zero" }
+  - { value: "72%", label: "engagement rate for organic visitors, against a 32% site average" }
 sources: ["Semrush, November 2026", "Google Analytics, October 2026", "Google Business Profile, October 2026"]
 ---
 
