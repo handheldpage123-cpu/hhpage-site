@@ -12,9 +12,9 @@ export const clientResults = [
   },
   {
     id: 'apex-pulmonary', client: 'Apex Pulmonary Consultants', metric: '#1', share: 0,
-    headline: 'From a brand-new practice to #1 on Google in seven months',
+    headline: 'From a brand-new practice to #1 on Google Maps in three months',
     source: 'Source: Google search results for "pulmonologist flower mound," 2026',
-    sentence: 'Apex opened in February 2026 with no website. By September its new site ranked #1 for its top local search, and it holds the top Google map result today.',
+    sentence: 'Apex opened in February 2026 with no website. By June it held the #1 Google Maps result for its top local search, and by September its new site ranked #1 in the organic results too.',
   },
   {
     id: 'mindful-pediatric-dentistry', client: 'Mindful Pediatric Dentistry & Orthodontics', metric: '47x', share: 0,

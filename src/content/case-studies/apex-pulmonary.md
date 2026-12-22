@@ -1,8 +1,8 @@
 ---
-title: "Apex Pulmonary Consultants: from a brand-new practice to #1 on Google in seven months"
+title: "Apex Pulmonary Consultants: from a brand-new practice to #1 on Google Maps in three months"
 metaTitle: "New Medical Practice SEO Case Study: Apex Pulmonary"
-description: "Apex Pulmonary Consultants opened in 2026 with no website. Seven months after launch, the site we built ranked #1 on Google for its top local search."
-summary: "Medical practice SEO case study: a brand-new pulmonology practice reached #1 on Google for its top local search seven months after its website launched."
+description: "Apex Pulmonary Consultants opened in 2026 with no website. Three months after launch it was #1 on Google Maps for its top local search."
+summary: "Medical practice SEO case study: a brand-new pulmonology practice reached #1 on Google Maps three months after launch and #1 in organic results in seven."
 primaryKeyword: "new medical practice SEO case study"
 targetQuestions:
   - "How long does it take a new medical practice to rank on Google?"
@@ -20,20 +20,20 @@ datePublished: 2026-11-03
 dateModified: 2026-12-22
 order: 20
 results:
-  - { metric: "Google ranking for “pulmonologist flower mound”", before: "Not ranked", after: "#1", period: "Launch → Sep 2026" }
-  - { metric: "Google map results for the same search", before: "#3", after: "#1", period: "Feb → Dec 2026" }
+  - { metric: "Google Maps result for “pulmonologist flower mound”", before: "#3", after: "#1", period: "Feb → Jun 2026" }
+  - { metric: "Organic ranking for the same search", before: "Not ranked", after: "#1", period: "Launch → Sep 2026" }
   - { metric: "Keywords ranking in Google’s top 100", before: "1", after: "43", period: "Mar → Dec 2026" }
   - { metric: "Website visits from organic search", before: "—", after: "3,383 (57% of all visits)", period: "Mar → Nov 2026" }
   - { metric: "Website form submissions", before: "—", after: "124 (77 from organic search)", period: "Mar → Nov 2026" }
   - { metric: "Calls from the Google listing", before: "—", after: "832", period: "Mar → Nov 2026" }
 home:
-  headline: "#1 on Google within seven months of launch."
-  blurb: "Apex opened in February 2026 with no website. By September the site we built ranked #1 for “pulmonologist flower mound,” and the practice holds the top Google map result today."
+  headline: "#1 on Google Maps three months after launch."
+  blurb: "Apex opened in February 2026 with no website. By June it held the #1 Google Maps result for “pulmonologist flower mound,” and by September the site we built ranked #1 in the organic results too."
 takeaways:
   - key: "keyword-rankings"
     eyebrow: "Local rankings"
-    headline: "Not ranked → #1 for “pulmonologist flower mound”"
-    blurb: "The site reached page one about three months after launch, moved to #2 in July and reached #1 in September. In December 2026 Apex holds the #1 Google map result for that search and is the top-ranked practice website in the regular results."
+    headline: "#1 on Google Maps in three months, #1 in organic results in seven"
+    blurb: "By June 2, three months after launch, Apex held the #1 Google Maps result for “pulmonologist flower mound” and its website was on page one. The website moved to #2 in July and #1 in September. In December 2026 Apex still holds the #1 map result and is the top-ranked practice website in the organic results."
     viz: "apex/keyword-rankings.svg"
     featured: true
   - key: "organic-traffic"
@@ -68,10 +68,10 @@ We launched the complete site on schedule on February 27, 2026. Nothing was left
 ## What Happened
 
 - **February 27, 2026:** the site launches. It does not rank for "pulmonologist flower mound."
-- **June 2026:** page one. The site ranks #5, and the practice is the #1 Google map result.
-- **July 2026:** #2.
-- **September 2026:** #1, seven months after launch.
-- **December 2026:** Apex still holds the #1 Google map result. In the regular results it is the highest-ranked practice website, ahead of every other pulmonology practice in Flower Mound.
+- **June 2026:** #1 on Google Maps, three months after launch. The website reaches page one of the organic results at #5.
+- **July 2026:** the website moves to #2.
+- **September 2026:** the website reaches #1 in the organic results, seven months after launch.
+- **December 2026:** Apex still holds the #1 Google Maps result. In the organic results it is the highest-ranked practice website, ahead of every other pulmonology practice in Flower Mound.
 
 The site now ranks for 43 keywords, up from one in March. That includes #1 for the practice name and for Dr. Iluyomade's name.
 
@@ -81,7 +81,7 @@ Rankings turned into patients. From March through November 2026, organic search 
 
 ### How long does it take a new medical practice to rank on Google?
 
-For Apex it took about three months to reach page one for its main local search and seven months to reach #1. Timing depends on the market and the competition, but a new practice should not expect to wait years when the site launches complete and optimized.
+For Apex it took about three months to reach #1 on Google Maps and page one of the organic results for its main local search, and seven months to reach #1 in the organic results. Timing depends on the market and the competition, but a new practice should not expect to wait years when the site launches complete and optimized.
 
 ### What should a new practice website include at launch?
 

@@ -4,7 +4,7 @@
 
 Steven asked for the Apex result on the home page and its case-study page to lead with the ranking win.
 
-- **Home and Work cards** (`src/data/results.ts`): Apex is now "From a brand-new practice to #1 on Google in seven months" with a "#1" ring (was the 61% organic share).
+- **Home and Work cards** (`src/data/results.ts`): Apex is now "From a brand-new practice to #1 on Google Maps in three months" (the earliest confirmed #1: map result on Jun 2, 2026; organic #1 confirmed Sep 26) with a "#1" ring (was the 61% organic share).
 - **Case study** (`src/content/case-studies/apex-pulmonary.md`): new title, meta, numbers table, three takeaways and story (new practice, complete optimized site at launch, 2026 and 2027 SEO and AI search practices, ranking timeline), plus three on-page questions. Figures now cover launch through November 2026.
 - **Graphics** (`src/assets/viz/apex/`): ranking timeline, visits by channel since launch, and since-launch result tiles replace the October versions.
 - **Sources note**: new optional `sourcesNote` field on case studies replaces the default Semrush note when figures come from elsewhere.
