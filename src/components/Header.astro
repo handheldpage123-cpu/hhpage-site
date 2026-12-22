@@ -1,6 +1,10 @@
 ---
 import { site } from '@/data/site';
+import { getCollection } from 'astro:content';
 const path = Astro.url.pathname;
+// Services drop down (Steven, 2026-12-22): every published service page, in the Services index order.
+const services = (await getCollection('services', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const chevron = '<svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
 <header class="site-header">
@@ -15,7 +19,15 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
-        {site.nav.map((item) => (
+        {site.nav.map((item) => item.href === '/services/' ? (
+          <li class="has-sub">
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            <button class="sub-btn" type="button" aria-expanded="false" aria-controls="site-nav-services" aria-label="Services menu" set:html={chevron} />
+            <ul class="sub" id="site-nav-services">
+              {services.map((s) => <li><a href={`/services/${s.id}/`} aria-current={path === `/services/${s.id}/` ? 'page' : undefined}>{s.data.shortName}</a></li>)}
+            </ul>
+          </li>
+        ) : (
           <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
         <li class="site-nav__cta"><a class="btn btn--primary" href={site.primaryCta.href}>{site.primaryCta.label}</a></li>
@@ -33,6 +45,13 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     nav?.classList.toggle('is-open', !open);
     document.documentElement.classList.toggle('nav-open', !open);
   });
+  // Services drop down: the arrow button opens it for keyboard and touch; hover opens it on desktop (CSS).
+  const li = document.querySelector<HTMLElement>('.site-nav .has-sub');
+  const sb = li?.querySelector<HTMLButtonElement>('.sub-btn');
+  const setSub = (open: boolean) => { li?.classList.toggle('is-open', open); sb?.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+  sb?.addEventListener('click', () => setSub(sb.getAttribute('aria-expanded') !== 'true'));
+  li?.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sb?.getAttribute('aria-expanded') === 'true') { setSub(false); sb.focus(); } });
+  li?.addEventListener('focusout', (e) => { if (window.matchMedia('(min-width:861px)').matches && !li.contains(e.relatedTarget as Node)) setSub(false); });
 </script>
 
 <style>
@@ -46,6 +65,21 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: var(--space-6); }
   .site-nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 600; font-size: var(--text-sm); padding: var(--space-2) 0; border-bottom: 2px solid transparent; }
   .site-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+  .has-sub { position: relative; display: flex; align-items: center; gap: 2px; }
+  .sub-btn { display: grid; place-items: center; width: 32px; height: 44px; padding: 0; background: none; border: 0; color: var(--ink); cursor: pointer; }
+  .sub-btn :global(.chev) { transition: transform .15s; }
+  .has-sub.is-open .sub-btn :global(.chev) { transform: rotate(180deg); }
+  .site-nav ul.sub { display: none; flex-direction: column; align-items: stretch; gap: 0; }
+  .site-nav .has-sub.is-open > ul.sub { display: flex; }
+  .site-nav ul.sub a:not(.btn) { display: flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); white-space: nowrap; border-bottom: 0; }
+  .site-nav ul.sub a:not(.btn):hover, .site-nav ul.sub a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+  @media (min-width: 861px) {
+    .site-nav ul.sub { position: absolute; top: calc(100% + 12px); left: calc(-1 * var(--space-3)); z-index: 60; min-width: 17rem; padding: var(--space-2); background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .site-nav ul.sub::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+    .site-nav .has-sub:hover > ul.sub { display: flex; }
+    .site-nav .has-sub:hover .sub-btn :global(.chev) { transform: rotate(180deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .sub-btn :global(.chev) { transition: none; } }
   .nav-toggle { display: none; background: none; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); width: 44px; height: 44px; position: relative; cursor: pointer; }
   .nav-toggle__bar, .nav-toggle__bar::before, .nav-toggle__bar::after { content: ""; position: absolute; left: 11px; width: 20px; height: 2px; background: var(--ink); transition: transform 0.2s; }
   .nav-toggle__bar { top: 21px; }
@@ -54,7 +88,12 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   @media (max-width: 860px) {
     .nav-toggle { display: block; }
     .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
-    .site-nav.is-open { display: block; }
+    .site-nav.is-open { display: block; max-height: calc(100dvh - 69px); overflow-y: auto; overscroll-behavior: contain; }
+    .has-sub { flex-wrap: wrap; gap: 0; }
+    .has-sub > a { flex: 1; }
+    .sub-btn { width: 48px; height: auto; align-self: stretch; border-bottom: 1px solid var(--line); }
+    .site-nav ul.sub { flex-basis: 100%; padding: 0 0 0 var(--space-4); }
+    .site-nav ul.sub a:not(.btn) { padding: 0; min-height: 48px; border-bottom: 1px solid var(--line); }
     .site-nav ul { flex-direction: column; align-items: stretch; gap: 0; padding: var(--space-2) var(--gutter) var(--space-4); }
     .site-nav li a:not(.btn) { display: block; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
     .site-nav__cta { padding-top: var(--space-4); }
