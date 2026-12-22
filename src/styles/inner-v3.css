@@ -187,6 +187,10 @@
 .iv-hero--case h1{font-size:clamp(32px,4.3vw,54px);line-height:1.1;letter-spacing:-.045em;max-width:940px}
 .iv-hero--case h1 span{display:block}
 .iv-hero--case .iv-hero__lede{font-size:1.125rem;max-width:720px;margin-top:20px}
+.iv-hero__art{display:none}
+@media (min-width:980px){
+ .iv-hero--art .iv-wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,26vw,320px);gap:48px;align-items:center}
+ .iv-hero--art .iv-hero__art{display:block;width:100%;height:auto;object-fit:contain}}
 .cs-sec{padding:68px 0}
 .cs-kpis{background:var(--surface);border-bottom:1px solid var(--line);padding:32px 0}
 .cs-kpis ul{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px 28px;margin:0;padding:0;list-style:none}

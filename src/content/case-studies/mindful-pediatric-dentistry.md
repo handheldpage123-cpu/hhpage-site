@@ -14,6 +14,8 @@ website: "https://mymindfuldentist.com"
 location: "McKinney, TX"
 launched: "May 11, 2026"
 screenshot: "/images/work/mindful-home.jpg"
+art: "/images/work/art/mindful-pediatric-dentistry.webp"
+ogImage: "/images/work/og/mindful-pediatric-dentistry.jpg"
 logo: "/images/work/mindful-logo.png"
 datePublished: 2026-11-03
 dateModified: 2026-12-22

@@ -15,6 +15,8 @@ website: "https://apexpulmonary.org"
 location: "Flower Mound, TX"
 launched: "February 27, 2026"
 screenshot: "/images/work/apex-home.jpg"
+art: "/images/work/art/apex-pulmonary.webp"
+ogImage: "/images/work/og/apex-pulmonary.jpg"
 logo: "/images/work/apex-logo.png"
 datePublished: 2026-11-03
 dateModified: 2026-12-22

@@ -97,6 +97,7 @@ const caseStudies = defineCollection({
       )
       .default([]),
     sources: z.array(z.string()).default([]), // "Semrush, Nov 2026", "Google Analytics, Oct 2026"
+    art: z.string().optional(), // /images/work/art/<slug>.webp — decorative illustration beside the hero title (ChatGPT image generation; originals in design/art)
     /** Three or four headline results shown in a bar under the hero. */
     highlights: z.array(z.object({ value: z.string(), label: z.string() })).max(4).default([]),
     /** Questions shown as an accordion near the end of the page (also FAQPage schema). */

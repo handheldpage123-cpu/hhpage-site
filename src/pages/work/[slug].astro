@@ -40,8 +40,8 @@ const schema = [
   d.faqs.length > 0 ? faqPage(d.faqs) : null,
 ];
 ---
-<Inner title={d.title} description={d.description} schema={schema} datePublished={d.datePublished} dateModified={d.dateModified} markdownPath={`/work/${entry.id}.md`}>
-  <InnerHero crumb={d.client} trail={[{ name: 'Work', href: '/work/' }]} eyebrow={`Case study · ${industryName(d.industry)}${d.location ? ` · ${d.location}` : ''}`} variant="case" lede={d.description}>
+<Inner title={d.title} description={d.description} ogImage={d.ogImage} schema={schema} datePublished={d.datePublished} dateModified={d.dateModified} markdownPath={`/work/${entry.id}.md`}>
+  <InnerHero crumb={d.client} trail={[{ name: 'Work', href: '/work/' }]} eyebrow={`Case study · ${industryName(d.industry)}${d.location ? ` · ${d.location}` : ''}`} variant="case" lede={d.description} art={d.art}>
     <Fragment slot="title">{titleLead}{titleRest && <span>{titleRest}</span>}</Fragment>
     <p class="iv-hero__updated">Last updated {updated}</p>
   </InnerHero>
