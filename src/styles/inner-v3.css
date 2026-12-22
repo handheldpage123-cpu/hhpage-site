@@ -210,6 +210,7 @@
 .cs-facts dd a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:var(--link)}
 .cs-results{display:grid;gap:24px}
 .cs-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:32px}
+.cs-result:nth-child(even){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 .cs-result:nth-child(even) .cs-result__copy{order:2}
 .cs-result__n{font-family:var(--f-display);font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--brand-text);margin-bottom:14px}
 .cs-result h3{font-size:clamp(23px,2.4vw,30px);line-height:1.18;letter-spacing:-.03em;margin:0 0 12px}
@@ -242,7 +243,7 @@
 @media (max-width:980px){
  .cs-kpis ul{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cs-glance{grid-template-columns:1fr;gap:28px}
- .cs-result{grid-template-columns:1fr;gap:24px;padding:24px}
+ .cs-result,.cs-result:nth-child(even){grid-template-columns:1fr;gap:24px;padding:24px}
  .cs-result:nth-child(even) .cs-result__copy{order:0}}
 @media (max-width:640px){
  .cs-sec{padding:48px 0}
